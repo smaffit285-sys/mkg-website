@@ -106,8 +106,11 @@ test("commercial visit base has no pricing cliff",()=>{
   assert.deepEqual([1,5,10,11,15,19,20,21,40].map(commercialVisitBase),[80,80,80,82,90,98,100,105,200]);
   for(let i=1;i<100;i++) assert.ok(commercialVisitBase(i+1)>=commercialVisitBase(i));
 });
-test("collection and return uses one-way distance, flat first ten miles",()=>{
-  assert.deepEqual([0,5,10,10.1,15,20].map(pickupReturnBase),[15,15,15,16,20,25]);
+test("pickup and delivery are independent, $15 minimum per visit",()=>{
+  assert.deepEqual([7,10,15,20,22].map(miles=>pickupReturnBase(miles,1)),[15,15,15,20,22]);
+  assert.deepEqual([7,10,15,20,22].map(miles=>pickupReturnBase(miles,2)),[30,30,30,40,44]);
+  assert.equal(pickupReturnBase(15.1,1),16);
+  assert.equal(pickupReturnBase(20,0),0);
 });
 test("specialty geometry uses separate repair prices",()=>{
   const q=calculateSharpeningEstimate([{edgeType:"thick_asymmetric",bladeLengthInches:8,quantity:1,repair:"moderate"},{edgeType:"thin_single_bevel",bladeLengthInches:6,quantity:1,repair:"major"}]);
