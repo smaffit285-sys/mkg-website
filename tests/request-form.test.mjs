@@ -46,7 +46,7 @@ test('home cook starts with two choices and can request service with only a name
   assert.equal(shell.querySelector('[data-step="3"]').hidden, false);
   form.elements.namedItem('name').value = 'Test Customer';
   form.elements.namedItem('phone').value = '3055550100';
-  choose(win, form, 'handoffPreference', 'shop_dropoff');
+  // No transport selected: workshop handoff is the default.
   let saved;
   win.fetch = async (url, options) => { saved = JSON.parse(options.body); return { ok: true, json: async () => ({ ok: true }) }; };
   const fallback = shell.querySelector('[data-sms-fallback]');
@@ -82,7 +82,7 @@ test('culinary pro branches to personal or restaurant; restaurant fields appear 
   next(shell, 2);
   assert.equal(shell.querySelector('[data-business-field]').hidden, false);
   assert.equal(form.elements.namedItem('business').required, true);
-  choose(win, form, 'handoffPreference', 'pickup_return');
+  const pickup = form.elements.namedItem('pickupRequested'); pickup.checked = true; pickup.dispatchEvent(new win.Event('change',{bubbles:true}));
   assert.equal(shell.querySelector('[data-pickup-fields]').hidden, false);
   assert.equal(form.elements.namedItem('address').required, true);
   assert.equal(form.elements.namedItem('knifeVolume').value, '18');
@@ -130,7 +130,7 @@ test('unsupported photo sharing offers a prepared text and asks the customer to 
   next(shell, 2);
   form.elements.namedItem('name').value = 'Photo Customer';
   form.elements.namedItem('phone').value = '3055550100';
-  choose(win, form, 'handoffPreference', 'shop_dropoff');
+  // No transport selected: workshop handoff is the default.
   win.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) });
   const fallback = shell.querySelector('[data-sms-fallback]');
   let opened = '';
