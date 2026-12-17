@@ -163,11 +163,13 @@ function initChatbot(root) {
   });
   upload.addEventListener("change", async () => { await readImages(upload.files || []); upload.value = ""; });
   handoff.addEventListener("change", () => {
-    const pickup = handoff.value === "pickup";
+    const pickup = handoff.value !== "dropoff";
     addressWrap.hidden = !pickup;
     travelWrap.hidden = !pickup;
     travelEstimate = "";
+    root.querySelector("[data-travel-result]").textContent = "Pickup or delivery: $1 per driving mile, $15 minimum per visit.";
   });
+  root.querySelector('[name="chatAddress"]').addEventListener("input",()=>{travelEstimate="";root.querySelector("[data-travel-result]").textContent="Enter your address to estimate transportation.";});
   day.addEventListener("change", () => { otherDayWrap.hidden = day.value !== "another"; });
 
   root.querySelector("[data-travel-quote]").addEventListener("click", async () => {
@@ -175,7 +177,7 @@ function initChatbot(root) {
     const address = root.querySelector('[name="chatAddress"]').value.trim();
     result.textContent = "Calculating route…";
     try {
-      const response = await fetch("/api/travel-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address }) });
+      const response = await fetch("/api/travel-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address, visits: handoff.value === "pickup" ? 2 : 1 }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || data.error);
       travelEstimate = `${data.display} (${data.oneWayMiles} miles from workshop)`;
