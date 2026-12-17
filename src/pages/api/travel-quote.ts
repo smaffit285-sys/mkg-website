@@ -5,9 +5,10 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const { address } = await request.json() as { address?: string };
-    if (!address || address.trim().length < 8 || address.length > 240) {
-      return Response.json({ error: "Enter a complete pickup address." }, { status: 400 });
+    const { address, visits = 2 } = await request.json() as { address?: string; visits?: number };
+    if (![1, 2].includes(visits)) return Response.json({ error: "Choose pickup, delivery, or both." }, { status: 400 });
+    if (typeof address !== "string" || !address || address.trim().length < 8 || address.length > 240) {
+      return Response.json({ error: "Enter a complete service address." }, { status: 400 });
     }
     const apiKey = process.env.GOOGLE_MAPS_API_KEY;
     const origin = process.env.MKG_ROUTE_ORIGIN;
@@ -35,12 +36,14 @@ export const POST: APIRoute = async ({ request }) => {
     if (!oneWayMeters) return Response.json({ error: "That route could not be calculated. Check the address." }, { status: 422 });
 
     const oneWayMiles = oneWayMeters / 1609.344;
-    const travelEstimate = pickupReturnBase(oneWayMiles);
+    const travelEstimate = pickupReturnBase(oneWayMiles, visits);
     return Response.json({
       oneWayMiles: Math.round(oneWayMiles * 10) / 10,
       travelEstimate,
+      visits,
+      perVisit: pickupReturnBase(oneWayMiles, 1),
       display: `$${travelEstimate}`,
-      note: "Combined collection and return: $15 within 10 one-way driving miles of the workshop, plus $1 per additional mile rounded up. Sean confirms the route before scheduling.",
+      note: "$1 per driving mile, $15 minimum per visit. Pickup and delivery are charged separately; fractional miles round up. Sean confirms the route.",
     });
   } catch (error) {
     console.error("Travel quote error", error);
