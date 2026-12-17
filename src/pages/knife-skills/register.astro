@@ -1,0 +1,118 @@
+---
+import RouteShell from "../../components/RouteShell.astro";
+export const prerender = true;
+---
+<RouteShell title="Register for Knife Skills | Miami Knife Guy"
+  description="Redeem your Miami Knife Guy in-home knife skills gift."
+  canonicalPath="/knife-skills/register/" robots="noindex, nofollow">
+  <main class="gift">
+    <p class="label">Miami Knife Guy · Christmas gift</p>
+    <h1>Good cuts.<br />Great company.</h1>
+    <p>Four private lessons in your kitchen. Bring your favorite knife and a dish you’ve always wanted to get right.</p>
+    <section aria-labelledby="register-heading">
+      <h2 id="register-heading">Register your gift</h2>
+      <p id="help">Loading your ticket…</p>
+      <form hidden>
+        <label>Name <input name="name" autocomplete="name" required maxlength="100" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <label>Mobile <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+        <label id="slots" hidden>Available first visit <select name="start"></select></label>
+        <label id="preference">Preferred day and time
+          <input name="preference" maxlength="400" placeholder="For example, Mondays after 3 p.m." />
+        </label>
+        <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit">Register my gift</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p>Questions? <a href="tel:+13059095773">Call Sean at (305) 909-5773</a>. <a href="/privacy/">Privacy</a></p>
+    </section>
+  </main>
+</RouteShell>
+<style>
+  .gift { max-width: 690px; margin: 0 auto; padding: clamp(126px, 18vh, 178px) 22px 70px; color: #f7f7fa; }
+  .label { color: #67e8f9; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { margin: 12px 0; font: 400 clamp(3rem, 9vw, 5.5rem)/.98 "Playfair Display", serif; text-shadow: 0 0 28px #ec48997a; }
+  h2 { font-size: 1.65rem; margin-bottom: 7px; }
+  p { line-height: 1.55; }
+  section { margin-top: 26px; border: 1px solid #ec4899; border-radius: 16px; padding: clamp(18px, 4vw, 32px); background: linear-gradient(140deg, #17101d, #0a1119); }
+  form:not([hidden]) { display: grid; gap: 12px; margin: 20px 0; }
+  label { font-weight: 700; }
+  label span { font-weight: 400; }
+  input, select, button { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 9px 12px; border: 1px solid #6c7b91; border-radius: 7px; background: #09101a; color: #fff; font-size: 16px; }
+  button { background: #67e8f9; color: #060609; border-color: #67e8f9; cursor: pointer; font-weight: 800; }
+  button:disabled { opacity: .7; }
+  a { color: #9af3ff; text-decoration: underline; }
+  :focus-visible { outline: 2px solid #f9a8d4; outline-offset: 3px; }
+</style>
+<script>
+  const query = new URLSearchParams(location.hash.slice(1));
+  const invite = query.get("gift") || "";
+  const guest = query.get("guest") === "1";
+  const form = document.querySelector<HTMLFormElement>(".gift form")!;
+  const help = document.querySelector("#help")!;
+  const status = document.querySelector("#status")!;
+  const select = form.querySelector<HTMLSelectElement>("select")!;
+  const slotsLabel = document.querySelector<HTMLElement>("#slots")!;
+  const preferenceLabel = document.querySelector<HTMLElement>("#preference")!;
+  const preference = form.querySelector<HTMLInputElement>("[name=preference]")!;
+  const button = form.querySelector("button")!;
+  const format = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "full", timeStyle: "short", timeZone: "America/New_York",
+  });
+  const id = crypto.randomUUID();
+  const endpoint = "/api/class-registration";
+
+  async function load() {
+    try {
+      const response = await fetch(endpoint, { headers: { "X-MKG-Gift": invite } });
+      const data = await response.json();
+      if (!response.ok) { help.textContent = data.error; return; }
+      form.hidden = false;
+      if (guest) {
+        help.textContent = "You’ll join the gift recipient for the same four visits. Add your details and Sean will coordinate with your group.";
+        preferenceLabel.hidden = true;
+        return;
+      }
+      if (data.slots.length) {
+        slotsLabel.hidden = false;
+        select.add(new Option("Choose a time or request another", ""));
+        for (const slot of data.slots) select.add(new Option(format.format(new Date(slot.start)) + " ET", slot.start));
+        help.textContent = "Choose your first visit below. Sean will coordinate the remaining three with you.";
+      } else {
+        help.textContent = "Tell Sean when you are free for the first visit. He’ll confirm your time and help arrange the remaining three.";
+      }
+      preference.required = true;
+    } catch {
+      help.textContent = "We couldn’t load registration. Please call Sean to redeem your gift.";
+    }
+  }
+
+  select.addEventListener("change", () => { preference.required = !select.value; });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = "Saving your registration…";
+    const fields = new FormData(form);
+    const text = (key: string) => String(fields.get(key) || "");
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ invite, id, role: guest ? "guest" : "recipient", name: text("name"), email: text("email"),
+          phone: text("phone") || undefined, start: select.value || undefined, preference: text("preference") || undefined,
+          website: text("website") }),
+      });
+      const data = await response.json();
+      if (!response.ok) { status.textContent = data.error; return; }
+      form.hidden = true;
+      help.textContent = data.status === "booked"
+        ? "First visit booked for " + format.format(new Date(data.start)) + " Eastern. Sean will be in touch about the remaining visits."
+        : "Your registration is in. Sean will contact you to confirm the visit details.";
+      status.textContent = "Registration saved.";
+    } catch {
+      status.textContent = "We couldn’t verify your registration. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+  load();
+</script>
