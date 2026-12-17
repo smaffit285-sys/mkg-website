@@ -19,13 +19,13 @@ const {
 const eyebrowClass = accent === "pink" ? "text-pink-400/70" : "text-cyan-400/70";
 ---
 <section class:list={["faq-section", className]} aria-labelledby="faq-heading">
-  <p class:list={["text-[9px] uppercase tracking-widest font-bold mb-2", eyebrowClass]}>Helpful Details</p>
-  <h2 id="faq-heading" class="text-white/82 text-2xl font-semibold tracking-wide mb-5">Common Questions</h2>
-  <div class="space-y-4">
+  <p class:list={["text-[9px] uppercase tracking-widest font-bold mb-2", eyebrowClass]}>The finer details</p>
+  <h2 id="faq-heading" class="text-white/82 text-2xl font-semibold tracking-wide mb-5">Good questions.</h2>
+  <div class="faq-list">
     {items.map((item) => (
-      <details class="p-5 border border-white/6 rounded bg-black/20">
-        <summary class="cursor-pointer text-white/78 text-sm font-semibold">{item.question}</summary>
-        <p class="text-white/42 text-sm font-light leading-relaxed mt-3">{item.answer}</p>
+      <details class="craft-disclosure faq-item">
+        <summary>{item.question}</summary>
+        <div class="craft-disclosure-content"><p class="text-white/75 text-sm font-light leading-relaxed">{item.answer}</p></div>
       </details>
     ))}
   </div>

@@ -6,7 +6,7 @@ export type ServiceWindowRequest = {
   name: string;
   customerPhone: string;
   address?: string;
-  handoff: "dropoff" | "pickup";
+  handoff: "dropoff" | "pickup" | "pickup_only" | "delivery_only";
   requestedDay: string;
   dayPart: "morning" | "evening";
   requestSummary: string;

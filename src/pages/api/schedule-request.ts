@@ -18,9 +18,10 @@ export const POST: APIRoute = async ({ request }) => {
       return Response.json({ error: "Name, valid mobile number, requested day, and morning/evening preference are required." }, { status: 400 });
     }
     if (!input.consent) return Response.json({ error: "Text-message consent is required to coordinate a service window." }, { status: 400 });
-    const handoff = input.handoff === "pickup" ? "pickup" : "dropoff";
-    if (handoff === "pickup" && (!input.address || input.address.trim().length < 8)) {
-      return Response.json({ error: "A complete service address is required for pickup and return." }, { status: 400 });
+    const handoff = input.handoff === "pickup" || input.handoff === "pickup_only" || input.handoff === "delivery_only" ? input.handoff : "dropoff";
+    const handoffLabel = {pickup:"Pickup and delivery",pickup_only:"Pickup only",delivery_only:"Delivery only",dropoff:"Workshop drop-off and collection"}[handoff];
+    if (handoff !== "dropoff" && (!input.address || input.address.trim().length < 8)) {
+      return Response.json({ error: "A complete service address is required for pickup or delivery." }, { status: 400 });
     }
 
     const services = schedulingServices();
@@ -28,7 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
       "Miami Knife Guy — service-window request",
       `Name: ${input.name.trim()}`,
       `Phone: ${customerPhone}`,
-      `Handoff: ${handoff === "pickup" ? "Pickup and return" : "Shop drop-off"}`,
+      `Handoff: ${handoffLabel}`,
       input.address ? `Address: ${input.address.trim()}` : "",
       `Preference: ${input.requestedDay}, ${input.dayPart}`,
       input.travelEstimate ? `Travel estimate: ${input.travelEstimate}` : "",
@@ -86,7 +87,7 @@ export const POST: APIRoute = async ({ request }) => {
     const ownerMessage = [
       `MKG ${id} — new service request`,
       `${record.name} · ${record.customerPhone}`,
-      `${record.handoff === "pickup" ? `PICKUP · ${record.address}` : "DROP-OFF"}`,
+      `${handoffLabel.toUpperCase()}${record.handoff !== "dropoff" ? ` · ${record.address}` : ""}`,
       `${record.requestedDay} · ${record.dayPart.toUpperCase()}`,
       record.travelEstimate ? `Travel: ${record.travelEstimate}` : "",
       record.requestSummary,

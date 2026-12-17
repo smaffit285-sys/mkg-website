@@ -1,0 +1,26 @@
+---
+import { publishedPricing } from "../lib/mkgPricing";
+const categories = [
+  { name: "Standard knife repairs", rates: [["Minor repair","$6"],["Major repair","$8"]], note:"Added to sharpening; other damage is assessed before work begins." },
+  { name: "Japanese & specialty knife geometry", rates: [["Thin single bevel","$3/in"],["Thick single bevel","$5/in"],["Thin asymmetric","$3/in"],["Thick asymmetric","$4/in"]], note:"Yanagiba, fuguhiki, usuba, deba, sobabocho, kiridashi, and asymmetric sujihiki and gyuto are assessed by actual blade geometry." },
+  { name: "Specialty knife repairs", rates:[["Minor","$8"],["Moderate","$16"],["Major","$30"],["Severe","By quote"]] },
+  { name: "Thinning & rust removal", rates:[["Rust removal","$20/blade"],["Level 1 thinning","$20"],["Level 2 thinning","$40"],["Level 3 thinning","$60"],["Level 4 thinning","$100"]],note:"Sean confirms the appropriate level before work begins." },
+  { name: "White Glove care", rates: [["Complete knife care","+$10/knife"]], note:"Optional treatment, cleaning, finish care and packaging. Travel is separate; special handling instructions confirmed before work." },
+  { name: "Axes & garden tools", rates:[["Hatchets","$20"],["Axes","$25"],["Mauls","$30"],["Small garden tools","$15"],["Large garden tools","$25–30"]] },
+];
+---
+<section class="mkg-rate-guide mb-10" aria-label="Sharpening prices">
+  <p class="sub-eyebrow">Straightforward pricing</p>
+  <h2 class="text-white text-2xl font-semibold mb-5">Everyday knives. Exceptional edges.</h2>
+  <div class="rate-grid">
+    <article><h3>Standard knives</h3><p class="rate-price">$9 <span>up to 6 inches</span></p><p>+$1.50 per inch beyond 6 inches</p></article>
+    <article><h3>Serrated knives</h3><p class="rate-price">$12 <span>up to 6 inches</span></p><p>+$2 per inch beyond 6 inches</p></article>
+  </div>
+  <details class="craft-disclosure mb-4"><summary>Professional &amp; referral benefits</summary><div class="craft-disclosure-content"><div class="rate-offers"><div><strong>20% off</strong><span>Culinary professionals · proof of affiliation required</span></div><div><strong>20% off</strong><span>Bring a friend · open to everyone</span></div></div><p class="text-white/70 text-sm">Combine both benefits on eligible personal knife care. Sean confirms the final price.</p></div></details>
+  <p class="text-white/70 text-sm mb-4">For specialized work, explore the rates below. Sean confirms the condition, work and final price before service.</p>
+  <div class="faq-list">{categories.map(category => <details class="craft-disclosure"><summary>{category.name}</summary><div class="craft-disclosure-content"><dl class="rate-list">{category.rates.map(([label,price]) => <div><dt>{label}</dt><dd>{price}</dd></div>)}</dl>{category.note && <p class="text-white/65 text-sm mt-3">{category.note}</p>}</div></details>)}</div>
+  <p class="text-white/65 text-xs mt-4">{publishedPricing.travel}.</p>
+</section>
+<style>
+.rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.rate-grid article{padding:1.25rem;border:1px solid #ffffff20;border-radius:5px;background:#ffffff03}.rate-grid h3{color:#f2f2f5;font-weight:600}.rate-grid p{font-size:.9rem;color:#c5c5cc}.rate-grid .rate-price{font-size:2.5rem;color:#67e8f9;font-weight:700;margin:.2rem 0}.rate-grid article:nth-child(2) .rate-price{color:#f9a8d4}.rate-price span{font-size:.8rem;color:#d5d5dd;font-weight:400}.rate-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem}.rate-offers div{padding:.9rem 0;border-top:1px solid #ffffff18}.rate-offers strong{display:block;color:#67e8f9;font-size:1.15rem}.rate-offers div:nth-child(2) strong{color:#f9a8d4}.rate-offers span{font-size:.8rem;color:#d5d5dd}.rate-list div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #ffffff12;font-size:.9rem}.rate-list dt{color:#dedee4}.rate-list dd{color:#67e8f9;white-space:nowrap;font-weight:600}@media(max-width:480px){.rate-grid,.rate-offers{grid-template-columns:1fr}}
+</style>

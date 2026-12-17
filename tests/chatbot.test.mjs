@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { calculateSharpeningEstimate } from "../src/lib/mkgPricing.ts";
+import { calculateSharpeningEstimate, commercialVisitBase, pickupReturnBase } from "../src/lib/mkgPricing.ts";
 import { fallbackAssistantReply } from "../src/lib/mkgFallback.ts";
 import { ensurePhotoGuardrails, PHOTO_REVIEW_DISCLAIMER } from "../src/lib/mkgPhotoGuardrails.ts";
 
@@ -13,8 +13,8 @@ test("published knife rates are calculated deterministically", () => {
   ]);
   assert.equal(quote.lines[0].subtotal, 9);
   assert.equal(quote.lines[1].subtotal, 36);
-  assert.equal(quote.lines[2].subtotal, 24);
-  assert.equal(quote.knownTotal, 69);
+  assert.equal(quote.lines[2].subtotal, 22);
+  assert.equal(quote.knownTotal, 67);
   assert.equal(quote.needsReview, false);
 });
 
@@ -25,7 +25,7 @@ test("unknown specialty and heavy work are marked for review", () => {
   ]);
   assert.equal(quote.needsReview, true);
   assert.match(quote.lines[0].note, /requires photo or in-person review/i);
-  assert.match(quote.lines[1].note, /starts at \$20/i);
+  assert.match(quote.lines[1].note, /requires assessment/i);
 });
 
 test("rendered pages include the accessible assistant and scheduling controls", async () => {
@@ -44,7 +44,7 @@ test("local fallback answers core pricing and service questions", () => {
   assert.match(price, /\$9 minimum/);
   assert.match(price, /\$12 minimum/);
   const thinning = fallbackAssistantReply([{ role: "user", text: "Does my wedging knife need thinning?" }]);
-  assert.match(thinning, /\$16 per side/);
+  assert.match(thinning, /\$20, \$40, \$60/);
   const photos = fallbackAssistantReply([{ role: "user", text: "Take a look", images: [{}] }]);
   assert.match(photos, /not automatically sent to Sean/i);
   assert.match(photos, /text the photos/i);
@@ -93,11 +93,35 @@ test("offer questions stay in their own chatbot paths", () => {
   assert.match(club, /Miami Knife Club options/);
   assert.doesNotMatch(club, /Do not ship yet/);
   const restaurant = fallbackAssistantReply([{ role: "user", text: "What does Sharp After Dark cost?" }]);
-  assert.match(restaurant, /one-time restaurant reset starts at \$150/);
+  assert.match(restaurant, /\$80 minimum service visit/);
   assert.match(restaurant, /after the last ticket/);
   const exchange = fallbackAssistantReply([{ role: "user", text: "Does the knife exchange include shipping?" }]);
   assert.match(exchange, /\$99 with shipping included/);
   assert.match(exchange, /\/book\/knife-exchange\//);
   const course = fallbackAssistantReply([{ role: "user", text: "Is the online course included in Knife Club?" }]);
   assert.match(course, /planned and is not a current membership benefit/);
+});
+
+test("commercial visit base has no pricing cliff",()=>{
+  assert.deepEqual([1,5,10,11,15,19,20,21,40].map(commercialVisitBase),[80,80,80,82,90,98,100,105,200]);
+  for(let i=1;i<100;i++) assert.ok(commercialVisitBase(i+1)>=commercialVisitBase(i));
+});
+test("pickup and delivery are independent, $15 minimum per visit",()=>{
+  assert.deepEqual([7,10,15,20,22].map(miles=>pickupReturnBase(miles,1)),[15,15,15,20,22]);
+  assert.deepEqual([7,10,15,20,22].map(miles=>pickupReturnBase(miles,2)),[30,30,30,40,44]);
+  assert.equal(pickupReturnBase(15.1,1),16);
+  assert.equal(pickupReturnBase(20,0),0);
+});
+test("specialty geometry uses separate repair prices",()=>{
+  const q=calculateSharpeningEstimate([{edgeType:"thick_asymmetric",bladeLengthInches:8,quantity:1,repair:"moderate"},{edgeType:"thin_single_bevel",bladeLengthInches:6,quantity:1,repair:"major"}]);
+  assert.equal(q.knownTotal,96);
+});
+
+test("White Glove and professional benefits match current policy",()=>{
+ const reply=(text)=>fallbackAssistantReply([{role:"user",text}]);
+ assert.match(reply("What is White Glove packaging?"), /\$10 per knife/);
+ assert.match(reply("White Glove"), /Travel is separate/);
+ assert.match(reply("kosher handling"), /confirms special handling/);
+ assert.match(reply("professional discount"), /can be combined/);
+ assert.match(reply("restaurant knife service"), /every two weeks, monthly, or every two months/i);
 });

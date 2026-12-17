@@ -1,0 +1,78 @@
+---
+const groups = [
+  {name:"Knife Sharpening", icon:"sharpening", accent:"cyan", tagline:"Precision that you can feel.", action:"Explore your edge", services:[
+    {title:"Standard sharpening", body:"A clean, dependable working edge, tailored to the steel and how you use your knife. We remove only the material needed to restore cutting performance.", rate:"$9 up to 6 inches, plus $1.50 per inch beyond 6.", href:"/one-time-sharpening/", cta:"Explore sharpening"},
+    {title:"Serrated sharpening", body:"Care for the individual serrations and original blade profile, rather than treating a serrated knife like a straight edge.", rate:"$12 up to 6 inches, plus $2 per inch beyond 6.", href:"/one-time-sharpening/",cta:"Request sharpening"},
+    {title:"Japanese & specialty geometry", body:"Single-bevel and asymmetric knives deserve an approach matched to their geometry. Yanagiba, fuguhiki, usuba, deba, sobabocho, kiridashi, and asymmetric sujihiki and gyuto are assessed individually.",rate:"Thin single bevel $3/in; thick single bevel $5/in; thin asymmetric $3/in; thick asymmetric $4/in.",href:"/japanese-knife-sharpening-miami/",cta:"Explore specialty care"},
+    {title:"Miami Knife Club",body:"Recurring edge care for serious home kitchens. Choose a plan that keeps your knives ready for the work.",rate:"",href:"/miami-knife-club/",cta:"Explore the Knife Club"}]},
+  {name:"Repair & Restoration",icon:"restoration",accent:"pink",tagline:"Some things are worth preserving.",action:"Rediscover your knives",services:[
+    {title:"Chip & tip repair",body:"Restore damaged edges and broken tips with respect for the original profile. Sean assesses the extent of damage and the steel before proceeding.",rate:"Standard knives: minor $6, major $8. Specialty knives: minor $8, moderate $16, major $30, severe by quote. Added to sharpening.",href:"/knife-repair-restoration-miami/",cta:"Explore restoration"},
+    {title:"Rust removal",body:"Careful corrosion removal to preserve the blade and its finish where possible. Deep pitting and extensive damage require assessment.",rate:"$20 per blade.",href:"/send-photos/",cta:"Send photos"},
+    {title:"Blade thinning",body:"A knife can be sharp but still wedge in food. Thinning reduces excess thickness behind the edge and restores cutting geometry.",rate:"Level 1 $20 · Level 2 $40 · Level 3 $60 · Level 4 $100. Level confirmed after assessment.",href:"/knife-sharpening-guide/#thinning-price",cta:"Learn about thinning"}]},
+  {name:"Restaurant & Hotel Programs",icon:"hospitality",accent:"cyan",tagline:"For the food. For the craft. For the guest.",action:"Discuss your kitchen’s needs",price:"From $5 per knife",services:[
+    {title:"Professional kitchen care",body:"Consistent edges. Reliable service. Sharpening scheduled around your kitchen’s operations.",rate:"Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Recurring service agreement required: every two weeks, monthly, or every two months.",href:"/book/restaurant/",cta:"Discuss your kitchen’s needs"},
+    {title:"Sharp After Dark",body:"Collection after your last ticket and return before next-day prep, on an agreed schedule. Protect the line without interrupting service.",rate:"",href:"/sharp-after-dark/",cta:"Explore Sharp After Dark"},
+    {title:"Steak knife service",body:"Every cut matters, including the one the guest makes. Keep your dining-room knives consistent with the experience you serve.",rate:"",href:"/steak-knife-sharpening-miami-restaurants/",cta:"Explore dining-room care"}]},
+  {name:"White Glove Care",icon:"white-glove",accent:"pink",tagline:"Exceptional care. Entirely on your terms.",action:"Tailor your experience",services:[
+    {title:"Complete White Glove care",body:"The finishing touches, tailored to your knives: hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, thoughtful packaging and a personal introduction to maintenance. Special handling instructions, including kosher or halal requirements, are discussed with Sean before work begins.",rate:"+$10 per knife, in addition to sharpening or restoration. Add pickup or delivery if desired.",href:"/book/home/?intent=white-glove",cta:"Request White Glove care"},
+    {title:"Door-to-door service",body:"Choose pickup, delivery, or both. Add White Glove care if you want exceptional attention to finish and presentation.",rate:"$1 per driving mile from the workshop, with a $15 minimum per pickup or delivery. Choose either or both. Distance and timing confirmed before booking.",href:"/book/home/?intent=door-to-door",cta:"Arrange transportation"},
+    {title:"Individual care enhancements",body:"Choose fine edge finishing, hand polishing, compatible handle conditioning, special cleaning or packaging, or maintenance guidance. Sean confirms special handling requirements.",rate:"Individual enhancements by quote.",href:"/book/home/?intent=white-glove-custom",cta:"Tailor your care"}]}
+];
+---
+<div class="mkg-service-choices" aria-label="Explore MKG services">
+  {groups.map((g,i)=><details class:list={["mkg-service-choice",g.accent]} data-service-group>
+    <summary>
+      <div class="mkg-emblem"><img src={`/images/services/emblems/${g.icon}-quiet.webp`} alt="" width="144" height="112" decoding="async" /></div>
+      <h2>{g.name}</h2><p>{g.tagline}</p>
+      {g.price && <strong class="mkg-service-price">{g.price}</strong>}
+      <span class="mkg-service-action">{g.action} <span aria-hidden="true">⌄</span></span>
+    </summary>
+    <div class="mkg-service-options">
+      {g.services.map((service,j)=><a href={service.href} data-service-dialog={`mkg-service-${i}-${j}`}>{service.title}<span aria-hidden="true">›</span></a>)}
+    </div>
+    {g.services.map((service,j)=><dialog id={`mkg-service-${i}-${j}`} class="mkg-service-dialog" aria-labelledby={`mkg-service-title-${i}-${j}`}>
+      <div class="mkg-dialog-inner">
+        <button type="button" class="mkg-dialog-close" data-close aria-label="Close service details">×</button>
+        <p class="sub-eyebrow">{g.name}</p><h3 id={`mkg-service-title-${i}-${j}`}>{service.title}</h3>
+        <p>{service.body}</p>{service.rate && <p class="mkg-dialog-rate">{service.rate}</p>}
+        <a href={service.href} class="panel-cta-btn panel-cta-ghost">{service.cta} →</a>
+      </div>
+    </dialog>)}
+  </details>)}
+</div>
+<style>
+.mkg-service-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,2rem);margin:2rem 0 3rem;align-items:start}
+.mkg-service-choice{--service-accent:103,232,249;position:relative;min-width:0;color:#e8e8eb}.mkg-service-choice.pink{--service-accent:244,114,182}
+.mkg-service-choice summary{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;list-style:none;padding:.75rem .25rem;min-height:15rem;gap:.55rem}.mkg-service-choice summary::-webkit-details-marker{display:none}
+.mkg-emblem{position:relative;isolation:isolate;width:100%;height:112px;display:grid;place-items:center}.mkg-emblem::before{content:"";position:absolute;inset:8% 5%;background:radial-gradient(ellipse,rgba(var(--service-accent),.19),transparent 70%);opacity:0;transition:opacity .25s;z-index:-1}
+.mkg-emblem img{width:144px;height:112px;max-width:100%;object-fit:contain;mix-blend-mode:lighten}.mkg-service-choice summary:hover .mkg-emblem::before,.mkg-service-choice summary:focus-visible .mkg-emblem::before,.mkg-service-choice[open] .mkg-emblem::before{opacity:1}
+.mkg-service-choice h2{font:inherit;font-size:1.05rem;font-weight:600;line-height:1.35;color:#efeff1;margin:0}.mkg-service-choice p{font-size:.84rem;color:#b9bac1;line-height:1.55;margin:0}.mkg-service-price{font-size:.95rem;font-weight:600;color:rgb(var(--service-accent))}
+.mkg-service-action{font-size:.79rem;color:#c6c6cc;margin-top:auto}.mkg-service-action span{display:inline-block;margin-left:.25rem;transition:transform .2s}.mkg-service-choice[open] .mkg-service-action span{transform:rotate(180deg)}
+.mkg-service-choice summary:hover .mkg-service-price,.mkg-service-choice[open] .mkg-service-price{text-shadow:0 0 10px rgba(var(--service-accent),.35)}
+.mkg-service-choice summary:hover .mkg-service-action,.mkg-service-choice[open] .mkg-service-action{color:rgb(var(--service-accent))}
+.mkg-service-options{border-top:1px solid #ffffff20;padding:.3rem 0;background:#101116;box-shadow:0 10px 25px #0006}.mkg-service-options a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem .8rem;color:#dedee5;font-size:.83rem;text-decoration:none;line-height:1.4}.mkg-service-options a:hover,.mkg-service-options a:focus-visible{color:#fff;background:rgba(var(--service-accent),.075);text-shadow:0 0 9px rgba(var(--service-accent),.3)}
+.mkg-service-choice summary:focus-visible,.mkg-service-options a:focus-visible,.mkg-dialog-close:focus-visible{outline:2px solid rgb(var(--service-accent));outline-offset:3px}
+.mkg-service-dialog{margin:auto;width:min(90vw,37rem);max-height:85vh;overflow:auto;padding:0;background:#111217;color:#f0f0f3;border:1px solid #ffffff38;border-radius:6px;box-shadow:0 20px 90px #000b}.mkg-service-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.mkg-dialog-inner{position:relative;padding:clamp(1.4rem,5vw,2.5rem)}.mkg-dialog-inner h3{font:inherit;font-size:1.6rem;font-weight:600;margin:.5rem 0 1rem}.mkg-dialog-inner p:not(.sub-eyebrow){font-size:1rem;line-height:1.7;color:#d4d4db;margin-bottom:1rem}.mkg-dialog-inner .mkg-dialog-rate{border-top:1px solid #ffffff20;padding-top:1rem}.mkg-dialog-close{position:absolute;right:.65rem;top:.5rem;background:transparent;color:#ddd;border:0;font-size:1.5rem;cursor:pointer;width:44px;height:44px}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){.mkg-service-choice[open]{z-index:5}.mkg-service-options{position:absolute;top:100%;left:0;right:0;border:1px solid #ffffff20;border-radius:4px}}
+@media(max-width:900px){.mkg-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.mkg-service-choice summary{min-height:14rem}}@media(max-width:420px){.mkg-service-choices{gap:.75rem}.mkg-service-choice h2{font-size:.95rem}.mkg-service-choice p{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.mkg-emblem::before,.mkg-service-action span{transition:none}}
+</style>
+<script>
+const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-service-group]"));
+const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
+groups.forEach(group => {
+  group.addEventListener("pointerenter", () => { if (hover.matches && !document.querySelector(".mkg-service-dialog[open]") && !groups.some(other=>other!==group && other.contains(document.activeElement))) group.open = true; });
+  group.addEventListener("pointerleave", () => { if (hover.matches && !group.contains(document.activeElement) && !group.querySelector("dialog[open]")) group.open = false; });
+  group.addEventListener("toggle", () => { if (group.open) groups.forEach(other => { if (other !== group && !other.contains(document.activeElement) && !other.querySelector("dialog[open]")) other.open=false; }); });
+  group.addEventListener("focusout", event => { if (hover.matches && !group.contains(event.relatedTarget as Node | null) && !group.matches(":hover") && !group.querySelector("dialog[open]")) group.open=false; });
+});
+document.querySelectorAll<HTMLAnchorElement>("[data-service-dialog]").forEach(link=>link.addEventListener("click",event=>{
+  const dialog=document.getElementById(link.dataset.serviceDialog || "") as HTMLDialogElement | null;
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog || typeof dialog.showModal!=="function") return;
+  event.preventDefault(); dialog.showModal();
+}));
+document.querySelectorAll<HTMLDialogElement>(".mkg-service-dialog").forEach(dialog=>{
+  dialog.querySelector("[data-close]")?.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+});
+</script>

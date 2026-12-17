@@ -1,7 +1,7 @@
 export type GoogleReview = {
   name: string;
   body: string;
-  rating: 5;
+  rating: 1 | 2 | 3 | 4 | 5;
 };
 
 export const googleReviews: GoogleReview[] = [

@@ -4,7 +4,7 @@ import "../styles/edge-guide-interactions.css";
 
 export const prerender = true;
 
-const thinningPrice = "Thinning starts at $16 per side of the knife and increases with the scope of the work. Final charges vary with the amount of material removed, the labor required, abrasives consumed, and the total time spent on the work.";
+const thinningPrice = "Thinning is priced by level: level 1 $20, level 2 $40, level 3 $60, and level 4 $100. Sean confirms the appropriate level after assessing blade geometry and the work required.";
 const questions = [
   {
     question: "Why does my knife feel sharp but still wedge in food?",
@@ -61,7 +61,7 @@ const articleSchema = {
 ---
 <RouteShell
   title="Knife Sharpening & Thinning Guide | Miami Knife Guy"
-  description="Why does a sharp knife still wedge? Explore sharpening, thinning from $16 per side, edge angles, and repair with Miami Knife Guy in North Miami Beach."
+  description="Why does a sharp knife still wedge? Explore sharpening, thinning from $20, edge angles, and repair with Miami Knife Guy in North Miami Beach."
   canonicalPath="/knife-sharpening-guide/"
   pageClass="edge-guide-page"
   schema={[articleSchema, faqSchema]}
@@ -82,7 +82,7 @@ const articleSchema = {
           <p class="guide-eyebrow">Start with what you feel</p>
           <h2 id="answers-heading">Sharp is only part of the story.</h2>
           {questions.map((item, index) => (
-            <details open={index === 0}>
+            <details>
               <summary>{item.question}</summary>
               <div class="guide-answer">
                 {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -114,7 +114,7 @@ const articleSchema = {
       <section class="guide-pricing" id="thinning-price" aria-labelledby="pricing-heading">
         <p class="guide-eyebrow">Thinning · Priced to the work</p>
         <h2 id="pricing-heading">How much does knife thinning cost?</h2>
-        <p class="guide-price">From $16 per side of the knife</p>
+        <p class="guide-price">From $20 · four levels of care</p>
         <p>{thinningPrice}</p>
         <a href="/send-photos/?intent=thinning">Ask about thinning your knife →</a>
       </section>

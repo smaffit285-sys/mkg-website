@@ -45,23 +45,23 @@ const showResidential = mode !== "commercial";
           <span>Residential</span>
           <span>Shop service</span>
         </div>
-        <h3>Drop off—or arrange pickup and return.</h3>
+        <h3>Drop off, or let us come to you.</h3>
         <p>{serviceLogistics.residentialService}</p>
         <p class="service-logistics-note">{serviceLogistics.rushService}</p>
       </article>
     )}
 
-    <article class="service-logistics-card service-logistics-card--neutral">
+    {showResidential && <article class="service-logistics-card service-logistics-card--neutral">
       <div class="service-logistics-card-topline">
-        <span>Pickup + return</span>
+        <span>Pickup &amp; delivery</span>
         <span>Travel is separate</span>
       </div>
-      <div class="service-logistics-rate" aria-label="Pickup and return priced at one dollar per total driven mile for any knife count">
-        <span><strong>$1</strong><small>per total driven mile</small></span>
-        <span class="service-logistics-free">Any knife count</span>
+      <div class="service-logistics-rate" aria-label="One dollar per driving mile, fifteen dollar minimum per pickup or delivery">
+        <span><strong>$1</strong><small>per driving mile</small></span>
+        <span class="service-logistics-free">$15 minimum / visit</span>
       </div>
       <p>{serviceLogistics.pickupRule}</p>
       <p class="service-logistics-note">The exact travel fee and timing are confirmed before scheduling.</p>
-    </article>
+    </article>}
   </div>
 </section>

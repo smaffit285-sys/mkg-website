@@ -1,9 +1,9 @@
 export type QuoteItem = {
   description?: string;
-  edgeType: "fine" | "serrated" | "thin_single_bevel" | "thick_single_bevel" | "specialty";
+  edgeType: "fine" | "serrated" | "thin_single_bevel" | "thick_single_bevel" | "thin_asymmetric" | "thick_asymmetric" | "specialty";
   bladeLengthInches?: number;
   quantity: number;
-  repair?: "none" | "minor" | "major" | "heavy";
+  repair?: "none" | "minor" | "moderate" | "major" | "heavy" | "severe";
 };
 
 const money = (value: number) => `$${value.toFixed(value % 1 === 0 ? 0 : 2)}`;
@@ -15,7 +15,7 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
 
   for (const item of items) {
     const quantity = Math.max(1, Math.floor(item.quantity || 1));
-    const length = item.bladeLengthInches;
+    const length = item.bladeLengthInches != null && Number.isFinite(item.bladeLengthInches) && item.bladeLengthInches > 0 ? item.bladeLengthInches : undefined;
     let unitPrice: number | undefined;
     let note: string | undefined;
 
@@ -31,18 +31,23 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
     } else if (item.edgeType === "thick_single_bevel") {
       if (length == null) note = "Blade length needed for an exact published-rate estimate.";
       else unitPrice = length * 5;
+    } else if (item.edgeType === "thin_asymmetric" || item.edgeType === "thick_asymmetric") {
+      if (length == null) note = "Blade length needed for an exact published-rate estimate.";
+      else unitPrice = length * (item.edgeType === "thin_asymmetric" ? 3 : 4);
     } else {
       note = "Specialty work requires photo or in-person review.";
     }
 
     if (unitPrice == null) needsReview = true;
     let repairPrice = 0;
-    if (item.repair === "minor") repairPrice = 6;
-    if (item.repair === "major") repairPrice = 10;
-    if (item.repair === "heavy") {
-      repairPrice = 20;
+    const specialtyGeometry = ["thin_single_bevel", "thick_single_bevel", "thin_asymmetric", "thick_asymmetric"].includes(item.edgeType);
+    if (item.repair === "minor") repairPrice = specialtyGeometry ? 8 : 6;
+    if (item.repair === "major") repairPrice = specialtyGeometry ? 30 : 8;
+    if (item.repair === "moderate" && specialtyGeometry) repairPrice = 16;
+    if (item.repair === "heavy" || item.repair === "severe" || (item.repair === "moderate" && !specialtyGeometry) || (item.edgeType === "specialty" && item.repair && item.repair !== "none")) {
       needsReview = true;
-      note = [note, "Heavy or specialty repair starts at $20 and needs review."].filter(Boolean).join(" ");
+      repairPrice = 0;
+      note = [note, "Repair price requires assessment; not included in the known subtotal."].filter(Boolean).join(" ");
     }
 
     const subtotal = unitPrice == null ? undefined : (unitPrice + repairPrice) * quantity;
@@ -72,13 +77,32 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
 export const publishedPricing = {
   fineEdge: "$9 minimum for knives 6 inches or smaller; $1.50 per inch above 6 inches",
   serrated: "$12 minimum for knives 6 inches or smaller; $2 per inch above 6 inches",
-  repairs: "Minor $6; major $10; heavy or specialty from $20+, added to sharpening",
+  repairs: "Standard knives: minor $6; major $8. Other damage assessed by quote.",
   thinSingleBevel: "$3 per inch",
   thickSingleBevel: "$5 per inch",
-  thinning: "From $16 per side; varies with material removed, labor, abrasives, and time",
-  whiteGlove: "Condition and scope reviewed before pricing",
-  travel: "$1 per total driven mile, rounded up, for any knife count; Sean confirms the route before scheduling",
-  restaurantReset: "From $150",
-  restaurantRecurring: "Typically from $250 per month",
+  thinAsymmetric: "$3 per inch",
+  thickAsymmetric: "$4 per inch",
+  specialtyRepairs: "Minor $8; moderate $16; major $30; severe by quote",
+  rustRemoval: "$20 per blade",
+  thinning: "Level 1 $20; level 2 $40; level 3 $60; level 4 $100; level confirmed after assessment",
+  whiteGlove: "+$10 per knife in addition to sharpening or restoration; travel is separate",
+  travel: "$1 per driving mile from the workshop, with a $15 minimum per pickup or delivery. Choose either or both. Sean confirms the final charge.",
+  restaurantReset: "Discuss your kitchen’s needs with Sean",
+  restaurantRecurring: "Preferred volume pricing; $80 minimum service visit; repairs, modifications and equipment separate; recurring service agreement required: every two weeks, monthly, or every two months",
+  professionalDiscount: "20% off eligible personal knife care with proof of culinary affiliation",
+  referralDiscount: "Additional 20% bring-a-friend discount, open to everyone; may be combined with the professional discount; Sean confirms final eligibility and total",
   club: "Essential Edge $39/month; Chef's Drawer $99/month; Private Kitchen Concierge from $199/month",
 } as const;
+
+// Internal visit-rate calculation. Do not expose the intermediate tier as an advertised offer.
+export function commercialVisitBase(count: number) {
+  if (!Number.isInteger(count) || count < 1) throw new RangeError("Positive whole knife count required");
+  return count <= 10 ? 80 : count <= 20 ? 80 + (count - 10) * 2 : count * 5;
+}
+
+// Independent pickup and delivery visits; distance is one-way from the workshop.
+export function pickupReturnBase(oneWayMiles: number, visits: number = 2) {
+  if (!Number.isFinite(oneWayMiles) || oneWayMiles < 0) throw new RangeError("Valid distance required");
+  if (![0, 1, 2].includes(visits)) throw new RangeError("Choose zero, one or two visits");
+  return Math.max(15, Math.ceil(oneWayMiles)) * visits;
+}

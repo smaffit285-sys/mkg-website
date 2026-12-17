@@ -46,7 +46,7 @@ test('home cook starts with two choices and can request service with only a name
   assert.equal(shell.querySelector('[data-step="3"]').hidden, false);
   form.elements.namedItem('name').value = 'Test Customer';
   form.elements.namedItem('phone').value = '3055550100';
-  choose(win, form, 'handoffPreference', 'shop_dropoff');
+  // No transport selected: workshop handoff is the default.
   let saved;
   win.fetch = async (url, options) => { saved = JSON.parse(options.body); return { ok: true, json: async () => ({ ok: true }) }; };
   const fallback = shell.querySelector('[data-sms-fallback]');
@@ -75,17 +75,17 @@ test('culinary pro branches to personal or restaurant; restaurant fields appear 
   choose(win, form, 'customerRole', 'restaurant');
   next(shell, 1);
   assert.equal(shell.querySelector('[data-restaurant-details]').hidden, false);
-  form.elements.namedItem('knifeVolumeRange').value = '11-25';
+  form.elements.namedItem('knifeVolumeRange').value = '11-19';
   form.elements.namedItem('knifeVolumeRange').dispatchEvent(new win.Event('change', { bubbles: true }));
   choose(win, form, 'otherEquipment', 'yes');
   assert.equal(shell.querySelector('[data-equipment-details]').hidden, false);
   next(shell, 2);
   assert.equal(shell.querySelector('[data-business-field]').hidden, false);
   assert.equal(form.elements.namedItem('business').required, true);
-  choose(win, form, 'handoffPreference', 'pickup_return');
+  const pickup = form.elements.namedItem('pickupRequested'); pickup.checked = true; pickup.dispatchEvent(new win.Event('change',{bubbles:true}));
   assert.equal(shell.querySelector('[data-pickup-fields]').hidden, false);
   assert.equal(form.elements.namedItem('address').required, true);
-  assert.equal(form.elements.namedItem('knifeVolume').value, '18');
+  assert.equal(form.elements.namedItem('knifeVolume').value, '15');
 });
 
 test('restaurant entry skips the role question but lets the customer go back', () => {
@@ -130,7 +130,7 @@ test('unsupported photo sharing offers a prepared text and asks the customer to 
   next(shell, 2);
   form.elements.namedItem('name').value = 'Photo Customer';
   form.elements.namedItem('phone').value = '3055550100';
-  choose(win, form, 'handoffPreference', 'shop_dropoff');
+  // No transport selected: workshop handoff is the default.
   win.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) });
   const fallback = shell.querySelector('[data-sms-fallback]');
   let opened = '';
@@ -202,4 +202,17 @@ test('general contact questions use a CRM-backed request form',()=>{
   assert.equal(form.id,'contact-request');
   assert.equal(form.elements.source.value,'public_contact');
   assert.equal(form.elements.question.required,true);
+});
+
+test('transportation options are independent and White Glove is preselected only on request',()=>{
+  const {win,form,shell}=quickPage('book/home/','?intent=white-glove');
+  assert.equal(form.elements.namedItem('whiteGloveRequested').checked,true);
+  const pickup=form.elements.namedItem('pickupRequested'),delivery=form.elements.namedItem('deliveryRequested');
+  const toggle=(control,checked)=>{control.checked=checked;control.dispatchEvent(new win.Event('change',{bubbles:true}));};
+  assert.equal(form.elements.namedItem('handoffPreference').value,'shop_dropoff');
+  toggle(delivery,true);assert.equal(form.elements.namedItem('handoffPreference').value,'delivery_only');
+  toggle(pickup,true);assert.equal(form.elements.namedItem('handoffPreference').value,'pickup_return');
+  toggle(delivery,false);assert.equal(form.elements.namedItem('handoffPreference').value,'pickup_only');
+  toggle(pickup,false);assert.equal(form.elements.namedItem('handoffPreference').value,'shop_dropoff');
+  assert.equal(shell.querySelector('[data-pickup-fields]').hidden,true);
 });

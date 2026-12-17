@@ -34,7 +34,7 @@ const buttonClass = accent === "pink" ? "panel-cta-pink" : "panel-cta-cyan";
       <section>
         <p class="sub-eyebrow">{eyebrow}</p>
         <h1 class:list={[headlineClass, "text-4xl lg:text-5xl mb-6"]}>{headline}</h1>
-        <p class="sub-body mb-10">{intro}</p>
+        <p class="sub-body mb-6">{intro}</p>
 
         <div class="mb-10">
           {highlights.map((item) => (
@@ -52,10 +52,7 @@ const buttonClass = accent === "pink" ? "panel-cta-pink" : "panel-cta-cyan";
       </section>
 
       <aside class="space-y-7">
-        <div class="p-7 border border-white/6 rounded bg-white/[0.02]">
-          <p class="sub-eyebrow">{detailTitle}</p>
-          <p class="sub-body text-sm">{detail}</p>
-        </div>
+        <details class="craft-disclosure"><summary>{detailTitle}</summary><div class="craft-disclosure-content"><p class="sub-body text-sm">{detail}</p></div></details>
         <FAQSection items={faq} accent={accent} />
       </aside>
     </div>
