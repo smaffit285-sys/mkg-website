@@ -21,11 +21,12 @@ const choices = [
     <div class="panel-inner"><div class="max-w-4xl mx-auto">
       <p class="sub-eyebrow">Book Miami Knife Guy</p>
       <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">Let’s get your edge back.</h1>
-      <p class="sub-body">Choose the offer that fits your kitchen. Each request goes to Sean for review before service is confirmed.</p>
+      <p class="sub-body">Choose what you need. Sean will confirm the details with you.</p>
       <nav class="booking-choices" aria-label="Choose your service">
-        {choices.map(choice => <a href={choice.href} class="booking-choice" data-referral-link><h2>{choice.title}</h2><p>{choice.copy}</p><span aria-hidden="true">→</span></a>)}
+        {choices.slice(0,6).map(choice => <a href={choice.href} class="booking-choice" data-referral-link><h2>{choice.title}</h2><p>{choice.copy}</p><span aria-hidden="true">→</span></a>)}
       </nav>
-      <p class="booking-assurance">Your form details are saved to MKG when the connection is available; you can also text Sean. He’ll confirm the work, timing, and drop-off or collection details with you before service is scheduled.</p>
+      <details class="craft-disclosure mb-6"><summary>Workshops, experiences &amp; knife exchange</summary><div class="craft-disclosure-content"><nav class="booking-choices" aria-label="Special experiences">{choices.slice(6).map(choice => <a href={choice.href} class="booking-choice" data-referral-link><h2>{choice.title}</h2><p>{choice.copy}</p><span aria-hidden="true">→</span></a>)}</nav></div></details>
+      <p class="booking-assurance">Your request goes to Sean when connected. He’ll confirm the work, price, timing and handoff before you’re booked. You can also text him directly.</p>
       <div class="request-actions mt-6"><a class="panel-cta-btn panel-cta-ghost" href="tel:+13059095773">Talk to Sean · (305) 909-5773</a><a href="/services/" class="request-phone">View services &amp; pricing →</a></div>
     </div></div>
   </main>
