@@ -2,6 +2,7 @@
 import RouteShell from "../../components/RouteShell.astro";
 import CustomerFlowPage from "../../components/CustomerFlowPage.astro";
 import QuickIntake from "../../components/QuickIntake.astro";
+import FAQSection from "../../components/FAQSection.astro";
 
 export const prerender = true;
 
@@ -53,11 +54,6 @@ const faqSchema = {
 
     <QuickIntake mode="mail_in" />
 
-    <section class="mb-10" aria-labelledby="mail-in-faq-heading">
-      <h2 id="mail-in-faq-heading" class="text-white/86 text-2xl font-semibold mb-5">Mail-in questions</h2>
-      <div class="space-y-3">
-        {faq.map(item => <details class="intake-logistics"><summary>{item.question}</summary><p class="sub-body mt-4">{item.answer}</p></details>)}
-      </div>
-    </section>
+    <FAQSection items={faq} class="mb-10" />
   </CustomerFlowPage>
 </RouteShell>
