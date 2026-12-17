@@ -1,5 +1,6 @@
 ---
 import ServiceLogistics from "./ServiceLogistics.astro";
+import SharpeningRateGuide from "./SharpeningRateGuide.astro";
 import { sharpeningServices } from "../config/sharpeningServices";
 ---
 <!-- ====================================================
@@ -13,12 +14,13 @@ PANEL: SERVICES
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
 <a class="service-tile craft-service-tile block" href="/one-time-sharpening/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h20l-3 5H3zM5 19L22 6l5 2-2 5-14 7M22 6l5-4 4 4-4 4M3 28h24"/></svg><h2 class="service-tile-title">Knife Sharpening</h2><p class="service-tile-body">A clean, dependable edge for the knives you use every day.</p><div class="price-tag">From $9</div><span class="craft-service-link">Explore sharpening →</span></a>
-<a class="service-tile craft-service-tile block" href="/knife-repair-restoration-miami/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h26l-4 4-7 2v4h5v3H9v-3h5v-4l-6-2zM20 3l4-2 5 5-3 3-3-2-7 9-3-2 7-9z"/></svg><h2 class="service-tile-title">Repair &amp; Restoration</h2><p class="service-tile-body">Chips, broken tips, worn profiles and blades worth saving.</p><div class="price-tag">Repairs from $6</div><span class="craft-service-link">Explore restoration →</span></a>
-<a class="service-tile craft-service-tile block" href="/sharp-after-dark/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23h26M5 20a11 11 0 0 1 22 0M16 6v3M14 5h4M2 27h28M8 16l7-5"/></svg><h2 class="service-tile-title">Restaurant &amp; Hotel Programs</h2><p class="service-tile-body">Knife fleets ready for prep, service and the guest experience.</p><div class="price-tag">From $150 reset</div><span class="craft-service-link">Explore kitchen programs →</span></a>
-<a class="service-tile craft-service-tile block" href="/japanese-knife-sharpening-miami/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24l4-9 7 2 6-9 6 3-7 12-9 5zM15 17l-3 6M22 5v-3M25 8h5M4 9l2 2-2 2-2-2z"/></svg><h2 class="service-tile-title">White Glove Knife Care</h2><p class="service-tile-body">Refined edges, finish care and attention to the details.</p><div class="price-tag">From $30/knife</div><span class="craft-service-link">Explore premium care →</span></a>
+<a class="service-tile craft-service-tile block" href="/knife-repair-restoration-miami/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h26l-4 4-7 2v4h5v3H9v-3h5v-4l-6-2zM20 3l4-2 5 5-3 3-3-2-7 9-3-2 7-9z"/></svg><h2 class="service-tile-title">Repair &amp; Restoration</h2><p class="service-tile-body">Chips, broken tips, worn profiles and blades worth saving.</p><span class="craft-service-link">Explore restoration →</span></a>
+<a class="service-tile craft-service-tile block" href="/sharp-after-dark/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23h26M5 20a11 11 0 0 1 22 0M16 6v3M14 5h4M2 27h28M8 16l7-5"/></svg><h2 class="service-tile-title">Restaurant &amp; Hotel Programs</h2><p class="service-tile-body">Knife fleets ready for prep, service and the guest experience.</p><span class="craft-service-link">Explore kitchen programs →</span></a>
+<a class="service-tile craft-service-tile block" href="/japanese-knife-sharpening-miami/"><svg class="craft-service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24l4-9 7 2 6-9 6 3-7 12-9 5zM15 17l-3 6M22 5v-3M25 8h5M4 9l2 2-2 2-2-2z"/></svg><h2 class="service-tile-title">White Glove Knife Care</h2><p class="service-tile-body">Refined edges, finish care and attention to the details.</p><span class="craft-service-link">Explore premium care →</span></a>
 </div>
 <p class="sub-body text-sm mb-8"><a class="text-cyan-300 underline underline-offset-4" href="/book/">Ready to get your edge back? Book service →</a></p>
 
+<SharpeningRateGuide />
 <details class="craft-disclosure mb-6"><summary>Pickup, drop-off &amp; delivery<span>How handoff works · travel priced separately</span></summary><div class="craft-disclosure-content"><ServiceLogistics mode="overview" /></div></details>
 
 <details class="craft-disclosure mb-6"><summary>Specialty tools &amp; equipment<span>Shears, workshop tools and specialty blades</span></summary><div class="craft-disclosure-content">
@@ -55,22 +57,14 @@ PANEL: SERVICES
 
 </div></details>
 
-<details class="craft-disclosure mb-6"><summary>Detailed pricing &amp; workshops<span>Full à la carte rates, experiences and knife exchange</span></summary><div class="craft-disclosure-content">
+<details class="craft-disclosure mb-6"><summary>Other services &amp; workshops<span>White Glove care, experiences and knife exchange</span></summary><div class="craft-disclosure-content">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
 <div>
 <p class="text-sm uppercase tracking-widest text-white/65 font-bold mb-4">&Agrave; la Carte</p>
 <div class="space-y-0">
 <div class="flex justify-between items-start py-3 border-b border-white/5">
-<div><div class="text-white/72 text-sm font-semibold mb-0.5">Working Edge Sharpening</div><div class="text-white/65 text-xs font-light">Fine edge: $9 minimum up to 6&quot;, then $1.50/in &middot; Serrated: $12 minimum, then $2/in</div></div>
-<div class="text-cyan-400 text-sm font-bold whitespace-nowrap ml-4">From $9</div>
-</div>
-<div class="flex justify-between items-start py-3 border-b border-white/5">
-<div><div class="text-white/72 text-sm font-semibold mb-0.5">Repairs</div><div class="text-white/65 text-xs font-light">Minor repair $6 &middot; Major repair $10 &middot; Heavy, cleaver, axe, or specialty repair from $20+ · Thinning starts at $16 per side and scales with material removed, labor, abrasives, and time.</div></div>
-<div class="text-cyan-400 text-sm font-bold whitespace-nowrap ml-4">Base + repair</div>
-</div>
-<div class="flex justify-between items-start py-3 border-b border-white/5">
 <div><div class="text-white/72 text-sm font-semibold mb-0.5">Premium &amp; White Glove Care</div><div class="text-white/65 text-xs font-light">Performance finish upgrades, handle care, aesthetic refresh, polish, coating, and careful packaging when requested</div></div>
-<div class="text-cyan-400 text-sm font-bold whitespace-nowrap ml-4">From $30/knife</div>
+<div class="text-cyan-400 text-sm font-bold whitespace-nowrap ml-4">By quote</div>
 </div>
 <div class="flex justify-between items-start py-3 border-b border-white/5">
 <div><div class="text-white/72 text-sm font-semibold mb-0.5">Pickup &amp; Return</div><div class="text-white/65 text-xs font-light">Priced separately from sharpening at $1 per total driven mile for any knife count</div></div>
