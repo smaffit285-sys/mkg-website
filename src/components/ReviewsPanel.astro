@@ -1,7 +1,7 @@
 ---
 import { GOOGLE_REVIEW_URL } from "../config/site";
 import { featuredGoogleReviews } from "../data/googleReviews";
-const isLongReview = (body: string) => body.length > 180;
+import GoogleReviewCard from "./GoogleReviewCard.astro";
 ---
 <!-- ====================================================
 PANEL: REVIEWS
@@ -23,42 +23,12 @@ PANEL: REVIEWS
 </div>
 </div>
 
-<div class="review-grid grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-{featuredGoogleReviews.map((review, index) => (
-<article class="review-card">
-<div class="star-row" aria-label={`${review.rating} out of 5 stars`}>&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<p class="review-quote review-quote-preview whitespace-pre-line">&ldquo;{review.body}&rdquo;</p>
-<div class="review-card-actions">
-{isLongReview(review.body) && (
-  <button type="button" class="review-read-more" data-review-open={`review-${index}`} aria-controls={`review-${index}`}>
-    Read more
-  </button>
-)}
+<div class="review-grid grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+{featuredGoogleReviews.slice(0,6).map((review,index) => <GoogleReviewCard {review} {index} />)}
 </div>
-<div class="review-author flex items-center gap-3">
-<div class:list={[
-  "w-8 h-8 rounded-full border flex items-center justify-center text-[11px] font-bold",
-  index % 2 === 0
-    ? "bg-cyan-900/40 border-cyan-500/20 text-cyan-400"
-    : "bg-pink-900/40 border-pink-500/20 text-pink-400",
-]}>{review.name.charAt(0).toUpperCase()}</div>
-<div>
-<div class="review-source" style="font-size:13.5px;">{review.name}</div>
-<div class="text-[9px] text-white/65 font-light mt-0.5">Google</div>
-</div>
-</div>
-<dialog id={`review-${index}`} class="review-dialog">
-  <div class="review-dialog-inner">
-    <button type="button" class="review-dialog-close" data-review-close aria-label="Close full review">&times;</button>
-    <div class="star-row" aria-label={`${review.rating} out of 5 stars`}>&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    <p class="review-dialog-quote whitespace-pre-line">&ldquo;{review.body}&rdquo;</p>
-    <p class="review-dialog-source">{review.name} &middot; Google</p>
-  </div>
-</dialog>
-</article>
-))}
-</div>
+{featuredGoogleReviews.length > 6 && <details class="craft-disclosure mb-10"><summary>More from our customers<span>{featuredGoogleReviews.length - 6} additional Google reviews</span></summary><div class="craft-disclosure-content"><div class="review-grid grid grid-cols-1 md:grid-cols-3 gap-5">{featuredGoogleReviews.slice(6).map((review,index) => <GoogleReviewCard {review} index={index+6} />)}</div></div></details>}
 
+<details class="craft-disclosure mb-6"><summary>A little history<span>Earlier work with Perfect Edge</span></summary><div class="craft-disclosure-content">
 <!-- Legacy reviews — Perfect Edge -->
 <div class="mb-10">
 <p class="text-[9px] uppercase tracking-widest text-white/65 font-bold mb-5">Legacy Reviews &middot; Perfect Edge</p>
@@ -103,6 +73,8 @@ PANEL: REVIEWS
 
 </div>
 </div>
+
+</div></details>
 
 <div class="p-6 border border-white/6 rounded bg-white/[0.02] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-5">
 <div>
