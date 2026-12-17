@@ -5,18 +5,18 @@ import SharpeningRateGuide from "../components/SharpeningRateGuide.astro";
 export const prerender = true;
 const serviceSchema = { "@context": "https://schema.org", "@type": "Service", name: "One-Time Local Knife Sharpening", serviceType: "Knife sharpening and repair for home kitchens", provider: { "@id": "https://www.miamiknifeguy.com/#business" }, areaServed: "Miami-Dade and Broward, Florida" };
 ---
-<RouteShell title="One-Time Knife Sharpening Miami | Miami Knife Guy" description="Request one-time knife sharpening in the Miami area. Shop drop-off or confirmed pickup and return; fine-edge sharpening starts at $9 and travel is $1 per total driven mile." canonicalPath="/one-time-sharpening/" schema={serviceSchema}>
+<RouteShell title="One-Time Knife Sharpening Miami | Miami Knife Guy" description="Request one-time knife sharpening in the Miami area. Shop drop-off or confirmed pickup and return; precision edge care with pricing confirmed before service." canonicalPath="/one-time-sharpening/" schema={serviceSchema}>
   <main class="panel" aria-hidden="false"><div class="panel-inner max-w-5xl mx-auto">
     <nav class="intake-breadcrumb" aria-label="Breadcrumb"><a href="/services/">← Services</a></nav>
     <p class="sub-eyebrow">One Visit · Local Home Kitchens</p>
     <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">One-time sharpening, built around your knives.</h1>
     <p class="sub-body max-w-3xl mb-10">Bring in the knives you use now, without joining a recurring plan. Sean reviews the blade type, condition, and result you want, then confirms the work and timing before service.</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-      <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Choose your care</h2><p class="text-white/75">Working Edge for practical daily use, Performance Edge for a more refined finish, or White Glove care for premium knives. Sean confirms the right level after review.</p></article>
+      <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Choose your care</h2><p class="text-white/75">Choose the edge that suits your knife and how you use it. Add White Glove care if you want a more personal experience.</p></article>
       <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Choose your handoff</h2><p class="text-white/75">Drop off in North Miami Beach, or ask Sean to collect and return your knives.</p></article>
       <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Know the condition</h2><p class="text-white/75">Chips, broken tips, serrations, thinning, rust, and specialty blades may change the work. Photos and knife details help Sean prepare an accurate recommendation.</p></article>
     </div>
-    <SharpeningRateGuide />
+    <details class="craft-disclosure mb-8"><summary>Sharpening rates &amp; options</summary><div class="craft-disclosure-content"><SharpeningRateGuide /></div></details>
     <details class="craft-disclosure mb-8"><summary>Handoff, pickup &amp; travel details</summary><div class="craft-disclosure-content"><ServiceLogistics mode="residential" /></div></details>
     <div class="flex flex-wrap gap-4"><a class="panel-cta-btn panel-cta-cyan" href="/book/home/?intent=one-time">Request One-Time Sharpening</a><a class="panel-cta-btn panel-cta-ghost" href="/miami-knife-club/">Prefer a Recurring Plan?</a><a class="panel-cta-btn panel-cta-ghost" href="/book/mail-in/">Outside the Local Area?</a></div>
   </div></main>

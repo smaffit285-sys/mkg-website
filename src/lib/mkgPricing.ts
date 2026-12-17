@@ -85,9 +85,15 @@ export const publishedPricing = {
   specialtyRepairs: "Minor $8; moderate $16; major $30; severe by quote",
   rustRemoval: "$20 per blade",
   thinning: "Level 1 $20; level 2 $40; level 3 $60; level 4 $100; level confirmed after assessment",
-  whiteGlove: "Condition and scope reviewed before pricing",
-  travel: "$1 per total driven mile, rounded up, for any knife count; Sean confirms the route before scheduling",
+  whiteGlove: "+$10 per knife in addition to sharpening or restoration; collection details and final terms confirmed",
+  travel: "$15 within 10 miles, plus $1 per additional mile; distance and final travel charge confirmed before scheduling",
   restaurantReset: "Discuss your kitchen’s needs with Sean",
-  restaurantRecurring: "Recurring service agreement required; rates based on knife volume, with repairs and equipment separate",
+  restaurantRecurring: "Preferred volume pricing; $80 minimum service visit; repairs, modifications and equipment separate; monthly or bimonthly service agreement required",
   club: "Essential Edge $39/month; Chef's Drawer $99/month; Private Kitchen Concierge from $199/month",
 } as const;
+
+// Internal visit-rate calculation. Do not expose the intermediate tier as an advertised offer.
+export function commercialVisitBase(count: number) {
+  if (!Number.isInteger(count) || count < 1) throw new RangeError("Positive whole knife count required");
+  return count <= 10 ? 80 : count <= 20 ? 80 + (count - 10) * 2 : count * 5;
+}
