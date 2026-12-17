@@ -49,7 +49,7 @@ export function classVisitWindows(now = new Date()): Slot[] {
   for (let day = 1; day < 29; day++) {
     const date = new Date(first + day * 86_400_000);
     const weekday = date.getUTCDay();
-    const offset = localZone.formatToParts(date)
+    const offset = localZone.formatToParts(new Date(date.getTime() + 17 * 3_600_000))
       .find(part => part.type === "timeZoneName")?.value.replace("GMT", "");
     if (!offset) continue;
     const firstHour = weekday === 0 || weekday === 1 ? 9 : 17;
