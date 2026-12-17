@@ -75,7 +75,7 @@ test('culinary pro branches to personal or restaurant; restaurant fields appear 
   choose(win, form, 'customerRole', 'restaurant');
   next(shell, 1);
   assert.equal(shell.querySelector('[data-restaurant-details]').hidden, false);
-  form.elements.namedItem('knifeVolumeRange').value = '11-25';
+  form.elements.namedItem('knifeVolumeRange').value = '11-19';
   form.elements.namedItem('knifeVolumeRange').dispatchEvent(new win.Event('change', { bubbles: true }));
   choose(win, form, 'otherEquipment', 'yes');
   assert.equal(shell.querySelector('[data-equipment-details]').hidden, false);
@@ -85,7 +85,7 @@ test('culinary pro branches to personal or restaurant; restaurant fields appear 
   const pickup = form.elements.namedItem('pickupRequested'); pickup.checked = true; pickup.dispatchEvent(new win.Event('change',{bubbles:true}));
   assert.equal(shell.querySelector('[data-pickup-fields]').hidden, false);
   assert.equal(form.elements.namedItem('address').required, true);
-  assert.equal(form.elements.namedItem('knifeVolume').value, '18');
+  assert.equal(form.elements.namedItem('knifeVolume').value, '15');
 });
 
 test('restaurant entry skips the role question but lets the customer go back', () => {
@@ -202,4 +202,17 @@ test('general contact questions use a CRM-backed request form',()=>{
   assert.equal(form.id,'contact-request');
   assert.equal(form.elements.source.value,'public_contact');
   assert.equal(form.elements.question.required,true);
+});
+
+test('transportation options are independent and White Glove is preselected only on request',()=>{
+  const {win,form,shell}=quickPage('book/home/','?intent=white-glove');
+  assert.equal(form.elements.namedItem('whiteGloveRequested').checked,true);
+  const pickup=form.elements.namedItem('pickupRequested'),delivery=form.elements.namedItem('deliveryRequested');
+  const toggle=(control,checked)=>{control.checked=checked;control.dispatchEvent(new win.Event('change',{bubbles:true}));};
+  assert.equal(form.elements.namedItem('handoffPreference').value,'shop_dropoff');
+  toggle(delivery,true);assert.equal(form.elements.namedItem('handoffPreference').value,'delivery_only');
+  toggle(pickup,true);assert.equal(form.elements.namedItem('handoffPreference').value,'pickup_return');
+  toggle(delivery,false);assert.equal(form.elements.namedItem('handoffPreference').value,'pickup_only');
+  toggle(pickup,false);assert.equal(form.elements.namedItem('handoffPreference').value,'shop_dropoff');
+  assert.equal(shell.querySelector('[data-pickup-fields]').hidden,true);
 });
