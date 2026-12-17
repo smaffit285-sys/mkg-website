@@ -60,7 +60,7 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
         </fieldset>
         <label class="quick-intake-field" data-equipment-details hidden><span>What else? <em>Optional</em></span><input name="equipmentDetails" placeholder="For example, slicer blades or kitchen shears" /></label>
       </div>
-      <details class="craft-disclosure mb-4" data-white-glove><summary>Care &amp; special handling instructions</summary><div class="craft-disclosure-content"><label class="quick-intake-check" data-white-glove-package><input type="checkbox" name="whiteGloveRequested" value="yes" /><span>Complete White Glove care · +$10 per knife<small>Optional knife treatment; travel separate.</small></span></label><p class="quick-intake-hint">Tell Sean about any special cleaning, finish, handle care or packaging requirements.</p><label class="quick-intake-field"><span>Special handling or individual care requests <em>Optional</em></span><textarea name="careInstructions" rows="3" placeholder="For example, separate handling, kosher or halal instructions, finish or packaging preferences"></textarea><small>Share handling requirements rather than personal beliefs. Sean confirms what can be accommodated before work.</small></label></div></details>
+      <label class="quick-intake-check" data-white-glove-package><input type="checkbox" name="whiteGloveRequested" value="yes" /><span>Complete White Glove care · +$10 per knife<small>Finish, cleaning, handle care and presentation. Add transportation separately if desired.</small></span></label><details class="craft-disclosure mb-4" data-white-glove><summary>Special care instructions (optional)</summary><div class="craft-disclosure-content"><p class="quick-intake-hint">Tell Sean about any special cleaning, finish, handle care or packaging requirements.</p><label class="quick-intake-field"><span>Special handling or individual care requests <em>Optional</em></span><textarea name="careInstructions" rows="3" placeholder="For example, separate handling, kosher or halal instructions, finish or packaging preferences"></textarea><small>Share handling requirements rather than personal beliefs. Sean confirms what can be accommodated before work.</small></label></div></details>
       <p class="quick-intake-hint" data-photo-hint>One group photo is enough to start. Add a close-up if something needs special attention.</p>
       <label class="quick-intake-field quick-intake-photo"><span>Add photos {mailIn ? <b>*</b> : <em>Optional</em>}</span><input type="file" name="photos" accept="image/*" multiple /><small data-photo-count>Choose up to four photos.</small></label>
       <label class="quick-intake-field"><span>Anything Sean should know? <em>Optional</em></span><textarea name="notes" rows="2" placeholder="A short note is plenty"></textarea></label>
@@ -78,15 +78,16 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
         <p class="quick-intake-note">Sean will text you about the quote and shipping. Your return address and packing details come later. <strong>Do not ship yet.</strong></p>
       ) : (
         <>
-          <fieldset class="quick-intake-fieldset" data-handoff-fieldset><legend>How would you like to hand off the knives?</legend>
-            <div class="quick-intake-choices quick-intake-choices--two">
-              <label class="quick-intake-choice"><input type="radio" name="handoffPreference" value="shop_dropoff" /><span><strong>North Miami Beach drop-off</strong><small>By appointment, after Sean confirms</small></span></label>
-              <label class="quick-intake-choice"><input type="radio" name="handoffPreference" value="pickup_return" /><span><strong>Door-to-door collection & return</strong><small data-pickup-rate>$15 within 10 miles; +$1/additional mile</small></span></label>
-            </div>
+          <fieldset class="quick-intake-fieldset" data-handoff-fieldset><legend>Would you like us to come to you?</legend>
+            <input type="hidden" name="handoffPreference" value="shop_dropoff" data-private />
+            <label class="quick-intake-check"><input type="checkbox" name="pickupRequested" value="yes" /><span>Collect my knives</span></label>
+            <label class="quick-intake-check"><input type="checkbox" name="deliveryRequested" value="yes" /><span>Deliver my knives</span></label>
+            <p class="quick-intake-hint" data-pickup-rate>$1 per driving mile, $15 minimum per visit. Choose either or both. Otherwise, visit the workshop by appointment.</p>
           </fieldset>
           <div data-pickup-fields hidden>
-            <label class="quick-intake-field"><span>Pickup address *</span><input name="address" autocomplete="street-address" placeholder="Street address, city, ZIP" /></label>
+            <label class="quick-intake-field"><span>Service address *</span><input name="address" autocomplete="street-address" placeholder="Street address, city, ZIP" /></label>
             <label class="quick-intake-field"><span>When are you generally available? *</span><input name="availability" placeholder="For example, weekdays after 5" /></label>
+            <div data-local-travel><button type="button" class="quick-intake-secondary" data-estimate-travel>Estimate transportation</button><p class="quick-intake-hint" data-travel-preview role="status" aria-live="polite"></p></div>
           </div>
         </>
       )}
