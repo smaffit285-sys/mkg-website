@@ -56,15 +56,16 @@ const bookingHref = requestAnchors[currentPath as keyof typeof requestAnchors] ?
     </div>
 
     <nav id="mkg-mobile-menu" class="mkg-mobile-menu" aria-label="Mobile navigation">
+        <a href="/services/" class="mkg-mobile-menu-link" aria-current={isCurrent("/services/") ? "page" : undefined}>Services &amp; Pricing</a>
+        <a href="/one-time-sharpening/" class="mkg-mobile-menu-link">One-Time Sharpening</a>
         <a href="/sharp-after-dark/" class="mkg-mobile-menu-link" aria-current={isCurrent("/sharp-after-dark/") ? "page" : undefined}>Sharp After Dark</a>
         <a href="/miami-knife-club/" class="mkg-mobile-menu-link" aria-current={isCurrent("/miami-knife-club/") ? "page" : undefined}>Knife Club</a>
-        <a href="/proof/" class="mkg-mobile-menu-link" aria-current={isCurrent("/proof/") ? "page" : undefined}>Proof</a>
-        <a href="/reviews/" class="mkg-mobile-menu-link" aria-current={isCurrent("/reviews/") ? "page" : undefined}>Reviews</a>
-        <a href="/one-time-sharpening/" class="mkg-mobile-menu-link">One-Time Sharpening</a>
         <a href="/book/mail-in/" class="mkg-mobile-menu-link">Mail-In Sharpening</a>
-        <a href="/learn/" class="mkg-mobile-menu-link">Knife Care Articles</a>
-        <a href="/services/" class="mkg-mobile-menu-link" aria-current={isCurrent("/services/") ? "page" : undefined}>Services</a>
+        <a href="/proof/" class="mkg-mobile-menu-link" aria-current={isCurrent("/proof/") ? "page" : undefined}>Our Work · Before &amp; After</a>
+        <a href="/reviews/" class="mkg-mobile-menu-link" aria-current={isCurrent("/reviews/") ? "page" : undefined}>Reviews</a>
         <a href="/about/" class="mkg-mobile-menu-link" aria-current={isCurrent("/about/") ? "page" : undefined}>Our Story</a>
+        <a href="/contact/" class="mkg-mobile-menu-link" aria-current={isCurrent("/contact/") ? "page" : undefined}>Contact</a>
+        <a href="/learn/" class="mkg-mobile-menu-link">Knife Care Articles</a>
     </nav>
 </header>
 
