@@ -33,7 +33,7 @@ function buildQuickMessage(form, mode, includePhotos) {
   if (role === 'restaurant' && value(form, 'commercialCadence')) lines.push(`Service interval: ${form.elements.namedItem('commercialCadence').selectedOptions[0]?.textContent?.trim()}`);
   if (role === 'restaurant' && value(form, 'commercialCadence') === 'every_two_months' && value(form, 'commercialMonthCycle')) lines.push(`Cycle: ${value(form, 'commercialMonthCycle')} months`);
   if (role !== 'restaurant' && form.elements.namedItem('whiteGloveRequested')?.checked) lines.push('White Glove care requested (+$10/knife, travel separate)');
-  if (role !== 'restaurant' && value(form, 'careInstructions')) lines.push(`Care instructions: ${value(form, 'careInstructions')}`);
+  if (value(form, 'careInstructions')) lines.push(`Care instructions: ${value(form, 'careInstructions')}`);
   if (role === 'restaurant' && value(form, 'knifeVolumeRange')) lines.push(`Approximate knives: ${form.elements.namedItem('knifeVolumeRange').selectedOptions[0]?.textContent?.trim() || value(form, 'knifeVolumeRange')}`);
   if (role === 'restaurant' && selected(form, 'otherEquipment') === 'yes') lines.push(`Other kitchen equipment: ${value(form, 'equipmentDetails') || 'Yes — discuss with Sean'}`);
   if (value(form, 'address')) lines.push(`Pickup address: ${value(form, 'address')}`);
@@ -107,8 +107,8 @@ export function initQuickIntakes(doc) {
       for (const control of restaurantDetails.querySelectorAll('select,input')) control.disabled = !restaurant;
       if (!restaurant) equipmentDetails.hidden = true;
       const whiteGlove = shell.querySelector('[data-white-glove]');
-      whiteGlove.hidden = restaurant;
-      for (const control of whiteGlove.querySelectorAll('input,textarea')) control.disabled = restaurant;
+      whiteGlove.querySelector('[name="whiteGloveRequested"]').disabled = restaurant;
+      whiteGlove.querySelector('[data-white-glove-package]').hidden = restaurant;
       const pickupRate = shell.querySelector('[data-pickup-rate]');
       if (pickupRate) pickupRate.textContent = restaurant ? '$80 minimum service visit · scheduled collection' : '$15 within 10 miles; +$1/additional mile';
       const cycle = shell.querySelector('[data-month-cycle]');

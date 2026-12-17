@@ -31,7 +31,10 @@ export function fallbackAssistantReply(messages: Message[]) {
   if (/white glove|hand polish|handle waxing|kosher|halal|special handling/.test(text)) {
     return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, careful packaging and maintenance guidance. Travel is separate. Sean confirms special handling instructions, including kosher or halal requirements, before work begins. Individual enhancements are by quote.";
   }
-  if (/discount|bring.a.friend|referral|affiliate|points/.test(text)) {
+  if (/affiliate|points|ambassador/.test(text)) {
+    return "Ask Sean about professional referral opportunities. A formal rewards program is not yet available.";
+  }
+  if (/discount|bring.a.friend|referral/.test(text)) {
     return "Culinary professionals receive 20% off eligible personal knife care with proof of affiliation. Bring a friend for an additional 20% discount, open to everyone. These benefits can be combined; Sean confirms the final amount and eligibility.";
   }
   if (/club|membership|concierge/.test(text)) {
