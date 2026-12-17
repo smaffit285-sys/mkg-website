@@ -29,7 +29,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Commercial programs start from $5 per knife, with an $80 minimum service visit and preferred volume pricing. Recurring service agreement required: every two weeks, monthly, or every two months. Repairs, modifications and equipment are separate. For confirmed accounts within agreed areas and schedules, Sharp After Dark collects after the last ticket and returns before prep the next day.`;
   }
   if (/white glove|hand polish|handle waxing|kosher|halal|special handling/.test(text)) {
-    return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, careful packaging and maintenance guidance. Travel is separate. Sean confirms special handling instructions, including kosher or halal requirements, before work begins. Individual enhancements are by quote.";
+    return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, careful packaging and maintenance guidance. Travel is separate. Sean confirms special handling instructions, including kosher or halal requirements, before work begins. Special requests are discussed individually.";
   }
   if (/affiliate|points|ambassador/.test(text)) {
     return "Ask Sean about professional referral opportunities. A formal rewards program is not yet available.";
@@ -41,7 +41,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Miami Knife Club options are ${publishedPricing.club}. Essential Edge suits smaller active drawers, Chef's Drawer supports a larger rotation, and Private Kitchen Concierge adds higher-touch care and route planning.`;
   }
   if (/pickup|delivery|collect|travel|drop.?off/.test(text)) {
-    return `Choose workshop drop-off or arrange collection and return. ${publishedPricing.travel}. Enter the full address in Service Details; Sean confirms the final amount before scheduling.`;
+    return `Choose workshop handoff, pickup only, delivery only, or both. ${publishedPricing.travel}. Enter the full address in Service Details; Sean confirms the final amount before scheduling.`;
   }
   if (/price|cost|quote|estimate|how much/.test(text)) {
     return `I can build an estimate from the published rates. Fine-edge knives are ${publishedPricing.fineEdge}. Serrated knives are ${publishedPricing.serrated}. Repairs are ${publishedPricing.repairs}; thinning is ${publishedPricing.thinning}. You can also tap the + button to upload up to four photos for a preliminary AI assessment. Include each full knife beside a ruler in the same plane, close-ups of the edge and tip, and an edge-down view on a known-flat board. AI can make mistakes; all visible findings, dimensions, work, and prices are estimates subject to Sean's human review. How many knives do you have, and are any serrated?`;
