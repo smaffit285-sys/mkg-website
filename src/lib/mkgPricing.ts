@@ -15,7 +15,7 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
 
   for (const item of items) {
     const quantity = Math.max(1, Math.floor(item.quantity || 1));
-    const length = item.bladeLengthInches;
+    const length = item.bladeLengthInches != null && Number.isFinite(item.bladeLengthInches) && item.bladeLengthInches > 0 ? item.bladeLengthInches : undefined;
     let unitPrice: number | undefined;
     let note: string | undefined;
 
@@ -85,10 +85,12 @@ export const publishedPricing = {
   specialtyRepairs: "Minor $8; moderate $16; major $30; severe by quote",
   rustRemoval: "$20 per blade",
   thinning: "Level 1 $20; level 2 $40; level 3 $60; level 4 $100; level confirmed after assessment",
-  whiteGlove: "+$10 per knife in addition to sharpening or restoration; collection details and final terms confirmed",
+  whiteGlove: "+$10 per knife in addition to sharpening or restoration; travel is separate",
   travel: "$15 within 10 miles, plus $1 per additional mile; one-way driving distance from the workshop; final travel charge confirmed before scheduling",
   restaurantReset: "Discuss your kitchen’s needs with Sean",
-  restaurantRecurring: "Preferred volume pricing; $80 minimum service visit; repairs, modifications and equipment separate; monthly or bimonthly service agreement required",
+  restaurantRecurring: "Preferred volume pricing; $80 minimum service visit; repairs, modifications and equipment separate; recurring service agreement required: every two weeks, monthly, or every two months",
+  professionalDiscount: "20% off eligible personal knife care with proof of culinary affiliation",
+  referralDiscount: "Additional 20% bring-a-friend discount, open to everyone; may be combined with the professional discount; Sean confirms final eligibility and total",
   club: "Essential Edge $39/month; Chef's Drawer $99/month; Private Kitchen Concierge from $199/month",
 } as const;
 

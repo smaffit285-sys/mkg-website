@@ -35,7 +35,7 @@ export const servicePages = [
     intro: "A recurring edge program built around the rhythm of service. For confirmed accounts in agreed areas and schedules, pickup follows the last ticket and return comes before next-day prep.",
     highlights: [
       "Confirmed pickup after your last ticket and return before next-day prep.",
-      "Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Monthly or bimonthly service agreement required.",
+      "Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Recurring service agreement required: every two weeks, monthly, or every two months.",
       "Fleet tracking, chip repair, tip correction, and profile restoration in the same cycle.",
     ],
     detailTitle: "Sharp After Dark",
@@ -45,7 +45,7 @@ export const servicePages = [
       { question: "Do you sharpen knives for restaurants in Miami?", answer: "Yes. MKG serves restaurants, hotels, and commercial kitchens across Miami-Dade and Broward with professional fleet sharpening and repair." },
       { question: "Can service be scheduled outside prep or service hours?", answer: "Yes. For confirmed accounts in agreed service areas and schedules, MKG collects after the last ticket and returns before prep the next day. We plan around your actual operating times." },
       { question: "How far does commercial service travel?", answer: "Commercial service is available throughout Miami-Dade and Broward by scheduled appointment. Timing depends on the kitchen location and the existing service route; immediate on-call service is not offered." },
-      { question: "How much does restaurant knife sharpening cost?", answer: "Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Monthly or bimonthly service agreement required." },
+      { question: "How much does restaurant knife sharpening cost?", answer: "Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Recurring service agreement required: every two weeks, monthly, or every two months." },
       { question: "Do you handle recurring restaurant knife programs?", answer: "Yes. Monthly or bimonthly service agreement required; Sean confirms the schedule." },
       { question: "Can you sharpen steak knives for dining rooms?", answer: "Yes. Straight-edge and serviceable serrated steak knives can be handled in batches or included in a recurring restaurant program." },
       { question: "Do you track knife condition over time?", answer: "Recurring programs can include fleet accountability, condition notes, repair needs, and consistent service intervals." },

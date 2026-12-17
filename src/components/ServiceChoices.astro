@@ -10,13 +10,13 @@ const groups = [
     {title:"Rust removal",body:"Careful corrosion removal to preserve the blade and its finish where possible. Deep pitting and extensive damage require assessment.",rate:"$20 per blade.",href:"/send-photos/",cta:"Send photos"},
     {title:"Blade thinning",body:"A knife can be sharp but still wedge in food. Thinning reduces excess thickness behind the edge and restores cutting geometry.",rate:"Level 1 $20 · Level 2 $40 · Level 3 $60 · Level 4 $100. Level confirmed after assessment.",href:"/knife-sharpening-guide/#thinning-price",cta:"Learn about thinning"}]},
   {name:"Restaurant & Hotel Programs",icon:"hospitality",accent:"cyan",tagline:"For the food. For the craft. For the guest.",action:"Discuss your kitchen’s needs",price:"From $5 per knife",services:[
-    {title:"Professional kitchen care",body:"Consistent edges. Reliable service. Sharpening scheduled around your kitchen’s operations.",rate:"Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Monthly or bimonthly service agreement required.",href:"/book/restaurant/",cta:"Discuss your kitchen’s needs"},
+    {title:"Professional kitchen care",body:"Consistent edges. Reliable service. Sharpening scheduled around your kitchen’s operations.",rate:"Preferred volume pricing. $80 minimum service visit. Repairs, modifications and equipment priced separately. Recurring service agreement required: every two weeks, monthly, or every two months.",href:"/book/restaurant/",cta:"Discuss your kitchen’s needs"},
     {title:"Sharp After Dark",body:"Collection after your last ticket and return before next-day prep, on an agreed schedule. Protect the line without interrupting service.",rate:"",href:"/sharp-after-dark/",cta:"Explore Sharp After Dark"},
     {title:"Steak knife service",body:"Every cut matters, including the one the guest makes. Keep your dining-room knives consistent with the experience you serve.",rate:"",href:"/steak-knife-sharpening-miami-restaurants/",cta:"Explore dining-room care"}]},
   {name:"White Glove Care",icon:"white-glove",accent:"pink",tagline:"Exceptional care. Entirely on your terms.",action:"Tailor your experience",services:[
-    {title:"Complete White Glove care",body:"An enhancement to sharpening or restoration, not a separate sharpening category. Includes collection and return, hand polishing, fine edge finishing, washing and drying, handle waxing where applicable, and a personal introduction to knife maintenance.",rate:"+$10 per knife, in addition to sharpening or restoration. Sean confirms collection details and final terms.",href:"/book/home/?intent=white-glove",cta:"Request White Glove care"},
-    {title:"Door-to-door service",body:"Arrange collection and return of your knives without visiting the workshop.",rate:"$15 within 10 miles, plus $1 per additional mile. Distance and timing confirmed before booking.",href:"/book/home/",cta:"Arrange collection"},
-    {title:"Individual care enhancements",body:"Choose the refinements you want: fine edge finishing, hand polishing, compatible handle conditioning, or personalized knife maintenance guidance. Tell Sean what matters to you.",rate:"Individual enhancements by quote.",href:"/book/home/?intent=white-glove",cta:"Tailor your care"}]}
+    {title:"Complete White Glove care",body:"The finishing touches, tailored to your knives: hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, thoughtful packaging and a personal introduction to maintenance. Special handling instructions, including kosher or halal requirements, are discussed with Sean before work begins.",rate:"+$10 per knife, in addition to sharpening or restoration. Travel is separate.",href:"/book/home/?intent=white-glove",cta:"Request White Glove care"},
+    {title:"Door-to-door service",body:"Arrange collection and return of your knives without visiting the workshop.",rate:"$15 within 10 miles, plus $1 per additional mile. Distance and timing confirmed before booking.",href:"/book/home/?intent=door-to-door",cta:"Arrange collection"},
+    {title:"Individual care enhancements",body:"Choose fine edge finishing, hand polishing, compatible handle conditioning, special cleaning or packaging, or maintenance guidance. Sean confirms special handling requirements.",rate:"Individual enhancements by quote.",href:"/book/home/?intent=white-glove-custom",cta:"Tailor your care"}]}
 ];
 ---
 <div class="mkg-service-choices" aria-label="Explore MKG services">
@@ -53,6 +53,7 @@ const groups = [
 .mkg-service-options{border-top:1px solid #ffffff20;padding:.3rem 0;background:#101116;box-shadow:0 10px 25px #0006}.mkg-service-options a{display:flex;justify-content:space-between;gap:.5rem;padding:.75rem .8rem;color:#dedee5;font-size:.83rem;text-decoration:none;line-height:1.4}.mkg-service-options a:hover,.mkg-service-options a:focus-visible{color:#fff;background:rgba(var(--service-accent),.075);text-shadow:0 0 9px rgba(var(--service-accent),.3)}
 .mkg-service-choice summary:focus-visible,.mkg-service-options a:focus-visible,.mkg-dialog-close:focus-visible{outline:2px solid rgb(var(--service-accent));outline-offset:3px}
 .mkg-service-dialog{margin:auto;width:min(90vw,37rem);max-height:85vh;overflow:auto;padding:0;background:#111217;color:#f0f0f3;border:1px solid #ffffff38;border-radius:6px;box-shadow:0 20px 90px #000b}.mkg-service-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.mkg-dialog-inner{position:relative;padding:clamp(1.4rem,5vw,2.5rem)}.mkg-dialog-inner h3{font:inherit;font-size:1.6rem;font-weight:600;margin:.5rem 0 1rem}.mkg-dialog-inner p:not(.sub-eyebrow){font-size:1rem;line-height:1.7;color:#d4d4db;margin-bottom:1rem}.mkg-dialog-inner .mkg-dialog-rate{border-top:1px solid #ffffff20;padding-top:1rem}.mkg-dialog-close{position:absolute;right:.65rem;top:.5rem;background:transparent;color:#ddd;border:0;font-size:1.5rem;cursor:pointer;width:44px;height:44px}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){.mkg-service-choice[open]{z-index:5}.mkg-service-options{position:absolute;top:100%;left:0;right:0;border:1px solid #ffffff20;border-radius:4px}}
 @media(max-width:900px){.mkg-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.mkg-service-choice summary{min-height:14rem}}@media(max-width:420px){.mkg-service-choices{gap:.75rem}.mkg-service-choice h2{font-size:.95rem}.mkg-service-choice p{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.mkg-emblem::before,.mkg-service-action span{transition:none}}
 </style>
@@ -60,13 +61,13 @@ const groups = [
 const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-service-group]"));
 const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
 groups.forEach(group => {
-  group.addEventListener("pointerenter", () => { if (hover.matches && !document.querySelector(".mkg-service-dialog[open]")) group.open = true; });
+  group.addEventListener("pointerenter", () => { if (hover.matches && !document.querySelector(".mkg-service-dialog[open]") && !groups.some(other=>other!==group && other.contains(document.activeElement))) group.open = true; });
   group.addEventListener("pointerleave", () => { if (hover.matches && !group.contains(document.activeElement) && !group.querySelector("dialog[open]")) group.open = false; });
-  group.addEventListener("toggle", () => { if (group.open) groups.forEach(other => { if (other !== group && !other.querySelector("dialog[open]")) other.open=false; }); });
+  group.addEventListener("toggle", () => { if (group.open) groups.forEach(other => { if (other !== group && !other.contains(document.activeElement) && !other.querySelector("dialog[open]")) other.open=false; }); });
 });
 document.querySelectorAll<HTMLAnchorElement>("[data-service-dialog]").forEach(link=>link.addEventListener("click",event=>{
   const dialog=document.getElementById(link.dataset.serviceDialog || "") as HTMLDialogElement | null;
-  if(!dialog || typeof dialog.showModal!=="function") return;
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog || typeof dialog.showModal!=="function") return;
   event.preventDefault(); dialog.showModal();
 }));
 document.querySelectorAll<HTMLDialogElement>(".mkg-service-dialog").forEach(dialog=>{

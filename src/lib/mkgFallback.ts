@@ -22,26 +22,26 @@ export function fallbackAssistantReply(messages: Message[]) {
   if (/online course|knife care course/.test(text)) {
     return "The Miami Knife Club online knife care course is planned and is not a current membership benefit. Ask Sean for care guidance between service visits.";
   }
-  if (/mail.?in|\bship(?:ping|ped|ment)?\b|package|packing|ceramic|mandolin|\bsaws?\b|drill bit|peeler|zester/.test(text)) {
+  if (/mail.?in|\bship(?:ping|ped|ment)?\b|ceramic|mandolin|\bsaws?\b|drill bit|peeler|zester/.test(text)) {
     return "Do not ship yet. Mail-in service starts with an online quote at /book/mail-in/. MKG reviews almost anything with a blade, but not ceramic knives, saws, drill bits, peelers, or zesters; mandolin blades must be removable. Customers pay current inbound and return shipping. Standard turnaround is three business days from arrival to departure, subject to final inspection, quote approval, payment details, and unusual work. The private address is provided only after the quote is complete and you are filling out the shipping intake. For approved shipments, clean and dry every knife, guard every edge and point, immobilize the protected knives in a sturdy box, and use tracking.";
   }
   if (/restaurant|hotel|commercial|fleet|sharp after dark/.test(text)) {
-    return `Commercial programs start from $5 per knife, with an $80 minimum service visit and preferred volume pricing. Monthly or bimonthly service agreement required. Repairs, modifications and equipment are separate. For confirmed accounts within agreed areas and schedules, Sharp After Dark collects after the last ticket and returns before prep the next day.`;
+    return `Commercial programs start from $5 per knife, with an $80 minimum service visit and preferred volume pricing. Recurring service agreement required: every two weeks, monthly, or every two months. Repairs, modifications and equipment are separate. For confirmed accounts within agreed areas and schedules, Sharp After Dark collects after the last ticket and returns before prep the next day.`;
   }
-  if (/club|membership|monthly|concierge/.test(text)) {
+  if (/white glove|hand polish|handle waxing|kosher|halal|special handling/.test(text)) {
+    return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, careful packaging and maintenance guidance. Travel is separate. Sean confirms special handling instructions, including kosher or halal requirements, before work begins. Individual enhancements are by quote.";
+  }
+  if (/discount|bring.a.friend|referral|affiliate|points/.test(text)) {
+    return "Culinary professionals receive 20% off eligible personal knife care with proof of affiliation. Bring a friend for an additional 20% discount, open to everyone. These benefits can be combined; Sean confirms the final amount and eligibility.";
+  }
+  if (/club|membership|concierge/.test(text)) {
     return `Miami Knife Club options are ${publishedPricing.club}. Essential Edge suits smaller active drawers, Chef's Drawer supports a larger rotation, and Private Kitchen Concierge adds higher-touch care and route planning.`;
-  }
-  if (/white glove|hand polish|handle waxing/.test(text)) {
-    return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, washing and drying, compatible handle waxing and a maintenance introduction, with collection and return details confirmed by Sean. Individual enhancements are by quote.";
   }
   if (/pickup|delivery|collect|travel|drop.?off/.test(text)) {
     return `Choose workshop drop-off or arrange collection and return. ${publishedPricing.travel}. Enter the full address in Service Details; Sean confirms the final amount before scheduling.`;
   }
   if (/price|cost|quote|estimate|how much/.test(text)) {
     return `I can build an estimate from the published rates. Fine-edge knives are ${publishedPricing.fineEdge}. Serrated knives are ${publishedPricing.serrated}. Repairs are ${publishedPricing.repairs}; thinning is ${publishedPricing.thinning}. You can also tap the + button to upload up to four photos for a preliminary AI assessment. Include each full knife beside a ruler in the same plane, close-ups of the edge and tip, and an edge-down view on a known-flat board. AI can make mistakes; all visible findings, dimensions, work, and prices are estimates subject to Sean's human review. How many knives do you have, and are any serrated?`;
-  }
-  if (/pickup|delivery|collect|travel|drop.?off/.test(text)) {
-    return `Choose workshop drop-off or arrange collection and return. ${publishedPricing.travel}. Choose pickup in Service Details and enter the complete address; if live routing is unavailable, Sean will confirm the travel amount before scheduling.`;
   }
   if (/thin|wedge|geometry|behind the edge/.test(text)) {
     return `Sharpening restores the apex; thinning removes material behind the edge when a knife still wedges or feels thick after sharpening. Thinning is priced at $20, $40, $60 or $100 depending on the level of work. Clear side-profile and choil photos help Sean assess it.`;

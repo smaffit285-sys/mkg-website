@@ -5,6 +5,7 @@ const categories = [
   { name: "Japanese & specialty knife geometry", rates: [["Thin single bevel","$3/in"],["Thick single bevel","$5/in"],["Thin asymmetric","$3/in"],["Thick asymmetric","$4/in"]], note:"Yanagiba, fuguhiki, usuba, deba, sobabocho, kiridashi, and asymmetric sujihiki and gyuto are assessed by actual blade geometry." },
   { name: "Specialty knife repairs", rates:[["Minor","$8"],["Moderate","$16"],["Major","$30"],["Severe","By quote"]] },
   { name: "Thinning & rust removal", rates:[["Rust removal","$20/blade"],["Level 1 thinning","$20"],["Level 2 thinning","$40"],["Level 3 thinning","$60"],["Level 4 thinning","$100"]],note:"Sean confirms the appropriate level before work begins." },
+  { name: "White Glove care", rates: [["Complete knife care","+$10/knife"]], note:"Optional treatment, cleaning, finish care and packaging. Travel is separate; special handling instructions confirmed before work." },
   { name: "Axes & garden tools", rates:[["Hatchets","$20"],["Axes","$25"],["Mauls","$30"],["Small garden tools","$15"],["Large garden tools","$25–30"]] },
 ];
 ---
@@ -15,7 +16,7 @@ const categories = [
     <article><h3>Standard knives</h3><p class="rate-price">$9 <span>up to 6 inches</span></p><p>+$1.50 per inch beyond 6 inches</p></article>
     <article><h3>Serrated knives</h3><p class="rate-price">$12 <span>up to 6 inches</span></p><p>+$2 per inch beyond 6 inches</p></article>
   </div>
-  <details class="craft-disclosure mb-4"><summary>Professional &amp; referral benefits</summary><div class="craft-disclosure-content"><div class="rate-offers"><div><strong>20% off</strong><span>Culinary professionals · proof of affiliation required</span></div><div><strong>20% off</strong><span>Bring a friend · open to everyone</span></div></div></div></details>
+  <details class="craft-disclosure mb-4"><summary>Professional &amp; referral benefits</summary><div class="craft-disclosure-content"><div class="rate-offers"><div><strong>20% off</strong><span>Culinary professionals · proof of affiliation required</span></div><div><strong>20% off</strong><span>Bring a friend · open to everyone</span></div></div><p class="text-white/70 text-sm">Combine both benefits on eligible personal knife care. Sean confirms the final price.</p></div></details>
   <p class="text-white/70 text-sm mb-4">For specialized work, explore the rates below. Sean confirms the condition, work and final price before service.</p>
   <div class="faq-list">{categories.map(category => <details class="craft-disclosure"><summary>{category.name}</summary><div class="craft-disclosure-content"><dl class="rate-list">{category.rates.map(([label,price]) => <div><dt>{label}</dt><dd>{price}</dd></div>)}</dl>{category.note && <p class="text-white/65 text-sm mt-3">{category.note}</p>}</div></details>)}</div>
   <p class="text-white/65 text-xs mt-4">{publishedPricing.travel}.</p>
