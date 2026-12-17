@@ -86,7 +86,7 @@ export const publishedPricing = {
   rustRemoval: "$20 per blade",
   thinning: "Level 1 $20; level 2 $40; level 3 $60; level 4 $100; level confirmed after assessment",
   whiteGlove: "+$10 per knife in addition to sharpening or restoration; travel is separate",
-  travel: "$15 within 10 miles, plus $1 per additional mile; one-way driving distance from the workshop; final travel charge confirmed before scheduling",
+  travel: "$1 per driving mile from the workshop, with a $15 minimum per pickup or delivery. Choose either or both. Sean confirms the final charge.",
   restaurantReset: "Discuss your kitchen’s needs with Sean",
   restaurantRecurring: "Preferred volume pricing; $80 minimum service visit; repairs, modifications and equipment separate; recurring service agreement required: every two weeks, monthly, or every two months",
   professionalDiscount: "20% off eligible personal knife care with proof of culinary affiliation",
@@ -100,8 +100,9 @@ export function commercialVisitBase(count: number) {
   return count <= 10 ? 80 : count <= 20 ? 80 + (count - 10) * 2 : count * 5;
 }
 
-// Combined collection and return, using one-way driving distance. Whole extra miles round up.
-export function pickupReturnBase(oneWayMiles: number) {
+// Independent pickup and delivery visits; distance is one-way from the workshop.
+export function pickupReturnBase(oneWayMiles: number, visits: number = 2) {
   if (!Number.isFinite(oneWayMiles) || oneWayMiles < 0) throw new RangeError("Valid distance required");
-  return 15 + Math.max(0, Math.ceil(oneWayMiles - 10));
+  if (![0, 1, 2].includes(visits)) throw new RangeError("Choose zero, one or two visits");
+  return Math.max(15, Math.ceil(oneWayMiles)) * visits;
 }
