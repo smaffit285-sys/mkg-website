@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { pickupReturnBase } from "../../lib/mkgPricing";
 
 export const prerender = false;
 
@@ -33,14 +34,13 @@ export const POST: APIRoute = async ({ request }) => {
     const oneWayMeters = data.routes?.[0]?.distanceMeters;
     if (!oneWayMeters) return Response.json({ error: "That route could not be calculated. Check the address." }, { status: 422 });
 
-    // Two round trips: collection and return. Override if MKG groups routes differently.
-    const routeMultiplier = Math.max(1, Number(process.env.MKG_ROUTE_MULTIPLIER || 4));
-    const totalMiles = Math.ceil((oneWayMeters / 1609.344) * routeMultiplier);
+    const oneWayMiles = oneWayMeters / 1609.344;
+    const travelEstimate = pickupReturnBase(oneWayMiles);
     return Response.json({
-      totalMiles,
-      travelEstimate: totalMiles,
-      display: `$${totalMiles}`,
-      note: "Pickup-and-return travel estimate at $1 per total driven mile, rounded up, for any knife count. Sean confirms the route before scheduling.",
+      oneWayMiles: Math.round(oneWayMiles * 10) / 10,
+      travelEstimate,
+      display: `$${travelEstimate}`,
+      note: "Combined collection and return: $15 within 10 one-way driving miles of the workshop, plus $1 per additional mile rounded up. Sean confirms the route before scheduling.",
     });
   } catch (error) {
     console.error("Travel quote error", error);

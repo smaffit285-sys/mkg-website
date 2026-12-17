@@ -178,7 +178,7 @@ function initChatbot(root) {
       const response = await fetch("/api/travel-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || data.error);
-      travelEstimate = `${data.display} (${data.totalMiles} total driven miles)`;
+      travelEstimate = `${data.display} (${data.oneWayMiles} miles from workshop)`;
       result.textContent = `${travelEstimate}. ${data.note}`;
     } catch (error) {
       travelEstimate = "To be confirmed";
