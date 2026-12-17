@@ -82,7 +82,7 @@ const articleSchema = {
           <p class="guide-eyebrow">Start with what you feel</p>
           <h2 id="answers-heading">Sharp is only part of the story.</h2>
           {questions.map((item, index) => (
-            <details open={index === 0}>
+            <details>
               <summary>{item.question}</summary>
               <div class="guide-answer">
                 {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
