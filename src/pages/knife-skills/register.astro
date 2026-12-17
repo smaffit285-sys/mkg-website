@@ -16,7 +16,10 @@ export const prerender = true;
         <label>Name <input name="name" autocomplete="name" required maxlength="100" /></label>
         <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
         <label>Mobile <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
-        <label id="slots" hidden>Available first visit <select name="start"></select></label>
+        <div id="slots" hidden>
+          <label>Available day <select name="day"></select></label>
+          <label id="time" hidden>Start time (Eastern) <select name="start"></select></label>
+        </div>
         <label id="preference">Preferred day and time
           <input name="preference" maxlength="400" placeholder="For example, Mondays after 3 p.m." />
         </label>
@@ -51,7 +54,12 @@ export const prerender = true;
   const form = document.querySelector<HTMLFormElement>(".gift form")!;
   const help = document.querySelector("#help")!;
   const status = document.querySelector("#status")!;
-  const select = form.querySelector<HTMLSelectElement>("select")!;
+  const select = form.querySelector<HTMLSelectElement>("[name=start]")!;
+  const daySelect = form.querySelector<HTMLSelectElement>("[name=day]")!;
+  const timeLabel = document.querySelector<HTMLElement>("#time")!;
+  const dayFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "America/New_York" });
+  const timeFormat = new Intl.DateTimeFormat("en-US", { timeStyle: "short", timeZone: "America/New_York" });
+  const startsByDay = new Map<string, string[]>();
   const slotsLabel = document.querySelector<HTMLElement>("#slots")!;
   const preferenceLabel = document.querySelector<HTMLElement>("#preference")!;
   const preference = form.querySelector<HTMLInputElement>("[name=preference]")!;
@@ -75,8 +83,12 @@ export const prerender = true;
       }
       if (data.slots.length) {
         slotsLabel.hidden = false;
-        select.add(new Option("Choose a time or request another", ""));
-        for (const slot of data.slots) select.add(new Option(format.format(new Date(slot.start)) + " ET", slot.start));
+        daySelect.add(new Option("Choose a day or request another", ""));
+        for (const slot of data.slots) {
+          const day = dayFormat.format(new Date(slot.start));
+          if (!startsByDay.has(day)) { startsByDay.set(day, []); daySelect.add(new Option(day, day)); }
+          startsByDay.get(day)!.push(slot.start);
+        }
         help.textContent = "Choose your first visit below. Sean will coordinate the remaining three with you.";
       } else {
         help.textContent = "Tell Sean when you are free for the first visit. He’ll confirm your time and help arrange the remaining three.";
@@ -87,6 +99,12 @@ export const prerender = true;
     }
   }
 
+  daySelect.addEventListener("change", () => {
+    timeLabel.hidden = !daySelect.value;
+    select.replaceChildren(new Option("Choose a start time", ""));
+    for (const start of startsByDay.get(daySelect.value) || []) select.add(new Option(timeFormat.format(new Date(start)), start));
+    preference.required = true;
+  });
   select.addEventListener("change", () => { preference.required = !select.value; });
   form.addEventListener("submit", async event => {
     event.preventDefault();
