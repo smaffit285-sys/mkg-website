@@ -1,11 +1,11 @@
 ---
 interface Props { review: { name: string; body: string; rating: number }; index: number; }
 const { review, index } = Astro.props;
-const isLongReview = (body: string) => body.length > 180;
+const isLongReview = (body: string) => body.length > 180 || body.includes("\n");
 ---
 <article class="review-card">
 <div class="star-row" aria-label={`${review.rating} out of 5 stars`}>{ "★".repeat(review.rating) }</div>
-<p class="review-quote review-quote-preview whitespace-pre-line">&ldquo;{review.body}&rdquo;</p>
+<p class:list={["review-quote","whitespace-pre-line",{"review-quote-preview":isLongReview(review.body)}]}>&ldquo;{review.body}&rdquo;</p>
 <div class="review-card-actions">
 {isLongReview(review.body) && (
   <button type="button" class="review-read-more" data-review-open={`review-${index}`} aria-controls={`review-${index}`}>
@@ -25,7 +25,7 @@ const isLongReview = (body: string) => body.length > 180;
 <div class="text-[9px] text-white/65 font-light mt-0.5">Google</div>
 </div>
 </div>
-<dialog id={`review-${index}`} class="review-dialog">
+<dialog id={`review-${index}`} class="review-dialog" aria-label={`Full review by ${review.name}`}>
   <div class="review-dialog-inner">
     <button type="button" class="review-dialog-close" data-review-close aria-label="Close full review">&times;</button>
     <div class="star-row" aria-label={`${review.rating} out of 5 stars`}>{ "★".repeat(review.rating) }</div>

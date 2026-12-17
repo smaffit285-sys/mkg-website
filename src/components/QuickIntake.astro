@@ -50,13 +50,17 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
       <h3 tabindex="-1">What needs an edge?</h3>
       <div data-restaurant-details hidden>
         <label class="quick-intake-field"><span>About how many knives?</span>
-          <select name="knifeVolumeRange"><option value="">Choose a range</option><option value="1-10">1–10</option><option value="11-25">11–25</option><option value="26-50">26–50</option><option value="51-plus">More than 50</option><option value="unsure">Not sure yet</option></select><input type="hidden" name="knifeVolume" value="" data-private />
+          <select name="knifeVolumeRange"><option value="">Choose a range</option><option value="1-10">1–10</option><option value="11-19">11–19</option><option value="20-50">20–50</option><option value="51-plus">More than 50</option><option value="unsure">Not sure yet</option></select><input type="hidden" name="knifeVolume" value="" data-private />
         </label>
+        <p class="quick-intake-hint">Preferred volume pricing · $80 minimum service visit. Repairs, modifications and equipment are separate.</p>
+        <label class="quick-intake-field"><span>Preferred service interval <em>Optional</em></span><select name="commercialCadence"><option value="">Discuss with Sean</option><option value="every_two_weeks">Every two weeks</option><option value="monthly">Monthly</option><option value="every_two_months">Every two months</option></select></label>
+        <label class="quick-intake-field" data-month-cycle hidden><span>Preferred two-month cycle <em>Optional</em></span><select name="commercialMonthCycle" disabled><option value="">Either cycle</option><option value="odd">Odd months</option><option value="even">Even months</option></select><small>Every-two-month service is subject to availability.</small></label>
         <fieldset class="quick-intake-fieldset"><legend>Any other kitchen blades or equipment?</legend>
           <div class="quick-intake-inline"><label><input type="radio" name="otherEquipment" value="yes" /> Yes</label><label><input type="radio" name="otherEquipment" value="no" /> No</label></div>
         </fieldset>
         <label class="quick-intake-field" data-equipment-details hidden><span>What else? <em>Optional</em></span><input name="equipmentDetails" placeholder="For example, slicer blades or kitchen shears" /></label>
       </div>
+      <details class="craft-disclosure mb-4" data-white-glove><summary>White Glove care &amp; special instructions</summary><div class="craft-disclosure-content"><label class="quick-intake-check"><input type="checkbox" name="whiteGloveRequested" value="yes" /><span>Complete White Glove care · +$10 per knife<small>Optional knife treatment; travel separate.</small></span></label><p class="quick-intake-hint">Hand polishing, fine finishing, cleaning, compatible handle waxing, careful packaging and maintenance guidance.</p><label class="quick-intake-field"><span>Special handling or individual care requests <em>Optional</em></span><textarea name="careInstructions" rows="3" placeholder="For example, separate handling, kosher or halal instructions, finish or packaging preferences"></textarea><small>Share handling requirements rather than personal beliefs. Sean confirms what can be accommodated before work.</small></label></div></details>
       <p class="quick-intake-hint" data-photo-hint>One group photo is enough to start. Add a close-up if something needs special attention.</p>
       <label class="quick-intake-field quick-intake-photo"><span>Add photos {mailIn ? <b>*</b> : <em>Optional</em>}</span><input type="file" name="photos" accept="image/*" multiple /><small data-photo-count>Choose up to four photos.</small></label>
       <label class="quick-intake-field"><span>Anything Sean should know? <em>Optional</em></span><textarea name="notes" rows="2" placeholder="A short note is plenty"></textarea></label>
@@ -77,7 +81,7 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
           <fieldset class="quick-intake-fieldset" data-handoff-fieldset><legend>How would you like to hand off the knives?</legend>
             <div class="quick-intake-choices quick-intake-choices--two">
               <label class="quick-intake-choice"><input type="radio" name="handoffPreference" value="shop_dropoff" /><span><strong>North Miami Beach drop-off</strong><small>By appointment, after Sean confirms</small></span></label>
-              <label class="quick-intake-choice"><input type="radio" name="handoffPreference" value="pickup_return" /><span><strong>Door-to-door collection & return</strong><small> $15 within 10 miles; +$1/additional mile</small></span></label>
+              <label class="quick-intake-choice"><input type="radio" name="handoffPreference" value="pickup_return" /><span><strong>Door-to-door collection & return</strong><small data-pickup-rate>$15 within 10 miles; +$1/additional mile</small></span></label>
             </div>
           </fieldset>
           <div data-pickup-fields hidden>

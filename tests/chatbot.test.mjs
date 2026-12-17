@@ -113,3 +113,12 @@ test("specialty geometry uses separate repair prices",()=>{
   const q=calculateSharpeningEstimate([{edgeType:"thick_asymmetric",bladeLengthInches:8,quantity:1,repair:"moderate"},{edgeType:"thin_single_bevel",bladeLengthInches:6,quantity:1,repair:"major"}]);
   assert.equal(q.knownTotal,96);
 });
+
+test("White Glove and professional benefits match current policy",()=>{
+ const reply=(text)=>fallbackAssistantReply([{role:"user",text}]);
+ assert.match(reply("What is White Glove packaging?"), /\$10 per knife/);
+ assert.match(reply("White Glove"), /Travel is separate/);
+ assert.match(reply("kosher handling"), /confirms special handling/);
+ assert.match(reply("professional discount"), /can be combined/);
+ assert.match(reply("restaurant knife service"), /every two weeks, monthly, or every two months/i);
+});

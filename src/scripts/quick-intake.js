@@ -30,8 +30,12 @@ function buildQuickMessage(form, mode, includePhotos) {
   if (value(form, 'business')) lines.push(`Business: ${value(form, 'business')}`);
   if (mode === 'mail_in') lines.push('Handoff: Mail-in request — awaiting approval');
   else lines.push(`Handoff: ${selected(form, 'handoffPreference') === 'pickup_return' ? 'Pickup and return' : 'NMB drop-off by appointment'}`);
-  if (value(form, 'knifeVolumeRange')) lines.push(`Approximate knives: ${form.elements.namedItem('knifeVolumeRange').selectedOptions[0]?.textContent?.trim() || value(form, 'knifeVolumeRange')}`);
-  if (selected(form, 'otherEquipment') === 'yes') lines.push(`Other kitchen equipment: ${value(form, 'equipmentDetails') || 'Yes — discuss with Sean'}`);
+  if (role === 'restaurant' && value(form, 'commercialCadence')) lines.push(`Service interval: ${form.elements.namedItem('commercialCadence').selectedOptions[0]?.textContent?.trim()}`);
+  if (role === 'restaurant' && value(form, 'commercialCadence') === 'every_two_months' && value(form, 'commercialMonthCycle')) lines.push(`Cycle: ${value(form, 'commercialMonthCycle')} months`);
+  if (role !== 'restaurant' && form.elements.namedItem('whiteGloveRequested')?.checked) lines.push('White Glove care requested (+$10/knife, travel separate)');
+  if (role !== 'restaurant' && value(form, 'careInstructions')) lines.push(`Care instructions: ${value(form, 'careInstructions')}`);
+  if (role === 'restaurant' && value(form, 'knifeVolumeRange')) lines.push(`Approximate knives: ${form.elements.namedItem('knifeVolumeRange').selectedOptions[0]?.textContent?.trim() || value(form, 'knifeVolumeRange')}`);
+  if (role === 'restaurant' && selected(form, 'otherEquipment') === 'yes') lines.push(`Other kitchen equipment: ${value(form, 'equipmentDetails') || 'Yes — discuss with Sean'}`);
   if (value(form, 'address')) lines.push(`Pickup address: ${value(form, 'address')}`);
   if (value(form, 'availability')) lines.push(`Availability: ${value(form, 'availability')}`);
   if (form.elements.namedItem('rushRequested')?.checked) lines.push(`Rush requested: ${value(form, 'neededBy') || 'Date to discuss'}`);
@@ -79,6 +83,11 @@ export function initQuickIntakes(doc) {
       form.elements.namedItem('source').value = 'public_book_home_club';
       form.elements.namedItem('serviceType').value = 'knife_club';
     }
+    if (intent === 'white-glove' || intent === 'white-glove-custom') {
+      shell.querySelector('[data-white-glove]').open = true;
+      if (intent === 'white-glove') form.elements.namedItem('whiteGloveRequested').checked = true;
+    }
+    if (intent === 'door-to-door' && mode !== 'mail_in') form.querySelector('[name="handoffPreference"][value="pickup_return"]').checked = true;
     if (mode === 'restaurant') {
       form.querySelector('[name="roleGate"][value="pro"]').checked = true;
       form.querySelector('[name="customerRole"][value="restaurant"]').checked = true;
@@ -97,6 +106,14 @@ export function initQuickIntakes(doc) {
       restaurantDetails.hidden = !restaurant;
       for (const control of restaurantDetails.querySelectorAll('select,input')) control.disabled = !restaurant;
       if (!restaurant) equipmentDetails.hidden = true;
+      const whiteGlove = shell.querySelector('[data-white-glove]');
+      whiteGlove.hidden = restaurant;
+      for (const control of whiteGlove.querySelectorAll('input,textarea')) control.disabled = restaurant;
+      const pickupRate = shell.querySelector('[data-pickup-rate]');
+      if (pickupRate) pickupRate.textContent = restaurant ? '$80 minimum service visit · scheduled collection' : '$15 within 10 miles; +$1/additional mile';
+      const cycle = shell.querySelector('[data-month-cycle]');
+      const showCycle = restaurant && value(form,'commercialCadence') === 'every_two_months';
+      cycle.hidden = !showCycle; cycle.querySelector('select').disabled = !showCycle;
       if (mode === 'home' || mode === 'restaurant') {
         form.elements.namedItem('serviceType').value = restaurant ? 'restaurant' : mode === 'home' && intent === 'club' ? 'knife_club' : 'home_knives';
         form.elements.namedItem('source').value = restaurant
@@ -105,7 +122,7 @@ export function initQuickIntakes(doc) {
       }
     }
     function updateVolume() {
-      const estimates = { '1-10': '5', '11-25': '18', '26-50': '38', '51-plus': '75', unsure: '' };
+      const estimates = { '1-10': '5', '11-19': '15', '20-50': '35', '51-plus': '75', unsure: '' };
       form.elements.namedItem('knifeVolume').value = estimates[value(form, 'knifeVolumeRange')] || '';
     }
     function updateEquipment() {
@@ -186,6 +203,7 @@ export function initQuickIntakes(doc) {
     roleControls.forEach(control => control.addEventListener('change', () => { updateRole(); updateEquipment(); }));
     form.querySelectorAll('[name="otherEquipment"]').forEach(control => control.addEventListener('change', updateEquipment));
     form.elements.namedItem('knifeVolumeRange').addEventListener('change', updateVolume);
+    form.elements.namedItem('commercialCadence').addEventListener('change', updateRole);
     form.querySelectorAll('[name="handoffPreference"]').forEach(control => control.addEventListener('change', updateHandoff));
     form.elements.namedItem('rushRequested').addEventListener('change', updateRush);
     photoInput.addEventListener('change', updatePhotos);
