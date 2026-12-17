@@ -21,7 +21,7 @@ import "../styles/chatbot.css";
     <div class="mkg-chat-messages" data-chat-messages role="log" aria-live="polite" aria-relevant="additions">
       <article class="mkg-chat-message mkg-chat-message--assistant">
         <span class="mkg-chat-avatar" aria-hidden="true">M</span>
-        <div><p>Feeling a little dull today?</p><p>I can answer sharpening questions, help you choose a service, and estimate the cost. Upload up to four clear photos for a preliminary AI assessment of size and visible damage.</p><p>AI can make mistakes, so Sean confirms every photo assessment and final quote.</p><p>Would you rather drop off, or arrange pickup and return?</p></div>
+        <div><p>Feeling a little dull today?</p><p>I can answer sharpening questions, help you choose a service, and estimate the cost. Upload up to four clear photos for a preliminary AI assessment of size and visible damage.</p><p>AI can make mistakes, so Sean confirms every photo assessment and final quote.</p><p>Would you like to visit the workshop, or arrange pickup or delivery?</p></div>
       </article>
     </div>
 
@@ -37,11 +37,11 @@ import "../styles/chatbot.css";
       <div class="mkg-chat-details-grid">
         <label><span>Name</span><input name="chatName" autocomplete="name" placeholder="Your name" /></label>
         <label><span>Mobile number</span><input name="chatPhone" type="tel" autocomplete="tel" placeholder="(305) 555-0123" /></label>
-        <label><span>Handoff</span><select name="chatHandoff"><option value="dropoff">Shop drop-off</option><option value="pickup">Pickup + return</option></select></label>
-        <label class="mkg-chat-address" data-chat-address hidden><span>Service address</span><input name="chatAddress" autocomplete="street-address" placeholder="Full pickup address" /></label>
+        <label><span>Handoff</span><select name="chatHandoff"><option value="dropoff">Shop drop-off</option><option value="pickup">Pickup + delivery</option><option value="pickup_only">Pickup only</option><option value="delivery_only">Delivery only</option></select></label>
+        <label class="mkg-chat-address" data-chat-address hidden><span>Service address</span><input name="chatAddress" autocomplete="street-address" placeholder="Full service address" /></label>
         <div class="mkg-chat-travel" data-chat-travel hidden>
           <button type="button" data-travel-quote>Calculate travel</button>
-          <span data-travel-result>Collection and return: $15 within 10 miles; +$1 per additional mile.</span>
+          <span data-travel-result>Pickup or delivery: $1 per driving mile, $15 minimum per visit.</span>
         </div>
         <label><span>Preferred day</span><select name="chatDay"><option value="Today">Today</option><option value="Tomorrow">Tomorrow</option><option value="another">Another day</option></select></label>
         <label data-chat-other-day hidden><span>Date</span><input name="chatOtherDay" type="date" /></label>
