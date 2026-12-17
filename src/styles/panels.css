@@ -288,3 +288,21 @@
         filter: blur(1.6px) saturate(1.15) contrast(1.04) brightness(1.04);
     }
 }
+
+/* Native disclosures: keep useful details in HTML, reduce initial reading load. */
+.craft-disclosure { border:1px solid rgba(255,255,255,.12); border-radius:5px; background:rgba(255,255,255,.018); }
+.craft-disclosure > summary { position:relative; list-style:none; cursor:pointer; color:rgba(255,255,255,.9); font-size:.94rem; font-weight:600; padding:1rem 2.8rem 1rem 1.1rem; line-height:1.5; }
+.craft-disclosure > summary::-webkit-details-marker { display:none; }
+.craft-disclosure > summary::after { content:'+'; position:absolute; right:1.1rem; top:1rem; color:#67e8f9; font-size:1.15rem; }
+.craft-disclosure[open] > summary::after { content:'−'; }
+.craft-disclosure > summary > span { display:block; font-weight:400; font-size:.75rem; color:rgba(255,255,255,.65); margin-top:.2rem; }
+.craft-disclosure > summary:focus-visible, .craft-service-tile:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
+.craft-disclosure-content { padding:0 1.1rem 1.1rem; }
+.faq-list { display:grid; gap:.55rem; }
+.craft-service-tile { display:flex; flex-direction:column; gap:.55rem; text-decoration:none; }
+.craft-service-icon { color:#67e8f9; width:42px; height:42px; margin-bottom:.35rem; }
+.craft-service-tile:nth-child(2) .craft-service-icon,.craft-service-tile:nth-child(4) .craft-service-icon { color:#f9a8d4; }
+.craft-service-tile .price-tag { margin-top:auto; }
+.craft-service-link { font-size:.75rem; color:#67e8f9; }
+.craft-story-photo img { width:100%; height:auto; border-radius:5px; }
+.craft-story-photo figcaption { color:rgba(255,255,255,.65); font-size:.75rem; margin-top:.5rem; }
