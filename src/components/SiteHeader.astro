@@ -26,13 +26,11 @@ const bookingHref = requestAnchors[currentPath as keyof typeof requestAnchors] ?
             <span class="text-lg font-medium tracking-wider whitespace-nowrap">Miami Knife Guy</span>
         </a>
 
-        <nav class="hidden lg:flex flex-1 justify-center gap-8 xl:gap-10 text-[10px] tracking-[0.25em] uppercase text-gray-400 font-semibold whitespace-nowrap">
-            <a href="/sharp-after-dark/" id="nav-sad" class:list={["nav-neon-link", { "nav-active": isCurrent("/sharp-after-dark/") }]} aria-current={isCurrent("/sharp-after-dark/") ? "page" : undefined}>Sharp After Dark</a>
-            <a href="/miami-knife-club/" id="nav-mkc" class:list={["nav-neon-link", { "nav-active": isCurrent("/miami-knife-club/") }]} aria-current={isCurrent("/miami-knife-club/") ? "page" : undefined}>Knife Club</a>
-            <a href="/proof/" id="nav-proof" class:list={["nav-neon-link", { "nav-active": isCurrent("/proof/") }]} aria-current={isCurrent("/proof/") ? "page" : undefined}>Proof</a>
-            <a href="/reviews/" id="nav-reviews" class:list={["nav-neon-link", { "nav-active": isCurrent("/reviews/") }]} aria-current={isCurrent("/reviews/") ? "page" : undefined}>Reviews</a>
-            <a href="/services/" id="nav-services" class:list={["nav-neon-link", { "nav-active": isCurrent("/services/") }]} aria-current={isCurrent("/services/") ? "page" : undefined}>Services</a>
+        <nav class="hidden lg:flex flex-1 justify-center items-center gap-8 xl:gap-10 text-[10px] tracking-[0.25em] uppercase text-gray-400 font-semibold whitespace-nowrap" aria-label="Main navigation">
+            <details class="mkg-nav-group"><summary class:list={["nav-neon-link", { "nav-active": isCurrent("/services/") || isCurrent("/sharp-after-dark/") || isCurrent("/miami-knife-club/") || isCurrent("/one-time-sharpening/") }]}>Services <span aria-hidden="true">⌄</span></summary><div class="mkg-nav-dropdown"><a href="/services/" id="nav-services">All Services &amp; Pricing</a><a href="/one-time-sharpening/">One-Time Sharpening</a><a href="/sharp-after-dark/" id="nav-sad">Sharp After Dark</a><a href="/miami-knife-club/" id="nav-mkc">Miami Knife Club</a><a href="/book/mail-in/">Mail-In Sharpening</a><a href="/send-photos/">Repair / Send Photos</a></div></details>
+            <details class="mkg-nav-group"><summary class:list={["nav-neon-link", { "nav-active": isCurrent("/proof/") || isCurrent("/reviews/") || currentPath.startsWith("/work/") }]}>Our Work <span aria-hidden="true">⌄</span></summary><div class="mkg-nav-dropdown"><a href="/proof/" id="nav-proof">Before &amp; After</a><a href="/work/">Workshop Case Studies</a><a href="/reviews/" id="nav-reviews">Reviews</a></div></details>
             <a href="/about/" id="nav-story" class:list={["nav-neon-link", { "nav-active": isCurrent("/about/") }]} aria-current={isCurrent("/about/") ? "page" : undefined}>Our Story</a>
+            <a href="/contact/" class:list={["nav-neon-link", { "nav-active": isCurrent("/contact/") }]} aria-current={isCurrent("/contact/") ? "page" : undefined}>Contact</a>
         </nav>
 
         <div class="flex items-center gap-6 shrink-0">
@@ -69,3 +67,10 @@ const bookingHref = requestAnchors[currentPath as keyof typeof requestAnchors] ?
         <a href="/about/" class="mkg-mobile-menu-link" aria-current={isCurrent("/about/") ? "page" : undefined}>Our Story</a>
     </nav>
 </header>
+
+<style>
+.mkg-nav-group{position:relative}.mkg-nav-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.35rem}.mkg-nav-group>summary::-webkit-details-marker{display:none}.mkg-nav-group>summary:focus-visible{outline:2px solid #22d3ee;outline-offset:5px}.mkg-nav-dropdown{position:absolute;top:calc(100% + 1rem);left:0;min-width:14rem;padding:.5rem;background:#08090c;border:1px solid rgba(34,211,238,.22);border-radius:6px;box-shadow:0 12px 28px #0009}.mkg-nav-dropdown a{display:block;padding:.8rem .65rem;color:#ddd;font-size:12px;letter-spacing:.045em;text-transform:none}.mkg-nav-dropdown a:hover,.mkg-nav-dropdown a:focus-visible{color:#67e8f9;background:#ffffff09}
+</style>
+<script>
+const groups=Array.from(document.querySelectorAll<HTMLDetailsElement>(".mkg-nav-group")); groups.forEach(group=>group.addEventListener("toggle",()=>{if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});}));document.addEventListener("click",event=>{groups.forEach(group=>{if(event.target instanceof Node&&!group.contains(event.target))group.open=false;});});document.addEventListener("keydown",event=>{if(event.key==="Escape")groups.forEach(group=>{if(group.open){group.open=false;group.querySelector("summary")?.focus();}});});
+</script>
