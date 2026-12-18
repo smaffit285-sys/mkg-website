@@ -1,4 +1,4 @@
-import { publishedPricing } from "./mkgPricing.ts";
+import { publishedPricing, sharpeningAssessment } from "./mkgPricing.ts";
 
 type Message = { role: "user" | "assistant"; text: string; images?: unknown[] };
 
@@ -28,8 +28,8 @@ export function fallbackAssistantReply(messages: Message[]) {
   if (/restaurant|hotel|commercial|fleet|sharp after dark/.test(text)) {
     return `Commercial programs start from $5 per knife, with an $80 minimum service visit and preferred volume pricing. Recurring service agreement required: every two weeks, monthly, or every two months. Repairs, modifications and equipment are separate. For confirmed accounts within agreed areas and schedules, Sharp After Dark collects after the last ticket and returns before prep the next day.`;
   }
-  if (/white glove|hand polish|handle waxing|kosher|halal|special handling/.test(text)) {
-    return "Complete White Glove care is an additional $10 per knife, on top of sharpening or restoration. It includes hand polishing, fine edge finishing, cleaning and drying, compatible handle waxing, careful packaging and maintenance guidance. Travel is separate. Sean confirms special handling instructions, including kosher or halal requirements, before work begins. Special requests are discussed individually.";
+  if (/white glove|detail care|whetstone|performance edge|hand.finish|hand polish|handle waxing|handle conditioning|kosher|halal|special handling/.test(text)) {
+    return `Whetstone Finish is additional hand-finishing on whetstones. ${publishedPricing.whetstoneFinish}. Detail Care adds deep cleaning, compatible handle conditioning, and protective packaging. ${publishedPricing.detailCare}. Travel is separate. Sean confirms special handling instructions and which knives get each option before work.`;
   }
   if (/affiliate|points|ambassador/.test(text)) {
     return "Ask Sean about professional referral opportunities. A formal rewards program is not yet available.";
@@ -50,7 +50,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Sharpening restores the apex; thinning removes material behind the edge when a knife still wedges or feels thick after sharpening. Thinning is priced at $20, $40, $60 or $100 depending on the level of work. Clear side-profile and choil photos help Sean assess it.`;
   }
   if (/chip|broken tip|repair|crack|bend|bent/.test(text)) {
-    return `Standard knife repairs are $6 minor and $8 major. Specialty geometry repairs are $8 minor, $16 moderate, $30 major and severe by quote, added to sharpening. A crack, serious bend, or structural damage needs an in-person safety review. Upload a close edge photo and a full side-profile photo with a common object for scale.`;
+    return `Standard knife repairs are $6 minor and $8 major. Specialty geometry repairs are $8 minor, $16 moderate, $30 major and severe by quote, added to sharpening. ${sharpeningAssessment} A crack, serious bend, or structural damage needs an in-person safety review. Upload a close edge photo and a full side-profile photo with a common object for scale.`;
   }
   if (/serrat|bread knife/.test(text)) {
     return `Serrated sharpening starts at $12 for 6 inches or smaller and is $2 per inch above that. Each scallop is treated deliberately; tell me the blade length and whether teeth are chipped or flattened.`;
@@ -59,7 +59,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Thin single-bevel work is $3 per inch; thick single-bevel work is $5 per inch. Thin asymmetric work is $3 per inch and thick asymmetric work is $4 per inch. Specialty repairs are $8 minor, $16 moderate, $30 major and severe by quote. Photos of both faces, the edge, and the tip help determine the correct path.`;
   }
   if (/japanese|german|premium|expensive|custom|steel/.test(text)) {
-    return "MKG prices the work by geometry, finish, condition, and intended use—not merely by a knife’s country of origin. Working Edge is the practical choice for daily tools; Performance Edge adds refinement; White Glove is an optional enhancement to sharpening or restoration. Tell me what knife it is and how you use it.";
+    return "MKG prices the work by geometry, finish, condition, and intended use. Working Edge is for daily tools. Whetstone Finish adds hand-finishing, and Detail Care adds deep cleaning, compatible handle conditioning, and protective packaging. Tell me what knife it is and how you use it.";
   }
   if (/hone|honing|rod|steel/.test(text)) {
     return "Honing can realign or refresh an edge between sharpenings, but it does not replace sharpening once the apex is rounded or damaged. Use light pressure and a suitable rod; aggressive grooved steels can remove more material and leave a rougher edge.";
@@ -71,7 +71,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return "Use wood or quality plastic boards, hand-wash and dry promptly, and store the edge in a guard, block, or secure magnetic rack. Glass, stone, ceramic boards, dishwasher cycles, and loose drawer storage shorten edge life or damage finishes.";
   }
   if (/choose|best option|which service|recommend/.test(text)) {
-    return "For practical daily knives, start with Working Edge. Choose Performance Edge when you want a more refined finish, and add White Glove care for a more personal experience. Chips, broken tips, wedging, rust, or specialty tools need a condition review. What are you sharpening and how do you use it?";
+    return "For everyday sharpening, start with Working Edge. Ask about Whetstone Finish for additional hand-finishing or add Detail Care to either edge service. Sean assesses every blade and confirms necessary corrections and their cost before sharpening. What are you sharpening and how do you use it?";
   }
   return "I don’t have a verified MKG answer for that yet, so I need Sean to review it rather than guess. The question is saved in the chat record for owner review, but I do not have your contact details here. Please text Sean at (305) 909-5773 or submit a service request if you want a direct reply.";
 }

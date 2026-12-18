@@ -216,3 +216,32 @@ test('transportation options are independent and White Glove is preselected only
   toggle(pickup,false);assert.equal(form.elements.namedItem('handoffPreference').value,'shop_dropoff');
   assert.equal(shell.querySelector('[data-pickup-fields]').hidden,true);
 });
+
+test('finish and care requests reach the CRM and prepared text independently of corrective work', async () => {
+  const {win,form,shell}=quickPage('book/home/','?intent=whetstone-finish');
+  assert.equal(form.elements.namedItem('whetstoneFinishRequested').checked,true);
+  assert.equal(form.elements.namedItem('whiteGloveRequested').checked,false);
+  choose(win,form,'roleGate','home');
+  next(shell,1);
+  choose(win,form,'whiteGloveRequested','yes');
+  form.elements.namedItem('notes').value='Whetstone finish on the santoku. Check its chipped tip.';
+  next(shell,2);
+  form.elements.namedItem('name').value='Test Customer';
+  form.elements.namedItem('phone').value='3055550100';
+  let saved;
+  win.fetch=async (_url,options)=>{
+    saved=JSON.parse(options.body);
+    return {ok:true,json:async()=>({ok:true})};
+  };
+  const fallback=shell.querySelector('[data-sms-fallback]');
+  fallback.click=()=>{};
+  form.dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));
+  await settle();
+  assert.equal(saved.details.whetstoneFinishRequested,'yes');
+  assert.equal(saved.details.whiteGloveRequested,'yes');
+  assert.match(saved.details.notes,/chipped tip/);
+  const message=decodeURIComponent(fallback.href);
+  assert.match(message,/Whetstone Finish requested \(from \$30 total per knife\)/);
+  assert.match(message,/Detail Care requested \(\+\$10 per knife\)/);
+  assert.match(message,/chipped tip/);
+});

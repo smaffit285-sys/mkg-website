@@ -125,3 +125,10 @@ test("White Glove and professional benefits match current policy",()=>{
  assert.match(reply("professional discount"), /can be combined/);
  assert.match(reply("restaurant knife service"), /every two weeks, monthly, or every two months/i);
 });
+
+test("assistant distinguishes optional finish and care from necessary corrective work", () => {
+  const reply = text => fallbackAssistantReply([{ role: "user", text }]);
+  assert.match(reply("What does whetstone finish cost?"), /From \$30 total per knife, including sharpening/);
+  assert.match(reply("What does Detail Care include?"), /\+\$10 per knife/);
+  assert.match(reply("My knife has a broken tip"), /confirms any additional cost first/);
+});

@@ -32,7 +32,8 @@ function buildQuickMessage(form, mode, includePhotos) {
   else lines.push(`Handoff: ${{pickup_return:'Pickup and delivery',pickup_only:'Pickup only; customer collects',delivery_only:'Customer drops off; MKG delivers',shop_dropoff:'Workshop drop-off and collection'}[value(form,'handoffPreference')] || 'Workshop appointment'}`);
   if (role === 'restaurant' && value(form, 'commercialCadence')) lines.push(`Service interval: ${form.elements.namedItem('commercialCadence').selectedOptions[0]?.textContent?.trim()}`);
   if (role === 'restaurant' && value(form, 'commercialCadence') === 'every_two_months' && value(form, 'commercialMonthCycle')) lines.push(`Cycle: ${value(form, 'commercialMonthCycle')} months`);
-  if (role !== 'restaurant' && form.elements.namedItem('whiteGloveRequested')?.checked) lines.push('White Glove care requested (+$10/knife, travel separate)');
+  if (role !== 'restaurant' && form.elements.namedItem('whetstoneFinishRequested')?.checked) lines.push('Whetstone Finish requested (from $30 total per knife)');
+  if (role !== 'restaurant' && form.elements.namedItem('whiteGloveRequested')?.checked) lines.push('Detail Care requested (+$10 per knife)');
   if (value(form, 'careInstructions')) lines.push(`Care instructions: ${value(form, 'careInstructions')}`);
   if (role === 'restaurant' && value(form, 'knifeVolumeRange')) lines.push(`Approximate knives: ${form.elements.namedItem('knifeVolumeRange').selectedOptions[0]?.textContent?.trim() || value(form, 'knifeVolumeRange')}`);
   if (role === 'restaurant' && selected(form, 'otherEquipment') === 'yes') lines.push(`Other kitchen equipment: ${value(form, 'equipmentDetails') || 'Yes — discuss with Sean'}`);
@@ -83,10 +84,9 @@ export function initQuickIntakes(doc) {
       form.elements.namedItem('source').value = 'public_book_home_club';
       form.elements.namedItem('serviceType').value = 'knife_club';
     }
-    if (intent === 'white-glove' || intent === 'white-glove-custom') {
-      shell.querySelector('[data-white-glove]').open = true;
-      if (intent === 'white-glove') form.elements.namedItem('whiteGloveRequested').checked = true;
-    }
+    if (intent === 'white-glove' || intent === 'white-glove-custom') shell.querySelector('[data-white-glove]').open = true;
+    if (intent === 'detail-care' || intent === 'white-glove') form.elements.namedItem('whiteGloveRequested').checked = true;
+    if (intent === 'whetstone-finish') form.elements.namedItem('whetstoneFinishRequested').checked = true;
     if (intent === 'door-to-door' && mode !== 'mail_in') { form.elements.namedItem('pickupRequested').checked = true; form.elements.namedItem('deliveryRequested').checked = true; }
     if (mode === 'restaurant') {
       form.querySelector('[name="roleGate"][value="pro"]').checked = true;
@@ -108,9 +108,10 @@ export function initQuickIntakes(doc) {
       restaurantDetails.hidden = !restaurant;
       for (const control of restaurantDetails.querySelectorAll('select,input')) control.disabled = !restaurant;
       if (!restaurant) equipmentDetails.hidden = true;
-      const whiteGlove = shell.querySelector('[data-white-glove]');
-      form.elements.namedItem('whiteGloveRequested').disabled = restaurant;
-      shell.querySelector('[data-white-glove-package]').hidden = restaurant;
+      const careOptions = shell.querySelector('[data-care-options]');
+      careOptions.hidden = restaurant;
+      careOptions.disabled = restaurant;
+      for (const control of careOptions.querySelectorAll('input')) control.disabled = restaurant;
       const pickupRate = shell.querySelector('[data-pickup-rate]');
       if (pickupRate) pickupRate.textContent = restaurant ? 'Scheduled commercial collection and delivery; $80 minimum service visit. Sean confirms the service plan.' : '$1 per driving mile, $15 minimum per visit. Choose either or both. Otherwise, visit the workshop by appointment.';
       const localTravel = shell.querySelector('[data-local-travel]'); if (localTravel) localTravel.hidden = restaurant;
