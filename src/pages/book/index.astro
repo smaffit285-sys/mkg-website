@@ -22,6 +22,7 @@ const choices = [
       <p class="sub-eyebrow">Book Miami Knife Guy</p>
       <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">Let’s get your edge back.</h1>
       <p class="sub-body">Choose what you need. Sean will confirm the details with you.</p>
+      <a class="booking-choice mb-4" href="/gift-cards/"><h2>Gift Cards</h2><p>Give the gift of sharpness.</p><span aria-hidden="true">→</span></a>
       <nav class="booking-choices" aria-label="Choose your service">
         {choices.slice(0,6).map(choice => <a href={choice.href} class="booking-choice" data-referral-link><h2>{choice.title}</h2><p>{choice.copy}</p><span aria-hidden="true">→</span></a>)}
       </nav>

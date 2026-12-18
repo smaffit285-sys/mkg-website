@@ -1,0 +1,13 @@
+---
+export const prerender = true;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/><title>Gift Card Order · Miami Knife Guy</title></head>
+<body><main><img src="/images/brand/mkg-logo.jpg" width="64" height="64" alt="MKG"/><p class="eyebrow">MIAMI KNIFE GUY</p><h1 id="title">Confirming your gift card order…</h1><p id="status" role="status" aria-live="polite">Please wait while Stripe verifies your payment.</p><a href="/">Return to Miami Knife Guy</a><p>Questions? <a href="tel:+13059095773">(305) 909-5773</a></p></main>
+<style>body{background:radial-gradient(at top,#153b30,#07090c 65%);font-family:system-ui,sans-serif;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center}main{margin:20px;text-align:center;max-width:480px;padding:28px;border:1px solid #70f6ca44;border-radius:18px;background:#101719}.eyebrow{letter-spacing:.15em;color:#e8d6a2;font-size:.75rem}img{border-radius:50%}h1{color:#a9ffe2}p{line-height:1.6;color:#d8e2e0}a{color:#91ffdf}</style>
+<script>
+const params=new URLSearchParams(location.hash.slice(1)),orderId=params.get("order"),key=params.get("key"),h=document.querySelector("#title")!,p=document.querySelector("#status")!;
+let attempts=0;
+async function poll(){if(!orderId||!key){h.textContent="Check your gift card order";p.textContent="If you completed payment, look for the gift card email. Contact MKG with any questions.";return}try{const r=await fetch("/api/gift-cards",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"status",orderId,key})});const d=await r.json();if(!r.ok)throw new Error();if(d.status==="paid"){h.textContent="Thank you! Payment confirmed.";p.textContent=d.deliveryStatus==="sent"?"Your digital gift card(s) have been emailed to the selected address.":"Your gift cards have been created. Email delivery is in progress.";if(d.deliveryStatus==="sent"){try{sessionStorage.removeItem("mkgGiftOrder")}catch{}return}}else if(d.status==="expired"||d.status==="payment_failed"){h.textContent="Your checkout did not complete.";p.textContent="No gift card was issued. Return to the gift card page to try again.";return}else{h.textContent="Waiting for payment confirmation";p.textContent="Your gift will be issued after Stripe confirms payment."}}catch{p.textContent="We couldn't check the status yet. Your card will be emailed after payment is confirmed."}
+ if(++attempts<15)setTimeout(poll,3500);else p.textContent+=" If it has not arrived, contact MKG."}
+poll();
+</script></body></html>

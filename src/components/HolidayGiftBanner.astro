@@ -1,0 +1,17 @@
+<a href="/gift-cards/" class="holiday-banner" aria-label="Give the Gift of Sharpness. $150 in sharpening value for $100. Shop Christmas gift cards.">
+  <span class="holiday-sparkle holiday-sparkle-one" aria-hidden="true">✧</span><span class="holiday-sparkle holiday-sparkle-two" aria-hidden="true">✦</span>
+  <span class="holiday-copy"><span class="holiday-kicker">Christmas · Last-minute gifting</span><strong>Give the Gift of <em>Sharpness.</em></strong><span class="holiday-sub">Digital sharpening gift cards, delivered by email.</span></span>
+  <span class="holiday-price"><strong>$150</strong><span>in value for <b>$100</b></span></span>
+  <span class="holiday-button">Shop gift cards <span aria-hidden="true">→</span></span>
+</a>
+<script>
+  const ends = Date.parse("2026-12-26T05:00:00Z");
+  if (Date.now() >= ends) document.querySelectorAll(".holiday-banner").forEach(el=>el.remove());
+</script>
+<style>
+.holiday-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(1rem,3vw,3rem);max-width:1450px;margin:0 auto 1.1rem;width:calc(100% - 3rem);padding:clamp(1rem,2vw,1.5rem) clamp(1.15rem,3vw,2.8rem);overflow:hidden;border:1px solid rgba(112,235,194,.55);border-radius:12px;color:#fff;background:linear-gradient(100deg,#071913 0%,#10251e 43%,#240f24 100%);box-shadow:0 0 26px #19d3b51b,inset 0 0 15px #b3609921;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.holiday-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 90% 0%,#db357b23 0%,transparent 45%),linear-gradient(110deg,transparent 73%,#fff0 74%,#ecd9a72b 75%,transparent 76%);opacity:.8}
+.holiday-banner:hover,.holiday-banner:focus-visible{border-color:#88fce1;box-shadow:0 0 24px #2decd64d;outline:none}
+.holiday-copy,.holiday-price,.holiday-button{z-index:1;position:relative}.holiday-copy{display:grid;gap:.3rem}.holiday-kicker{color:#ebd7a1;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.holiday-copy>strong{font-size:clamp(1.5rem,3vw,2.55rem);line-height:1.1;font-weight:700;letter-spacing:-.035em}.holiday-copy em{font-family:var(--mkg-font-serif);color:#7cead8;font-weight:900;text-shadow:0 0 17px #32d6c36b}.holiday-sub{font-size:.86rem;color:#e2e6e4}.holiday-price{display:grid;gap:.2rem;text-align:center;white-space:nowrap}.holiday-price>strong{font-size:clamp(2.1rem,4vw,3.7rem);line-height:1;color:#9afbe4;letter-spacing:-.05em;font-weight:800;text-shadow:0 0 18px #2ce5be50}.holiday-price>span{font-size:.85rem;color:#dce5e1}.holiday-price b{color:#fff}.holiday-button{display:inline-flex;justify-content:center;align-items:center;gap:.6rem;padding:.8rem 1.05rem;color:#08130d;background:#bcefd6;border-radius:7px;font-size:.85rem;font-weight:800;white-space:nowrap;transition:background .2s}.holiday-banner:hover .holiday-button{background:#fff}.holiday-sparkle{position:absolute;color:#e9ce89;opacity:.45;font-size:2.2rem}.holiday-sparkle-one{right:1%;top:8%}.holiday-sparkle-two{left:.5%;bottom:6%;font-size:.9rem}
+@media(max-width:760px){.holiday-banner{width:calc(100% - 1.5rem);grid-template-columns:minmax(0,1fr) auto;gap:.7rem;padding:1rem}.holiday-copy>strong{font-size:1.6rem}.holiday-sub{font-size:.72rem}.holiday-kicker{font-size:.6rem}.holiday-price>strong{font-size:2.4rem}.holiday-price>span{font-size:.7rem}.holiday-button{grid-column:1/-1;font-size:.8rem;padding:.63rem}.holiday-sparkle-one{font-size:1.5rem}}
+</style>
