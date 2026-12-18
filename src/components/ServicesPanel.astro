@@ -3,6 +3,7 @@ import ServiceLogistics from "./ServiceLogistics.astro";
 import ServiceChoices from "./ServiceChoices.astro";
 import SharpeningRateGuide from "./SharpeningRateGuide.astro";
 import { sharpeningServices } from "../config/sharpeningServices";
+import { sharpeningAssessment } from "../lib/mkgPricing";
 ---
 <!-- ====================================================
 PANEL: SERVICES
@@ -13,6 +14,7 @@ PANEL: SERVICES
 <h1 class="text-white text-4xl lg:text-5xl mb-3 font-medium">Whatever needs an edge.</h1>
 <p class="sub-body mb-10 max-w-2xl text-sm">From your everyday chef’s knife to the tools you wouldn’t trust to anyone else. The right edge for the steel, the kitchen and the work.</p>
 
+<p class="sub-body mb-6 max-w-2xl text-sm">{sharpeningAssessment}</p>
 <ServiceChoices />
 <details class="craft-disclosure mb-6"><summary>Service rates &amp; details</summary><div class="craft-disclosure-content"><SharpeningRateGuide /></div></details>
 <details class="craft-disclosure mb-6"><summary>Pickup, drop-off &amp; delivery<span>How handoff works · travel priced separately</span></summary><div class="craft-disclosure-content"><ServiceLogistics mode="overview" /></div></details>

@@ -83,7 +83,7 @@ export const servicePages = [
     eyebrow: "Repair · Restoration · Geometry Correction",
     headline: "Knife Repair & Restoration Miami",
     accent: "pink",
-    intro: "Damaged knives are assessed as tools, not just edges. The repair plan balances performance, geometry, appearance, and remaining blade life.",
+    intro: "Sean checks every knife before sharpening. If chips, a broken tip, uneven wear, or incorrect geometry keep it from cutting properly, he explains the correction and confirms the price first. The repair respects the tool’s shape and remaining blade life.",
     highlights: [
       "Chip removal and broken-tip correction with controlled reshaping.",
       "Profile restoration for worn, recurved, or uneven blades.",
