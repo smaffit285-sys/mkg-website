@@ -1,5 +1,5 @@
 ---
-import { GOOGLE_REVIEW_URL } from "../config/site";
+import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL } from "../config/site";
 import { featuredGoogleReviews } from "../data/googleReviews";
 import GoogleReviewCard from "./GoogleReviewCard.astro";
 ---
@@ -15,10 +15,10 @@ PANEL: REVIEWS
 <h1 class="sub-headline-cyan text-3xl lg:text-4xl mb-0">What Clients Say</h1>
 </div>
 <div class="sm:ml-auto flex items-center gap-3 pb-1">
-<a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Read on Google</a>
+<a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Read on Google</a>
 <div>
 <div class="text-cyan-400 text-sm tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<div class="text-[9px] uppercase tracking-widest text-white/65 font-bold">{featuredGoogleReviews.length} selected Google reviews</div>
+<div class="text-[9px] uppercase tracking-widest text-white/65 font-bold">{featuredGoogleReviews.length} Google reviews</div>
 </div>
 </div>
 </div>
@@ -87,7 +87,7 @@ PANEL: REVIEWS
 </div>
 </div>
 
-<p class="text-white/65 text-[9px] uppercase tracking-widest font-semibold">Selected customer reviews. Visit Google for the current rating, total, and newest feedback.</p>
+<p class="text-white/65 text-[9px] uppercase tracking-widest font-semibold">Visit Google for the latest reviews.</p>
 
 </div>
 </div><!-- /panel-reviews -->

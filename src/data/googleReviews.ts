@@ -6,6 +6,31 @@ export type GoogleReview = {
 
 export const googleReviews: GoogleReview[] = [
   {
+    name: "Eduardo Calmon",
+    rating: 5,
+    body: "Very thankful to have found Sean. Fantastic work quality and great transparent pricing. I'll be back for sure.",
+  },
+  {
+    name: "Isaaa",
+    rating: 5,
+    body: "Sean did an amazing job on my knife. Would definitely recommend his work",
+  },
+  {
+    name: "Matan Yehudai",
+    rating: 5,
+    body: "Sean was awesome to work with i will definitely be using his services again my knives have never been so sharp! Thanks Sean!",
+  },
+  {
+    name: "Daniel Serrano",
+    rating: 5,
+    body: "Really fantastic experience with Sean at Miami Knife Guy. He got back to me with a clear quote right away, offered very fair pricing, and had about 7 knives done in under 24 hours. Each knife received its specific edge (by type), and he even sharpened my mandolin blade of my Benriner. I am ready for holiday cooking!",
+  },
+  {
+    name: "Matthew Leaf",
+    rating: 5,
+    body: "Every other knife sharpening company was closed but not these guys! Sean sharpened 3 knives for me on a Sunday afternoon and got them all done in 20 minutes. He even gave me advice on specific metals to look out for when purchasing a scuba diving knife. All 3 came out razor sharp, he proved that by cutting the hairs off his arm! I appreciate the flexibility and quality work. Highly recommend.",
+  },
+  {
     name: "Esti Bareli",
     rating: 5,
     body: "Super fast service and high quality. Great customer service too! I'm so impressed with the results on my Global knives. Grateful to finally have a sharpening service like this in the area. He even has a dedicated kosher knife service if needed. Definitely plan to use again. Thank you Miami Knife Guy!!",
@@ -23,17 +48,17 @@ export const googleReviews: GoogleReview[] = [
   {
     name: "Chris Alihosseini",
     rating: 5,
-    body: "Sean took my knife on short notice and got it sharpened for me in under 10 minutes. Looks great. Affordable price.",
+    body: "Sean took my knife on short notice and got sharpened for me in under 10 minutes. Looks great. Affordable price.",
   },
   {
     name: "Zarina Isakova",
     rating: 5,
-    body: "Fantastic experience! The service was superb--quick, easy, and incredibly convenient from start to finish. Everything was handled professionally and efficiently, and I couldn't be happier with the results. Highly recommend if you're looking for fast, reliable, high-quality knife sharpening!",
+    body: "Fantastic experience! The service was superb—quick, easy, and incredibly convenient from start to finish. Everything was handled professionally and efficiently, and I couldn't be happier with the results. Highly recommend if you're looking for fast, reliable, high-quality knife sharpening!",
   },
   {
     name: "Begin Anestin",
     rating: 5,
-    body: "Fast. Great communication. Excellent work. A+++++++++++++++++++++",
+    body: "Fast. Great communication. Excellent work.. A+++++++++++++++++++++",
   },
   {
     name: "Nancy Frehling",
@@ -102,7 +127,7 @@ If you need sharpening services from someone experienced and trustworthy, I high
   {
     name: "slavik drakh",
     rating: 5,
-    body: "Excellent service and outstanding quality. Shawn is professional, reliable, and truly cares about his work. He sharpened all of our kitchen knives, and the results were excellent. Pickup and delivery were smooth and convenient, and communication was great throughout the process. It’s hard to find someone who takes this much pride in their craft. Highly recommend Miami Knife Guy for any restaurant or home kitchen. We will definitely use his services again",
+    body: "⭐⭐⭐⭐⭐\n\nExcellent service and outstanding quality. Shawn is professional, reliable, and truly cares about his work. He sharpened all of our kitchen knives, and the results were excellent. Pickup and delivery were smooth and convenient, and communication was great throughout the process. It’s hard to find someone who takes this much pride in their craft. Highly recommend Miami Knife Guy for any restaurant or home kitchen. We will definitely use his services again.",
   },
   {
     name: "Hank Thorpe",
