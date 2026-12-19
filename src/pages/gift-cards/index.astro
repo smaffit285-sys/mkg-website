@@ -1,48 +1,66 @@
 ---
 import RouteShell from "../../components/RouteShell.astro";
+import "../../styles/intake.css";
 import "../../styles/gift-cards.css";
 export const prerender = true;
 ---
-<RouteShell title="Give the Gift of Sharpness | Miami Knife Guy Gift Cards" description="A last-minute Christmas gift for the cook in your life. $150 in professional knife sharpening value for $100, delivered digitally." canonicalPath="/gift-cards/" pageClass="gift-page">
-  <main class="panel gift-main">
-    <section class="gift-layout">
-      <div class="gift-intro">
-        <p class="gift-kicker">Miami Knife Guy · Christmas offer</p>
-        <h1>Give the Gift of <em>Sharpness.</em></h1>
-        <p class="gift-lead">A better edge for the kitchen they love. The perfect last-minute gift for home cooks, food lovers and professional chefs.</p>
-        <div class="gift-card-art">
-          <span class="gift-card-brand"><img src="/images/brand/mkg-logo.jpg" alt="" width="44" height="44" /> MIAMI KNIFE GUY</span>
-          <span class="gift-card-label">Sharpening gift card</span>
-          <strong>$150</strong>
-          <span class="gift-card-price">Yours for <b>$100</b></span>
-          <span class="gift-card-bottom">GIVE A BETTER EDGE <span>✦</span></span>
+<RouteShell title="Give the Gift of Sharpness | Miami Knife Guy Gift Cards" description="Give the gift of sharpness, instantly. $150 in professional knife sharpening for $100. Delivered digitally after payment." canonicalPath="/gift-cards/" pageClass="gift-page intake-page">
+  <main class="panel gift-main" aria-hidden="false">
+    <section class="gift-hero" aria-labelledby="gift-heading">
+      <div class="panel-inner gift-hero-inner">
+        <div class="gift-hero-copy">
+          <p class="sub-eyebrow gift-kicker">Christmas in the 305</p>
+          <h1 id="gift-heading" class="hero-neon-title gift-headline"><span class="sub-headline-cyan">Give the gift of</span><span class="neon-tube-pink gift-neon-sharpness">Sharpness.</span></h1>
+          <p class="gift-instant">Instantly.</p>
+          <p class="gift-offer"><strong>$150</strong> in sharpening value for <b>$100.</b></p>
+          <p class="sub-body gift-lead">For the cook who has everything. Better edges, easier prep and more joy in the kitchen. A gift they'll actually use.</p>
+          <a class="panel-cta-btn panel-cta-pink gift-hero-cta" href="#gift-order-form">Get a gift card <span aria-hidden="true">→</span></a>
+          <p class="gift-hero-note">No shipping. Delivered by email after payment.</p>
         </div>
-        <div class="gift-facts"><p><b>$50 bonus value</b> on each $100 gift card.</p><p><b>Digital delivery</b> with a unique QR code after confirmed payment.</p><p><b>Limit five cards</b> per customer. Christmas offer through December 25.</p></div>
+        <figure class="gift-holiday-art" aria-hidden="true"><img src="/images/holiday/mkg-florida-christmas.webp" alt="" width="1000" height="500" fetchpriority="high" /></figure>
       </div>
-      <form id="gift-order-form" class="gift-form">
-        <h2>Choose your gift</h2>
-        <div id="gift-checkout-status" class="gift-status" role="status">Checking checkout availability…</div>
-        <label for="gift-quantity">Number of gift cards</label>
-        <div class="gift-qty"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><input id="gift-quantity" type="number" name="quantity" min="1" max="5" step="1" value="1" required aria-label="Gift card quantity"/><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div>
-        <div class="gift-totals" aria-live="polite"><span>Sharpening value <strong id="gift-value">$150</strong></span><span>You pay <strong id="gift-price">$100</strong></span></div>
-        <h3>Your information</h3>
-        <label for="gift-name">Full name</label><input id="gift-name" name="name" autocomplete="name" required maxlength="120" />
-        <label for="gift-email">Email address</label><input id="gift-email" name="email" type="email" autocomplete="email" required maxlength="254" />
-        <label for="gift-phone">Phone <span>(optional)</span></label><input id="gift-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
-        <label class="gift-toggle"><input type="checkbox" id="gift-direct" /> Email the gift directly to the recipient</label>
-        <div id="gift-recipient" hidden>
-          <label for="gift-recipient-email">Recipient email</label><input id="gift-recipient-email" name="recipientEmail" type="email" maxlength="254" disabled />
-        </div>
-        <label for="gift-recipient-name">Recipient name <span>(optional)</span></label><input id="gift-recipient-name" name="recipientName" maxlength="120" />
-        <label for="gift-message">Personal gift message <span>(optional)</span></label><textarea id="gift-message" name="message" rows="3" maxlength="300" placeholder="A little extra edge for your kitchen."></textarea>
-        <div class="gift-trap" aria-hidden="true"><label for="gift-website">Website</label><input id="gift-website" name="honeypot" tabindex="-1" autocomplete="off" /></div>
-        <button class="gift-buy" id="gift-submit" type="submit" disabled>Continue to secure checkout · $100</button>
-        <p class="gift-small">Secure payment by Stripe. The digital gift card is sent after payment confirmation. Each card has its own QR code. <a href="/privacy/">Privacy</a>.</p>
-        <label class="gift-toggle gift-small"><input type="checkbox" id="gift-meta-consent" /> Optional: allow advertising measurement to help MKG understand which ads lead to purchases.</label>
-        <p id="gift-error" class="gift-error" role="alert" hidden></p>
-        <p class="gift-small">Questions? <a href="tel:+13059095773">Call or text (305) 909-5773</a>.</p>
-      </form>
     </section>
+    <div class="panel-inner gift-order-area">
+      <div class="gift-order-layout">
+        <section class="gift-pitch" aria-labelledby="gift-how-heading">
+          <p class="sub-eyebrow gift-kicker">Something worth giving</p>
+          <h2 id="gift-how-heading" class="sub-headline-cyan gift-section-heading">Christmas saved.</h2>
+          <p class="sub-body">Buy a digital gift card. We'll email it to you or straight to the recipient. Print it, tuck it into a Christmas card, or forward it. Each card has its own QR code and can be redeemed for professional sharpening.</p>
+          <div class="gift-trust">
+            <div class="gift-star-row" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Very thankful to have found Sean. Fantastic work quality and great transparent pricing. I'll be back for sure.”</blockquote>
+            <p class="gift-review-author">Eduardo Calmon · <a href="/reviews/">Google review</a></p>
+            <p class="gift-experience">16 years of sharpening experience, brought to your kitchen in South Florida.</p>
+          </div>
+          <p class="gift-terms">Christmas offer through December 25. Limit five cards per customer. <a href="/service-area/">See service area and pickup details.</a></p>
+        </section>
+        <form id="gift-order-form" class="gift-form request-form" aria-labelledby="gift-form-heading">
+          <div class="gift-form-top"><h2 id="gift-form-heading" class="sub-headline-pink gift-section-heading">Choose your gift.</h2><p class="gift-subline">One card = $150 in sharpening for $100.</p></div>
+          <div id="gift-checkout-status" class="gift-status" role="status">Checking checkout availability…</div>
+          <div class="gift-quantity-row">
+            <div class="gift-quantity-field"><label class="request-label" for="gift-quantity">Number of gift cards</label><div class="gift-qty"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><input id="gift-quantity" type="number" name="quantity" min="1" max="5" step="1" value="1" required aria-label="Gift card quantity"/><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div></div>
+            <div class="gift-totals" aria-live="polite"><span>Sharpening value <strong id="gift-value">$150</strong></span><span>You pay <strong id="gift-price">$100</strong></span></div>
+          </div>
+          <div class="gift-contact-grid">
+            <label class="request-field"><span class="request-label">Your name</span><input id="gift-name" name="name" autocomplete="name" required maxlength="120" /></label>
+            <label class="request-field"><span class="request-label">Your email</span><input id="gift-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          </div>
+          <label class="gift-toggle"><input type="checkbox" id="gift-direct" /><span>Email the gift directly to the recipient</span></label>
+          <div id="gift-recipient" hidden><label class="request-field"><span class="request-label">Recipient email</span><input id="gift-recipient-email" name="recipientEmail" type="email" maxlength="254" disabled /></label></div>
+          <details class="craft-disclosure gift-personalize"><summary>Personalize the gift <span>Optional name, message or phone</span></summary><div class="craft-disclosure-content gift-optional-grid">
+            <label class="request-field"><span class="request-label">Your phone <span class="request-optional">(optional)</span></span><input id="gift-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+            <label class="request-field"><span class="request-label">Recipient name <span class="request-optional">(optional)</span></span><input id="gift-recipient-name" name="recipientName" maxlength="120" /></label>
+            <label class="request-field gift-message-field"><span class="request-label">Personal gift message <span class="request-optional">(optional)</span></span><textarea id="gift-message" name="message" rows="2" maxlength="300" placeholder="A little extra edge for your kitchen."></textarea></label>
+          </div></details>
+          <div class="gift-trap" aria-hidden="true"><label for="gift-website">Website</label><input id="gift-website" name="honeypot" tabindex="-1" autocomplete="off" /></div>
+          <p id="gift-error" class="gift-error" role="alert" hidden></p>
+          <button class="panel-cta-btn panel-cta-pink gift-buy" id="gift-submit" type="submit" disabled>Continue to secure checkout · $100</button>
+          <p class="gift-small">Secure payment by Stripe. Your digital gift cards will arrive by email after payment is confirmed.</p>
+          <label class="gift-toggle gift-meta-choice"><input type="checkbox" id="gift-meta-consent" /><span>Optional: allow advertising measurement. <a href="/privacy/">Privacy policy</a></span></label>
+          <p class="gift-small gift-questions">Need a hand? <a href="tel:+13059095773">Call Sean · (305) 909-5773</a></p>
+        </form>
+      </div>
+    </div>
   </main>
 </RouteShell>
 <script>
@@ -69,7 +87,8 @@ export const prerender = true;
   form.addEventListener("submit",async(e)=>{
     e.preventDefault();if(!enabled)return;
     submit.disabled=true;submit.textContent="Opening secure checkout…";error.hidden=true;
-    const values=Object.fromEntries(new FormData(form)); const payload={...values,quantity:Number(quantity.value),attribution:crmAttribution(window)};
+    const fields=Object.fromEntries(new FormData(form));
+    const values=Object.fromEntries(["quantity","name","email","phone","recipientEmail","recipientName","message","honeypot"].filter(k=>k in fields).map(k=>[k,fields[k]])); const payload={...values,quantity:Number(quantity.value),attribution:crmAttribution(window)};
     try{
       const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(values))))).map(v=>v.toString(16).padStart(2,"0")).join("");
       let order:{fingerprint:string;orderId:string;statusSecret:string}|null=null;
