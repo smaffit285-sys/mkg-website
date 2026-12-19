@@ -38,6 +38,7 @@ export const prerender = true;
         <div class="gift-trap" aria-hidden="true"><label for="gift-website">Website</label><input id="gift-website" name="honeypot" tabindex="-1" autocomplete="off" /></div>
         <button class="gift-buy" id="gift-submit" type="submit" disabled>Continue to secure checkout · $100</button>
         <p class="gift-small">Secure payment by Stripe. The digital gift card is sent after payment confirmation. Each card has its own QR code. <a href="/privacy/">Privacy</a>.</p>
+        <label class="gift-toggle gift-small"><input type="checkbox" id="gift-meta-consent" /> Optional: allow advertising measurement to help MKG understand which ads lead to purchases.</label>
         <p id="gift-error" class="gift-error" role="alert" hidden></p>
         <p class="gift-small">Questions? <a href="tel:+13059095773">Call or text (305) 909-5773</a>.</p>
       </form>
@@ -46,11 +47,17 @@ export const prerender = true;
 </RouteShell>
 <script>
   import { crmAttribution } from "../../scripts/crm-capture.js";
+  import { hasMetaConsent, setMetaConsent, metaGiftPageView } from "../../scripts/mkg-meta-ads.mjs";
   const form=document.querySelector<HTMLFormElement>("#gift-order-form")!;
   const quantity=document.querySelector<HTMLInputElement>("#gift-quantity")!;
   const plus=document.querySelector<HTMLButtonElement>("#qty-plus")!,minus=document.querySelector<HTMLButtonElement>("#qty-minus")!;
   const submit=document.querySelector<HTMLButtonElement>("#gift-submit")!,error=document.querySelector<HTMLElement>("#gift-error")!,status=document.querySelector<HTMLElement>("#gift-checkout-status")!;
   const direct=document.querySelector<HTMLInputElement>("#gift-direct")!,recipient=document.querySelector<HTMLElement>("#gift-recipient")!,recipientEmail=document.querySelector<HTMLInputElement>("#gift-recipient-email")!;
+  const metaChoice=document.querySelector<HTMLInputElement>("#gift-meta-consent")!;
+  metaChoice.checked=hasMetaConsent();
+  if ((navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl) metaChoice.disabled=true;
+  if(metaChoice.checked)metaGiftPageView();
+  metaChoice.addEventListener("change",()=>{metaChoice.checked=setMetaConsent(metaChoice.checked);if(metaChoice.checked)metaGiftPageView();});
   let enabled=false;
   const update=()=>{const n=Math.max(1,Math.min(5,Number(quantity.value)||1));quantity.value=String(n);document.querySelector("#gift-value")!.textContent="$"+150*n;document.querySelector("#gift-price")!.textContent="$"+100*n;submit.textContent="Continue to secure checkout · $"+100*n;minus.disabled=n===1;plus.disabled=n===5;};
   const api=async(body:Record<string,unknown>)=>{const r=await fetch("/api/gift-cards",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw new Error(data.error||"Unable to connect.");return data;};
