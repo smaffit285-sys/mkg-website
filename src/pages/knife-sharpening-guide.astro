@@ -1,19 +1,16 @@
 ---
 import RouteShell from "../components/RouteShell.astro";
+import FAQSection from "../components/FAQSection.astro";
+import WedgingDiagram from "../components/WedgingDiagram.astro";
+import { thinningRates } from "../lib/mkgPricing";
 import "../styles/edge-guide-interactions.css";
 
 export const prerender = true;
 
-const thinningPrice = "Thinning is priced by level: level 1 $20, level 2 $40, level 3 $60, and level 4 $100. Sean confirms the appropriate level after assessing blade geometry and the work required.";
+const thinningPrice = `The four thinning levels are ${thinningRates.map((price) => `$${price}`).join(", ")}. Sean confirms the level after looking at the knife.`;
+const wedgingQuestion = "Why does my knife feel sharp but still wedge in food?";
+const wedgingAnswer = "If a sharp knife starts cleanly and then sticks or cracks a carrot, the blade may be pressing the food apart. That’s wedging. Thinning takes steel away from behind the cutting edge so the knife can pass through more easily.";
 const questions = [
-  {
-    question: "Why does my knife feel sharp but still wedge in food?",
-    paragraphs: [
-      "A knife can have a sharp cutting edge and still meet resistance farther into the cut. If the blade is too thick behind the edge, that extra thickness can make it wedge in firm foods such as carrots or squash.",
-      "Sharpening restores the cutting edge. Thinning removes metal behind it to reduce that resistance. Thinning can change the blade’s surface finish, so the existing finish and desired result are part of the assessment. Not every knife that cuts poorly needs thinning.",
-    ],
-    href: "#thinning-price", label: "See thinning pricing →",
-  },
   {
     question: "Is there one best sharpening angle?",
     paragraphs: [
@@ -42,6 +39,7 @@ const questions = [
 const faqSchema = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
+    { "@type": "Question", name: wedgingQuestion, acceptedAnswer: { "@type": "Answer", text: wedgingAnswer } },
     ...questions.map((item) => ({
       "@type": "Question", name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.paragraphs.join(" ") },
@@ -77,20 +75,27 @@ const articleSchema = {
         <div class="guide-jump"><a href="#guide-answers">Find your answer ↓</a><a href="#guide-research">Explore the evidence ↓</a></div>
       </header>
 
+      <section class="blade-care-section blade-care-preview blade-care-layout mt-8" aria-labelledby="guide-wedging">
+        <div>
+          <h2 id="guide-wedging">{wedgingQuestion}</h2>
+          <p>{wedgingAnswer}</p>
+          <a class="blade-care-link" href="/knife-thinning-miami/">See what thinning can fix →</a>
+        </div>
+        <WedgingDiagram />
+      </section>
+
       <div class="guide-editorial">
-        <section id="guide-answers" aria-labelledby="answers-heading">
-          <p class="guide-eyebrow">Start with what you feel</p>
-          <h2 id="answers-heading">Sharp is only part of the story.</h2>
-          {questions.map((item, index) => (
-            <details>
+        <FAQSection id="guide-answers">
+          {questions.map((item) => (
+            <details class="craft-disclosure faq-item">
               <summary>{item.question}</summary>
-              <div class="guide-answer">
+              <div class="craft-disclosure-content guide-answer">
                 {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
                 {item.href && <a href={item.href}>{item.label}</a>}
               </div>
             </details>
           ))}
-        </section>
+        </FAQSection>
 
         <aside id="guide-research" aria-labelledby="research-heading">
           <div class="guide-research">
@@ -114,7 +119,7 @@ const articleSchema = {
       <section class="guide-pricing" id="thinning-price" aria-labelledby="pricing-heading">
         <p class="guide-eyebrow">Thinning · Priced to the work</p>
         <h2 id="pricing-heading">How much does knife thinning cost?</h2>
-        <p class="guide-price">From $20 · four levels of care</p>
+        <p class="guide-price">From ${thinningRates[0]}</p>
         <p>{thinningPrice}</p>
         <a href="/send-photos/?intent=thinning">Ask about thinning your knife →</a>
       </section>
@@ -143,7 +148,7 @@ const articleSchema = {
   .guide-jump a { font-size:11px; font-weight:700; letter-spacing:.09em; padding:6px 0; text-transform:uppercase; }
   .guide-editorial { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px; padding:42px 0 48px; }
   .edge-guide h2 { font-size:23px; font-weight:500; line-height:1.4; letter-spacing:-.025em; margin:0 0 24px; }
-  .edge-guide details { border-bottom:1px solid #282831; padding:18px 0; }
+  .edge-guide .guide-method { border-bottom:1px solid #282831; padding:18px 0; }
   .edge-guide summary { font-size:15px; font-weight:600; line-height:1.6; cursor:pointer; }
   .edge-guide details[open] > summary { color:#67e8f9; }
   .guide-answer p { color:#b0b0be; font-size:15px; margin:14px 0 0; }

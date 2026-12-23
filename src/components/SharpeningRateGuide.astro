@@ -1,10 +1,10 @@
 ---
-import { publishedPricing, sharpeningAssessment } from "../lib/mkgPricing";
+import { publishedPricing, sharpeningAssessment, thinningRates } from "../lib/mkgPricing";
 const categories = [
   { name: "Standard knife repairs", rates: [["Minor repair","$6"],["Major repair","$8"]], note:"When corrective work is needed, Sean confirms its cost with you before sharpening." },
   { name: "Japanese & specialty knife geometry", rates: [["Thin single bevel","$3/in"],["Thick single bevel","$5/in"],["Thin asymmetric","$3/in"],["Thick asymmetric","$4/in"]], note:"Yanagiba, fuguhiki, usuba, deba, sobabocho, kiridashi, and asymmetric sujihiki and gyuto are assessed by actual blade geometry." },
   { name: "Specialty knife repairs", rates:[["Minor","$8"],["Moderate","$16"],["Major","$30"],["Severe","By quote"]] },
-  { name: "Thinning & rust removal", rates:[["Rust removal","$20/blade"],["Level 1 thinning","$20"],["Level 2 thinning","$40"],["Level 3 thinning","$60"],["Level 4 thinning","$100"]],note:"Sean confirms the appropriate level before work begins." },
+  { name: "Thinning & rust removal", rates:[["Rust removal","$20/blade"],...thinningRates.map((price, index) => [`Level ${index + 1} thinning`, `$${price}`])],note:"Sean confirms the appropriate level before work begins." },
   { name: "Axes & garden tools", rates:[["Hatchets","$20"],["Axes","$25"],["Mauls","$30"],["Small garden tools","$15"],["Large garden tools","$25–30"]] },
 ];
 ---

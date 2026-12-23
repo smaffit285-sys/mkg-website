@@ -1,0 +1,41 @@
+---
+import "../styles/blade-care.css";
+import { publishedPricing } from "../lib/mkgPricing";
+---
+<section class="blade-care-section blade-care-preview mt-10" aria-labelledby="single-bevel-heading">
+  <h2 id="single-bevel-heading">Single-bevel knife care</h2>
+  <p class="max-w-3xl">If your yanagiba pulls more than it used to, tell me when you feel it and <a class="text-cyan-300 underline" href="/send-photos/#special-request-review">send a photo of both sides</a>. I’ll check the wide bevel and the back before recommending work. I also sharpen deba, usuba, and other traditional single bevels.</p>
+  <details class="craft-disclosure mt-4">
+    <summary>What I check on a single-bevel knife</summary>
+    <div class="craft-disclosure-content">
+      <figure class="blade-diagram">
+        <div class="blade-diagram-grid blade-bevel-grid">
+          <div class="blade-diagram-panel">
+            <img src="/images/knife-care/single-bevel.svg" width="400" height="265" loading="lazy" alt="Single-bevel cross-section showing the hollow back, the flat land near the edge, and the wide bevel running from the ridge down to the edge." />
+            <span>Traditional single bevel</span>
+          </div>
+          <div class="blade-diagram-panel">
+            <img src="/images/knife-care/asymmetric-double-bevel.svg" width="400" height="265" loading="lazy" alt="Asymmetric double-bevel cross-section showing unequal bevels on opposite sides of the cutting edge." />
+            <span>Asymmetric double bevel</span>
+          </div>
+        </div>
+        <figcaption>Illustrative cross-sections, exaggerated for clarity.</figcaption>
+      </figure>
+      <div class="blade-bevel-notes mt-4">
+        <p><strong>Front.</strong> The wide bevel (<i>kireha</i>) runs from the ridge (<i>shinogi</i>) to the edge. I check how they run along the blade and look for changes from earlier sharpening.</p>
+        <p><strong>Back.</strong> Many traditional single bevels have a shallow hollow (<i>urasuki</i>) bordered by narrow flat areas. Back-side maintenance (<i>uraoshi</i>) works those flat areas while preserving the hollow.</p>
+        <p>A single bevel can steer by design. A change in how it cuts is what I want to hear about.</p>
+        <p><strong>Published sharpening rates.</strong> Thin single bevel {publishedPricing.thinSingleBevel}, thick single bevel {publishedPricing.thickSingleBevel}. Thin asymmetric {publishedPricing.thinAsymmetric}, thick asymmetric {publishedPricing.thickAsymmetric}. I confirm the rate and any repairs after seeing the blade.</p>
+      </div>
+    </div>
+  </details>
+  <div class="blade-care-proof mt-5">
+    <a href="/work/deba-restoration/" class="blade-care-link">
+      See the deba repair →
+    </a>
+    <div>
+      <p>Kalye. Net’s five-star Google review mentions Masamoto, Nenox, Misono, and single-bevel Japanese knives.</p>
+      <a class="blade-care-link" href="/reviews/">Read MKG’s Google reviews →</a>
+    </div>
+  </div>
+</section>

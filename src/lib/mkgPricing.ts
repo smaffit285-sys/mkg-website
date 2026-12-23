@@ -76,6 +76,8 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
 
 export const sharpeningAssessment = "Sean assesses every blade before sharpening. If a chip, broken tip, uneven wear, or incorrect geometry affects how it cuts, he explains the corrective work and confirms any additional cost first. If the necessary correction can’t go ahead, he’ll explain why and decline to sharpen the knife.";
 
+export const thinningRates = [20, 40, 60, 100] as const;
+
 export const publishedPricing = {
   fineEdge: "$9 minimum for knives 6 inches or smaller; $1.50 per inch above 6 inches",
   serrated: "$12 minimum for knives 6 inches or smaller; $2 per inch above 6 inches",
@@ -86,7 +88,7 @@ export const publishedPricing = {
   thickAsymmetric: "$4 per inch",
   specialtyRepairs: "Minor $8; moderate $16; major $30; severe by quote",
   rustRemoval: "$20 per blade",
-  thinning: "Level 1 $20; level 2 $40; level 3 $60; level 4 $100; level confirmed after assessment",
+  thinning: thinningRates.map((price, index) => `Level ${index + 1} $${price}`).join("; ") + "; level confirmed after assessment",
   whetstoneFinish: "From $30 total per knife, including sharpening",
   detailCare: "+$10 per knife in addition to sharpening or restoration",
   travel: "$1 per driving mile from the workshop, with a $15 minimum per pickup or delivery. Choose either or both. Sean confirms the final charge.",

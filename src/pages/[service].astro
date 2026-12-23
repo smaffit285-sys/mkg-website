@@ -1,6 +1,7 @@
 ---
 import RouteShell from "../components/RouteShell.astro";
 import ServiceLanding from "../components/ServiceLanding.astro";
+import SingleBevelCare from "../components/SingleBevelCare.astro";
 import { servicePages } from "../components/servicePages";
 
 export const prerender = true;
@@ -44,6 +45,7 @@ const breadcrumbSchema = {
   description={page.description}
   canonicalPath={canonicalPath}
   schema={[serviceSchema, faqSchema, breadcrumbSchema]}
+  pageClass={page.slug === "japanese-knife-sharpening-miami" || page.slug === "knife-repair-restoration-miami" ? "knife-care-route" : ""}
 >
   <ServiceLanding
     eyebrow={page.eyebrow}
@@ -55,5 +57,18 @@ const breadcrumbSchema = {
     detail={page.detail}
     faq={[...page.faq]}
     bookingPath={"bookingPath" in page ? page.bookingPath : "/book/"}
-  />
+  >
+    <Fragment slot="next-step">
+      {page.slug === "japanese-knife-sharpening-miami" && <a class="inline-block mt-5 text-cyan-300 underline underline-offset-4" href="#single-bevel-heading">Explore single-bevel care ↓</a>}
+      {page.slug === "knife-repair-restoration-miami" && <a class="inline-block mt-5 text-cyan-300 underline underline-offset-4" href="/knife-thinning-miami/">When thinning or reshaping can help →</a>}
+    </Fragment>
+    {page.slug === "japanese-knife-sharpening-miami" && <SingleBevelCare />}
+    {page.slug === "knife-repair-restoration-miami" && (
+      <section class="blade-care-section blade-care-preview mt-10" aria-labelledby="repair-review">
+        <h2 id="repair-review">A knife worth saving</h2>
+        <p>Lorie Mertes brought in a Victorinox boning knife that had been a wedding gift to her parents. Getting it back sharp, she wrote, “was like getting a piece of family history back.”</p>
+        <a class="blade-care-link" href="/reviews/">Read MKG’s Google reviews →</a>
+      </section>
+    )}
+  </ServiceLanding>
 </RouteShell>

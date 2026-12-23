@@ -146,7 +146,7 @@ test('service chooser preserves referral context on every service path',()=>{
   const dom=new JSDOM(html,{url:'https://www.miamiknifeguy.com/book/?ref=REF-123',runScripts:'outside-only'});
   dom.window.matchMedia=()=>({addEventListener(){}});
   dom.window.eval(readFileSync('src/scripts/interactions.js','utf8'));
-  const choices=[...dom.window.document.querySelectorAll('.booking-choice')];
+  const choices=[...dom.window.document.querySelectorAll('nav.booking-choices .booking-choice')];
   assert.equal(choices.length,9);
   for(const choice of choices) assert.equal(new URL(choice.href).searchParams.get('ref'),'REF-123');
   dom.window.close();

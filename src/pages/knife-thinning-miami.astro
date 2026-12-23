@@ -1,0 +1,85 @@
+---
+import RouteShell from "../components/RouteShell.astro";
+import WedgingDiagram from "../components/WedgingDiagram.astro";
+import { thinningRates } from "../lib/mkgPricing";
+
+export const prerender = true;
+
+const title = "Knife Thinning & Profile Correction Miami | Miami Knife Guy";
+const description = "A sharp knife can still get stuck in a carrot. See when thinning, profile correction, or tip repair can help, with pricing and workshop examples.";
+const photoRequest = "/send-photos/?intent=thinning#special-request-review";
+
+const symptoms = [
+  { symptom: "Slips on tomato skin", explanation: "Start with the edge. You may just need sharpening." },
+  { symptom: "Binds or cracks a carrot", explanation: "If the cut starts cleanly, I’ll check for extra thickness behind the edge." },
+  { symptom: "Leaves slices joined at the board", explanation: "I’ll check for a section of edge that no longer makes contact." },
+  { symptom: "Has a broken tip", explanation: "I’ll see if there’s enough steel left to reshape it into a useful tip." },
+];
+---
+<RouteShell title={title} description={description} canonicalPath="/knife-thinning-miami/" pageClass="knife-care-route">
+  <main class="panel" aria-hidden="false">
+    <article class="panel-inner blade-care-section blade-care-page space-y-10">
+      <header class="blade-care-layout">
+        <div class="blade-care-lead">
+          <p class="sub-eyebrow">Thinning &amp; reshaping</p>
+          <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">Sharp, but still getting stuck?</h1>
+          <p class="sub-body mb-6">A sharp knife can start cleanly and still crack a carrot halfway through. Send me a photo of each side and tell me what happens when you cut. I’ll tell you what I’d do and what it’ll cost.</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="panel-cta-btn panel-cta-cyan" href={photoRequest}>Send knife photos</a>
+            <a class="panel-cta-btn panel-cta-ghost" href="/one-time-sharpening/">Book regular sharpening</a>
+          </div>
+        </div>
+        <WedgingDiagram />
+      </header>
+
+      <section aria-labelledby="blade-symptoms">
+        <h2 id="blade-symptoms">What’s your knife doing?</h2>
+        <dl class="blade-care-symptoms">
+          {symptoms.map(({ symptom, explanation }) => (
+            <div>
+              <dt>{symptom}</dt>
+              <dd>{explanation}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="blade-process">
+        <h2 id="blade-process">What I’d change and what I’d keep</h2>
+        <p class="max-w-3xl">I’ll check the blade before I take off any steel. If the work will change the finish or the way the knife feels on the board, we’ll talk that through first.</p>
+        <div class="blade-care-disclosures mt-4">
+          <details class="craft-disclosure">
+            <summary>Thinning, reprofiling, and reshaping</summary>
+            <div class="craft-disclosure-content space-y-3">
+              <p><strong>Thinning</strong> removes steel from the faces behind the edge. Even a thin edge can split firm food if the blade thickens abruptly above it. A thinner blade body and a rounded or chamfered chine can ease that transition. How far I go depends on what the knife cuts and how much support its edge needs.</p>
+              <p><strong>Reprofiling</strong> here means changing the cutting-edge outline. If part of the edge misses the board, I check the whole curve before deciding where to take off steel. <strong>Reshaping</strong> a broken tip may only call for work near the tip. Either way, I want to keep as much usable blade as I can.</p>
+            </div>
+          </details>
+          <details class="craft-disclosure" id="thinning-pricing">
+            <summary>Thinning prices<span>From ${thinningRates[0]}</span></summary>
+            <div class="craft-disclosure-content">
+              <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-3">
+                {thinningRates.map((price, index) => (
+                  <div><dt class="text-sm text-white/75">Level {index + 1}</dt><dd class="font-semibold">${price}</dd></div>
+                ))}
+              </dl>
+              <p>I’ll confirm the thinning level and what’s included in your quote. Profile correction and reshaping are priced for the work the knife needs.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="blade-care-layout blade-care-preview" aria-labelledby="profile-case">
+        <div>
+          <h2 id="profile-case">A German chef knife, before and after</h2>
+          <p>Look along the cutting edge in the two photos. The outline was corrected before the final sharpening.</p>
+          <a class="blade-care-link" href="/work/german-chef-profile-correction/">See the workshop case →</a>
+        </div>
+        <div class="blade-diagram-grid blade-work-pair">
+          <figure><img src="/images/proof/german-profile-before.webp" alt="German chef knife before profile correction" loading="lazy" /><figcaption>Before</figcaption></figure>
+          <figure><img src="/images/proof/german-profile-after.webp" alt="German chef knife after profile correction" loading="lazy" /><figcaption>After</figcaption></figure>
+        </div>
+      </section>
+    </article>
+  </main>
+</RouteShell>
