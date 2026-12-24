@@ -138,7 +138,7 @@ test("photo assessment prices visible damage from published rates rather than as
   const item={label:"Santoku",visible:["Several visible chips along the cutting edge"],edgeType:"fine",lengthInches:7,lengthSource:"customer_measurement",repair:"minor",work:"Sharpening plus likely chip repair",limitations:"Chip depth and profile require inspection."};
   const reply=renderPhotoAssessment({items:[item],nextEvidence:"none"});
   assert.match(reply,/Several visible chips/);
-  assert.match(reply,/\$16\.50 for sharpening plus likely repair/);
+  assert.match(reply,/\$16\.50–\$18\.50/);
   assert.match(reply,/human review/);
   const noScale=renderPhotoAssessment({items:[{...item,lengthInches:7,lengthSource:"unavailable",repair:"damage_uncertain"}],nextEvidence:"none"});
   assert.match(noScale,/no reliable measurement/);
