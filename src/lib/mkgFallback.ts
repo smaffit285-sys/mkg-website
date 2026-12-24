@@ -44,7 +44,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Choose workshop handoff, pickup only, delivery only, or both. ${publishedPricing.travel}. Enter the full address in Service Details; Sean confirms the final amount before scheduling.`;
   }
   if (/price|cost|quote|estimate|how much/.test(text)) {
-    return `I can build an estimate from the published rates. Fine-edge knives are ${publishedPricing.fineEdge}. Serrated knives are ${publishedPricing.serrated}. Repairs are ${publishedPricing.repairs}; thinning is ${publishedPricing.thinning}. You can also tap the + button to upload up to four photos for a preliminary AI assessment. Include each full knife beside a ruler in the same plane, close-ups of the edge and tip, and an edge-down view on a known-flat board. AI can make mistakes; all visible findings, dimensions, work, and prices are estimates subject to Sean's human review. How many knives do you have, and are any serrated?`;
+    return `I can build an estimate from the published rates. Fine-edge knives are ${publishedPricing.fineEdge}. Serrated knives are ${publishedPricing.serrated}. Repairs are ${publishedPricing.repairs}; thinning is ${publishedPricing.thinning}. You can also tap the + button to upload up to four photos for a preliminary AI assessment. Include each full knife beside a ruler in the same plane, close-ups of the edge and tip, and an edge-down view on a known-flat board. AI can make mistakes; all visible findings, dimensions, work, and prices are estimates subject to Sean's human review. How many knives do you have? You can send photos and Sean can assess any damage.`;
   }
   if (/thin|wedge|geometry|behind the edge/.test(text)) {
     return `Sharpening restores the apex; thinning removes material behind the edge when a knife still wedges or feels thick after sharpening. Thinning is priced at $20, $40, $60 or $100 depending on the level of work. Clear side-profile and choil photos help Sean assess it.`;
@@ -53,7 +53,7 @@ export function fallbackAssistantReply(messages: Message[]) {
     return `Standard knife repairs are $6 minor and $8 major. Specialty geometry repairs are $8 minor, $16 moderate, $30 major and severe by quote, added to sharpening. ${sharpeningAssessment} A crack, serious bend, or structural damage needs an in-person safety review. Upload a close edge photo and a full side-profile photo with a common object for scale.`;
   }
   if (/serrat|bread knife/.test(text)) {
-    return `Serrated sharpening starts at $12 for 6 inches or smaller and is $2 per inch above that. Each scallop is treated deliberately; tell me the blade length and whether teeth are chipped or flattened.`;
+    return `Serrated sharpening starts at $12 for 6 inches or smaller and is $2 per inch above that. Each scallop is treated deliberately; tell me the blade length or send a photo so the condition can be assessed.`;
   }
   if (/single.?bevel|deba|yanagiba|usuba/.test(text)) {
     return `Thin single-bevel work is $3 per inch; thick single-bevel work is $5 per inch. Thin asymmetric work is $3 per inch and thick asymmetric work is $4 per inch. Specialty repairs are $8 minor, $16 moderate, $30 major and severe by quote. Photos of both faces, the edge, and the tip help determine the correct path.`;

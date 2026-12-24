@@ -3,7 +3,7 @@ export type QuoteItem = {
   edgeType: "fine" | "serrated" | "thin_single_bevel" | "thick_single_bevel" | "thin_asymmetric" | "thick_asymmetric" | "specialty";
   bladeLengthInches?: number;
   quantity: number;
-  repair?: "none" | "minor" | "moderate" | "major" | "heavy" | "severe";
+  repair?: "none" | "minor" | "moderate" | "major" | "heavy" | "severe" | "unknown";
 };
 
 const money = (value: number) => `$${value.toFixed(value % 1 === 0 ? 0 : 2)}`;
@@ -44,7 +44,7 @@ export function calculateSharpeningEstimate(items: QuoteItem[]) {
     if (item.repair === "minor") repairPrice = specialtyGeometry ? 8 : 6;
     if (item.repair === "major") repairPrice = specialtyGeometry ? 30 : 8;
     if (item.repair === "moderate" && specialtyGeometry) repairPrice = 16;
-    if (item.repair === "heavy" || item.repair === "severe" || (item.repair === "moderate" && !specialtyGeometry) || (item.edgeType === "specialty" && item.repair && item.repair !== "none")) {
+    if (item.repair === undefined || item.repair === "unknown" || item.repair === "heavy" || item.repair === "severe" || (item.repair === "moderate" && !specialtyGeometry) || (item.edgeType === "specialty" && item.repair && item.repair !== "none")) {
       needsReview = true;
       repairPrice = 0;
       note = [note, "Repair price requires assessment; not included in the known subtotal."].filter(Boolean).join(" ");

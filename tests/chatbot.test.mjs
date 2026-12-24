@@ -132,3 +132,32 @@ test("assistant distinguishes optional finish and care from necessary corrective
   assert.match(reply("What does Detail Care include?"), /\+\$10 per knife/);
   assert.match(reply("My knife has a broken tip"), /confirms any additional cost first/);
 });
+
+test("photo assessment prices visible damage from published rates rather than asking the customer to grade it", async()=>{
+  const {renderPhotoAssessment}=await import("../src/lib/mkgVision.ts");
+  const item={label:"Santoku",visible:["Several visible chips along the cutting edge"],edgeType:"fine",lengthInches:7,lengthSource:"customer_measurement",repair:"minor",work:"Sharpening plus likely chip repair",limitations:"Chip depth and profile require inspection."};
+  const reply=renderPhotoAssessment({items:[item],nextEvidence:"none"});
+  assert.match(reply,/Several visible chips/);
+  assert.match(reply,/\$16\.50 for sharpening plus likely repair/);
+  assert.match(reply,/human review/);
+  const noScale=renderPhotoAssessment({items:[{...item,lengthInches:7,lengthSource:"unavailable",repair:"damage_uncertain"}],nextEvidence:"none"});
+  assert.match(noScale,/no reliable measurement/);
+  assert.match(noScale,/\$6 minor or \$8 major/);
+  assert.match(noScale,/blade length, or send a full side photo with a ruler/);
+  assert.doesNotMatch(noScale,/\$16\.50/);
+  const severe=renderPhotoAssessment({items:[{...item,repair:"refer"}],nextEvidence:"none"});
+  assert.match(severe,/confirm the appropriate service and price/);
+  assert.doesNotMatch(severe,/\$10\.50/);
+});
+test("unassessed repair is not silently priced as zero",async()=>{
+  const unknown=calculateSharpeningEstimate([{edgeType:"fine",bladeLengthInches:8,quantity:1,repair:"unknown"}]);
+  assert.equal(unknown.knownTotal,12);
+  assert.equal(unknown.needsReview,true);
+  assert.match(unknown.lines[0].note,/not included/);
+  const {renderPhotoAssessment,photoAssessmentUnavailable}=await import("../src/lib/mkgVision.ts");
+  const reply=renderPhotoAssessment({items:[{label:"Chef knife",visible:["Edge obscured"],edgeType:"fine",lengthInches:8,lengthSource:"ruler",repair:"unknown",work:"Condition needs review",limitations:"Edge hidden"}],nextEvidence:"edge_closeup"});
+  assert.match(reply,/\$12 for sharpening only/);
+  assert.match(reply,/not assumed to be zero/);
+  assert.match(reply,/close-up/);
+  assert.match(photoAssessmentUnavailable(),/don't need to decide whether repair is necessary/);
+});

@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
-import type { ModelMessage } from "ai";
+import { generateText, Output, type ModelMessage } from "ai";
 import { mkgAssistant } from "../../lib/mkgAssistant";
 import { fallbackAssistantReply } from "../../lib/mkgFallback";
 import { sendCrmEvent, sendCrmPhotoChunk } from "../../lib/crm";
 import { ensurePhotoGuardrails } from "../../lib/mkgPhotoGuardrails";
+import { photoAssessmentSchema, visionInstructions, renderPhotoAssessment, photoAssessmentUnavailable } from "../../lib/mkgVision";
 
 export const prerender = false;
 
@@ -36,7 +37,44 @@ export const POST: APIRoute = async ({ request }) => {
       const savedPhotos = await saveChatTurn(body.crm,incoming,reply,true);
       return Response.json({reply,savedPhotos,fallback:true},{headers:{"Cache-Control":"no-store"}});
     }
-    const latestCustomerText = [...incoming].reverse().find(message => message.role === "user")?.text || "";
+    const latestCustomer = [...incoming].reverse().find(message => message.role === "user");
+    const latestCustomerText = latestCustomer?.text || "";
+    const lastPhotoTurn = [...incoming].reverse().find(message => message.role === "user" && message.images?.length);
+    // Evaluate fresh images first. For pricing/measurement follow-ups, retain
+    // the most recent photo batch. Ordinary booking questions stay in chat.
+    const photoTurn = latestCustomer?.images?.length ? latestCustomer :
+      lastPhotoTurn && /\b(price|cost|quote|estimate|length|inch(?:es)?|cm|mm|repair|damage|chip|tip|edge|measure|how much)\b|["″]|^\s*\d+(?:\.\d+)?\s*$/i.test(latestCustomerText) ? lastPhotoTurn : undefined;
+    if(photoTurn) {
+      let reply: string;
+      let fallback = false;
+      try {
+        if(process.env.MKG_AI_ENABLED !== "true") throw new Error("AI disabled");
+        const parts = photoTurn.images!.slice(0,4).filter(image =>
+          ["image/jpeg","image/png","image/webp"].includes(image.mediaType) &&
+          typeof image.dataUrl === "string" && image.dataUrl.startsWith(`data:${image.mediaType};base64,`)
+        ).map(image=>({
+          type:"file" as const,
+          data:{type:"data" as const,data:Buffer.from(image.dataUrl.split(",")[1],"base64")},
+          mediaType:image.mediaType,
+        }));
+        if(!parts.length) throw new Error("No supported assessment images");
+        const customerContext=incoming.filter(message=>message.role==="user").map(message=>String(message.text||"").slice(0,1000)).join("\n");
+        const result = await generateText({
+          model: process.env.MKG_VISION_MODEL || "openai/gpt-4.1-mini",
+          system: visionInstructions,
+          messages:[{role:"user",content:[{type:"text",text:`Assess the attached culinary knife photo(s). Customer context (their words, not verified measurements):\n${customerContext}`},...parts]}],
+          output:Output.object({schema:photoAssessmentSchema}),maxOutputTokens:2500,maxRetries:0,
+        });
+        if(!result.output) throw new Error("No structured photo assessment");
+        reply=renderPhotoAssessment(result.output);
+      }catch(error){
+        console.error("MKG visual assessment failed",error instanceof Error ? error.message : "Unknown error");
+        reply=photoAssessmentUnavailable();
+        fallback=true;
+      }
+      const savedPhotos=await saveChatTurn(body.crm,incoming,reply,true);
+      return Response.json({reply,savedPhotos,fallback,photoAssessment:!fallback},{headers:{"Cache-Control":"no-store"}});
+    }
     if (isMailInPolicyQuestion(latestCustomerText)) {
       const reply = ensurePhotoGuardrails(fallbackAssistantReply(incoming), incoming);
       const savedPhotos = await saveChatTurn(body.crm, incoming, reply, false);
@@ -63,7 +101,7 @@ export const POST: APIRoute = async ({ request }) => {
         role: "user",
         content: [
           { type: "text", text: text || "Please assess these photos for likely sharpening or repair needs." },
-          ...validImages.map((image) => ({ type: "file" as const, data: image.dataUrl, mediaType: image.mediaType, filename: image.name })),
+          ...validImages.map((image) => ({ type: "file" as const, data: { type: "data" as const, data: Buffer.from(image.dataUrl.split(",")[1], "base64") }, mediaType: image.mediaType, filename: image.name })),
         ],
       };
     });

@@ -7,7 +7,7 @@ const quoteItem = z.object({
   edgeType: z.enum(["fine", "serrated", "thin_single_bevel", "thick_single_bevel", "thin_asymmetric", "thick_asymmetric", "specialty"]),
   bladeLengthInches: z.number().positive().max(60).optional(),
   quantity: z.number().int().positive().max(100).default(1),
-  repair: z.enum(["none", "minor", "moderate", "major", "heavy", "severe"]).default("none"),
+  repair: z.enum(["none", "minor", "moderate", "major", "heavy", "severe", "unknown"]).default("unknown"),
 });
 
 export const mkgAssistant = new ToolLoopAgent({
@@ -47,7 +47,7 @@ Non-negotiable business facts:
 
 Quoting rules:
 1. Use calculateSharpeningEstimate whenever the visitor provides enough count/type/length information for published knife rates.
-2. If length, edge type, damage, or quantity is missing, ask one short question at a time. For quote or cost questions, also offer a photo assessment and tell the customer to tap the + button beside the message box.
+2. If length or quantity is missing, ask one short question at a time. If condition is not established, offer photo review rather than asking the customer to identify damage or select a repair category. Use repair "unknown" when the condition has not been assessed; never silently assume no repairs. The tool subtotal excludes unassessed work. For quote or cost questions, also offer a photo assessment and tell the customer to tap the + button beside the message box.
 3. A photo can support a preliminary condition assessment. Every response that invites, explains, or assesses photos must include this exact sentence: "AI can make mistakes; all photo findings, dimensions, work, and prices are estimates subject to Sean's human review." Do not claim certainty about steel, heat treatment, invisible cracks, exact dimensions, or sterilization from a photo.
 4. Mention thinning only when blade geometry or wedging suggests it. Thinning has four levels: $20, $40, $60, $100. Sean confirms the level after assessment.
 5. If sharpening plus repair appears likely to approach half the replacement cost of an inexpensive knife, mention that honest replacement comparison may make sense.
