@@ -119,8 +119,13 @@ function initChatbot(root) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Assistant unavailable");
       stored=originalFiles.length===0 || data.savedPhotos===originalFiles.length;
+      if (!stored) {
+        pendingImages=originalFiles.map(file=>({file,name:file.name,mediaType:file.type,size:file.size}));
+        renderFiles();
+        input.value=cleanText;
+      }
       loadingMessage.remove();
-      const reply = data.reply + (originalFiles.length && !stored ? "\n\nI could not confirm that the original photos reached Sean’s CRM. Please text them to Sean or retry." : "");
+      const reply = data.reply + (originalFiles.length && !stored ? "\n\nI could not confirm that the original photos reached Sean’s CRM. Your photos are still selected. Please retry, or text them to Sean." : "");
       addMessage("assistant", reply);
       history.push({ role: "assistant", text: data.reply });
     } catch (error) {

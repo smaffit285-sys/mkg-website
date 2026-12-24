@@ -161,3 +161,12 @@ test("unassessed repair is not silently priced as zero",async()=>{
   assert.match(reply,/close-up/);
   assert.match(photoAssessmentUnavailable(),/don't need to decide whether repair is necessary/);
 });
+
+test("uncertain standard repair gives conditional combined range rather than a firm quote",async()=>{
+  const {renderPhotoAssessment, visionInstructions}=await import("../src/lib/mkgVision.ts");
+  const response=renderPhotoAssessment({items:[{label:"Kitchen knife",visible:["Visible nicks"],edgeType:"fine",lengthInches:7,lengthSource:"customer_measurement",repair:"damage_uncertain",work:"Sharpening and likely repair",limitations:"Severity unclear"}],nextEvidence:"edge_closeup"});
+  assert.match(response,/\$10\.50 for sharpening only/);
+  assert.match(response,/\$16\.50–\$18\.50/);
+  assert.match(response,/not a confirmed repair quote/);
+  assert.match(visionInstructions,/upside-down/);
+});
