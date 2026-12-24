@@ -147,7 +147,10 @@ test('service chooser preserves referral context on every service path',()=>{
   dom.window.matchMedia=()=>({addEventListener(){}});
   dom.window.eval(readFileSync('src/scripts/interactions.js','utf8'));
   const choices=[...dom.window.document.querySelectorAll('nav.booking-choices .booking-choice')];
-  assert.equal(choices.length,9);
+  assert.equal(choices.length,10);
+  const whiteGlove = choices.find(choice => new URL(choice.href).hash === '#signature-care');
+  assert.ok(whiteGlove, 'White Glove care is offered as a service path');
+  assert.equal(new URL(whiteGlove.href).pathname, '/one-time-sharpening/');
   for(const choice of choices) assert.equal(new URL(choice.href).searchParams.get('ref'),'REF-123');
   dom.window.close();
 });

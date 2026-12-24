@@ -11,14 +11,22 @@ const serviceSchema = { "@context": "https://schema.org", "@type": "Service", na
     <nav class="intake-breadcrumb" aria-label="Breadcrumb"><a href="/services/">← Services</a></nav>
     <p class="sub-eyebrow">One Visit · Local Home Kitchens</p>
     <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">One-time sharpening, built around your knives.</h1>
-    <p class="sub-body max-w-3xl mb-10">Bring in the knives you use now, without joining a recurring plan. Sean reviews the blade type, condition, and result you want, then confirms the work and timing before service.</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-      <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Choose your care</h2><p class="text-white/75">Choose a Working Edge for daily use or Whetstone Finish for additional hand-finishing. Add Detail Care for deep cleaning, handle conditioning where appropriate, and protective packaging.</p></article>
-      <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Choose your handoff</h2><p class="text-white/75">Drop off in North Miami Beach, or ask Sean to collect and return your knives.</p></article>
-      <article class="review-card"><h2 class="text-white text-xl font-semibold mb-3">Assessment comes first</h2><p class="text-white/75">{sharpeningAssessment}</p></article>
-    </div>
+    <p class="sub-body max-w-3xl mb-6">For the knives you use now. No membership required. Drop off in North Miami Beach or arrange pickup and return. Every knife is assessed individually.</p>
+    <div class="flex flex-wrap gap-4 mb-10"><a class="panel-cta-btn panel-cta-cyan" href="/book/home/?intent=one-time">Request Sharpening</a><a class="panel-cta-btn panel-cta-ghost" href="/send-photos/">Not Sure? Send Photos</a></div>
+    <section class="mkg-care-options mb-10" aria-label="Choose your care">
+      <article><p class="sub-eyebrow">Everyday precision</p><h2 class="text-white text-2xl font-semibold">Working Edge</h2><p class="mkg-care-price"><strong>$9</strong> <span>standard knife up to 6 inches</span></p>
+      <p class="sub-body">A clean, dependable edge matched to the blade and the way you cook. $1.50 per inch beyond 6 inches; serrated from $12.</p>
+      <a href="/book/home/?intent=one-time" class="mkg-care-link">Request Working Edge →</a></article>
+      <article id="signature-care"><p class="sub-eyebrow">White Glove · finish &amp; care</p><h2 class="text-white text-2xl font-semibold">An extra measure of care.</h2><p class="mkg-care-price mkg-care-price-pink"><strong>$30</strong> <span>starting price for Whetstone Finish</span></p>
+      <p class="sub-body">Additional hand-finishing for selected knives. Detail Care adds deep cleaning, compatible handle conditioning and protective packaging to either edge service for $10 per knife. Request any special handling or order-by-order care.</p>
+      <a href="/book/home/?intent=whetstone-finish" class="mkg-care-link">Discuss Whetstone Finish →</a><a href="/book/home/?intent=detail-care" class="mkg-care-link">Add Detail Care →</a></article>
+    </section>
+    <p class="sub-body mb-8"><strong class="text-white">One standard, different care.</strong> {sharpeningAssessment} <a class="mkg-care-link" href="/proof/">See actual restoration work →</a></p>
     <details class="craft-disclosure mb-8"><summary>Sharpening rates &amp; options</summary><div class="craft-disclosure-content"><SharpeningRateGuide /></div></details>
     <details class="craft-disclosure mb-8"><summary>Handoff, pickup &amp; travel details</summary><div class="craft-disclosure-content"><ServiceLogistics mode="residential" /></div></details>
     <div class="flex flex-wrap gap-4"><a class="panel-cta-btn panel-cta-cyan" href="/book/home/?intent=one-time">Request One-Time Sharpening</a><a class="panel-cta-btn panel-cta-ghost" href="/miami-knife-club/">Prefer a Recurring Plan?</a><a class="panel-cta-btn panel-cta-ghost" href="/book/mail-in/">Outside the Local Area?</a></div>
   </div></main>
+  <style>
+  .mkg-care-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);border-block:1px solid #ffffff1c;padding:1.7rem 0}.mkg-care-options article+article{border-left:1px solid #ffffff1c;padding-left:clamp(1.5rem,4vw,3rem)}.mkg-care-price{color:#c3c3cc;font-size:.8rem;line-height:1.2;margin:1rem 0}.mkg-care-price strong{color:#8de8f5;font-size:2.25rem;font-weight:600;letter-spacing:-.04em}.mkg-care-price-pink strong{color:#f19bc8}.mkg-care-link{display:inline-block;color:#9ce6f3;font-size:.82rem;margin:.4rem 1rem .1rem 0;text-decoration:underline;text-underline-offset:.25em}#signature-care{scroll-margin-top:110px}@media(max-width:700px){.mkg-care-options{grid-template-columns:1fr}.mkg-care-options article+article{padding:1.5rem 0 0;border-left:0;border-top:1px solid #ffffff1c}}
+  </style>
 </RouteShell>
