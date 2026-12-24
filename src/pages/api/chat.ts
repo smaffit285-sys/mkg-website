@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import type { ModelMessage } from "ai";
 import { mkgAssistant } from "../../lib/mkgAssistant";
 import { fallbackAssistantReply } from "../../lib/mkgFallback";
-import { sendCrmEvent } from "../../lib/crm";
+import { sendCrmEvent, sendCrmPhotoChunk } from "../../lib/crm";
 import { ensurePhotoGuardrails } from "../../lib/mkgPhotoGuardrails";
 
 export const prerender = false;
@@ -13,35 +13,41 @@ type IncomingMessage = {
   images?: Array<{ dataUrl: string; mediaType: string; name?: string }>;
 };
 
+type ChatCrm = { eventId?: string; sessionId?: string; attribution?: Record<string, unknown>; page?: Record<string, unknown>; photoSlots?: number[]; photoMetadata?: Array<{name?:string; type?:string; size?:number}>; photoAssessmentUnavailable?: boolean };
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
 
 export const POST: APIRoute = async ({ request }) => {
   let fallbackMessages: IncomingMessage[] = [];
-  let fallbackCrm: { eventId?: string; sessionId?: string; attribution?: Record<string, unknown>; page?: Record<string, unknown> } | undefined;
+  let fallbackCrm: ChatCrm | undefined;
   try {
     const contentLength = Number(request.headers.get("content-length") || 0);
     if (contentLength > 12_000_000) return Response.json({ error: "Please upload fewer or smaller photos." }, { status: 413 });
 
     const body = await request.json() as {
       messages?: IncomingMessage[];
-      crm?: { eventId?: string; sessionId?: string; attribution?: Record<string, unknown>; page?: Record<string, unknown> };
+      crm?: ChatCrm;
     };
     fallbackCrm = body.crm;
     const incoming = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
     fallbackMessages = incoming;
     if (!incoming.length) return Response.json({ error: "A message is required." }, { status: 400 });
+    if (body.crm?.photoAssessmentUnavailable && body.crm.photoSlots?.length) {
+      const reply = "The original photos are ready for Sean to inspect, but this image format could not be assessed by AI. You can send a JPEG or PNG copy if you would like a preliminary estimate.";
+      const savedPhotos = await saveChatTurn(body.crm,incoming,reply,true);
+      return Response.json({reply,savedPhotos,fallback:true},{headers:{"Cache-Control":"no-store"}});
+    }
     const latestCustomerText = [...incoming].reverse().find(message => message.role === "user")?.text || "";
     if (isMailInPolicyQuestion(latestCustomerText)) {
       const reply = ensurePhotoGuardrails(fallbackAssistantReply(incoming), incoming);
-      await saveChatTurn(body.crm, incoming, reply, false);
-      return Response.json({ reply, policyAnswer: true }, {
+      const savedPhotos = await saveChatTurn(body.crm, incoming, reply, false);
+      return Response.json({ reply, savedPhotos, policyAnswer: true }, {
         headers: { "Cache-Control": "no-store" },
       });
     }
     if (process.env.MKG_AI_ENABLED !== "true") {
       const reply = ensurePhotoGuardrails(fallbackAssistantReply(incoming), incoming);
-      await saveChatTurn(body.crm, incoming, reply, needsOwnerReview(reply));
-      return Response.json({ reply, fallback: true }, {
+      const savedPhotos = await saveChatTurn(body.crm, incoming, reply, needsOwnerReview(reply));
+      return Response.json({ reply, savedPhotos, fallback: true }, {
         headers: { "Cache-Control": "no-store" },
       });
     }
@@ -67,45 +73,63 @@ export const POST: APIRoute = async ({ request }) => {
     const ownerReviewRequired = Boolean(rawReply?.includes(OWNER_REVIEW_MARKER));
     const generatedReply = rawReply?.replaceAll(OWNER_REVIEW_MARKER, "").trim();
     const reply = ensurePhotoGuardrails(generatedReply || fallbackAssistantReply(incoming), incoming);
-    await saveChatTurn(body.crm, incoming, reply, ownerReviewRequired || needsOwnerReview(reply));
-    return Response.json({ reply, fallback: !generatedReply }, {
+    const savedPhotos = await saveChatTurn(body.crm, incoming, reply, ownerReviewRequired || needsOwnerReview(reply));
+    return Response.json({ reply, savedPhotos, fallback: !generatedReply }, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
     console.error("MKG assistant error", error);
     if (!fallbackMessages.length) return Response.json({ error: "The sharpener is temporarily offline. You can still text Sean directly." }, { status: 503 });
     const reply = ensurePhotoGuardrails(fallbackAssistantReply(fallbackMessages), fallbackMessages);
-    await saveChatTurn(fallbackCrm, fallbackMessages, reply, needsOwnerReview(reply));
-    return Response.json({ reply, fallback: true }, {
+    const savedPhotos = await saveChatTurn(fallbackCrm, fallbackMessages, reply, needsOwnerReview(reply));
+    return Response.json({ reply, savedPhotos, fallback: true }, {
       headers: { "Cache-Control": "no-store" },
     });
   }
 };
 
 async function saveChatTurn(
-  crm: { eventId?: string; sessionId?: string; attribution?: Record<string, unknown>; page?: Record<string, unknown> } | undefined,
-  messages: IncomingMessage[], reply: string, ownerReviewRequired = false,
+  crm: ChatCrm | undefined, messages: IncomingMessage[], reply: string, ownerReviewRequired = false,
 ) {
   const latest = [...messages].reverse().find(message => message.role === "user");
-  if (!latest || !crm?.eventId) return;
+  if (!latest || !crm?.eventId) return 0;
   try {
-    await sendCrmEvent({
+    let photoSlots=crm.photoSlots;
+    // Old clients can still send original image data with a chat turn.
+    // New clients have already uploaded the full originals separately.
+    if(photoSlots === undefined && latest.images?.length && crm.sessionId){
+      photoSlots=[];
+      for(const [slot,image] of latest.images.slice(0,4).entries()){
+        if(!allowedImageTypes.has(image.mediaType)||!image.dataUrl.startsWith(`data:${image.mediaType};base64,`))continue;
+        const bytes=Buffer.from(image.dataUrl.split(",")[1],"base64");
+        if(!bytes.length||bytes.length>5*1024*1024)continue;
+        for(let index=0,offset=0;offset<bytes.length;index++,offset+=384*1024){
+          const result=await sendCrmPhotoChunk({eventId:crm.eventId,sessionId:crm.sessionId,slot,index,totalBytes:bytes.length,mediaType:image.mediaType,name:image.name||"knife-photo",data:bytes.subarray(offset,offset+384*1024).toString("base64")});
+          if(!result.ok||!result.result?.saved)throw new Error("Original photo storage failed");
+        }
+        photoSlots.push(slot);
+      }
+    }
+    const result=await sendCrmEvent({
       eventId: crm.eventId,
       eventType: "chat_turn",
       source: "website_chatbot",
       serviceType: "assistant",
       sessionId: crm.sessionId,
+      photoSlots,
       details: {
         customerMessage: String(latest.text || "").slice(0, 4000),
         assistantReply: reply.slice(0, 5000),
-        ownerReviewRequired,
-        photos: (latest.images || []).slice(0, 4).map(image => ({ name: image.name || "photo", type: image.mediaType })),
+        ownerReviewRequired: ownerReviewRequired || Boolean(photoSlots?.length),
+        photos: (crm.photoMetadata || (latest.images || []).map(image => ({ name: image.name || "photo", type: image.mediaType }))).slice(0, 4),
       },
       attribution: crm.attribution,
       page: crm.page,
     });
+    return Number(result.result?.savedPhotos||0);
   } catch (error) {
-    console.error("Chat CRM capture error", error);
+    console.error("Chat CRM capture error",error instanceof Error?error.message:"Unknown error");
+    return 0;
   }
 }
 

@@ -46,7 +46,7 @@ test("local fallback answers core pricing and service questions", () => {
   const thinning = fallbackAssistantReply([{ role: "user", text: "Does my wedging knife need thinning?" }]);
   assert.match(thinning, /\$20, \$40, \$60/);
   const photos = fallbackAssistantReply([{ role: "user", text: "Take a look", images: [{}] }]);
-  assert.match(photos, /not automatically sent to Sean/i);
+  assert.match(photos, /private storage is confirmed/i);
   assert.match(photos, /text the photos/i);
   assert.match(photos, /human review/i);
   assert.match(price, /tap the \+ button/i);

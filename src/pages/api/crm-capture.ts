@@ -12,7 +12,7 @@ export const POST: APIRoute = async ({ request }) => {
     const event = validateCrmEvent(body);
     const result = await sendCrmEvent(event);
     if (!result.configured) return Response.json({ error: "CRM intake is not configured." }, { status: 503 });
-    return Response.json({ saved: true, duplicate: Boolean(result.result?.duplicate) });
+    return Response.json({ saved: true, duplicate: Boolean(result.result?.duplicate), savedPhotos: Number(result.result?.savedPhotos || 0) });
   } catch (error) {
     console.error("CRM capture error", error);
     const message = error instanceof Error && error.message.startsWith("CRM intake returned")

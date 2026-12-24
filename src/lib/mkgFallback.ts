@@ -8,7 +8,7 @@ export function fallbackAssistantReply(messages: Message[]) {
   const hasPhotos = Boolean(last?.images?.length);
 
   if (hasPhotos) {
-    return "The photos reached this chat, but automated visual assessment is unavailable. They are not automatically sent to Sean as image files. Please text the photos to (305) 909-5773 or use /send-photos/ so he can inspect them. Include a ruler beside each blade and a close view of damage. Any estimate needs his human review.";
+    return "The photos reached this chat, but automated visual assessment is unavailable. Sean can inspect the originals when private storage is confirmed. If the upload could not be saved, please text the photos to (305) 909-5773 or use /send-photos/. Include a ruler beside each blade and a close view of damage. Any estimate needs his human review.";
   }
   if (/knife exchange|exchange program/.test(text)) {
     return "The Knife Exchange Program is listed at $99 with shipping included. Trade dull knives for sharp refurbished ones after Sean confirms eligibility and the handoff. Start at /book/knife-exchange/.";

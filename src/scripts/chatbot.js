@@ -1,5 +1,6 @@
 const OWNER_NUMBER = "+13059095773";
 import { crmAttribution, crmEventId, crmSession } from "./crm-capture.js";
+import { assessmentImage, uploadCrmPhotos } from "./crm-photo-upload.js";
 
 function initChatbot(root) {
   if (!root || root.dataset.ready === "true") return;
@@ -70,40 +71,62 @@ function initChatbot(root) {
     form.classList.toggle("is-loading", loading);
     form.querySelector("button[type=submit]").disabled = loading;
     input.disabled = loading;
+    upload.disabled = loading;
   }
 
   async function send(text) {
     const cleanText = text.trim();
-    if (!cleanText && !pendingImages.length) return;
-    const images = pendingImages;
+    if ((!cleanText && !pendingImages.length) || input.disabled) return;
+    const originalFiles = pendingImages.map(image=>image.file);
+    const eventId = crmEventId("chat");
     pendingImages = [];
     renderFiles();
-    addMessage("user", cleanText || "Please assess these photos.", images.length);
-    history.push({ role: "user", text: cleanText, images });
+    addMessage("user", cleanText || "Please assess these photos.", originalFiles.length);
     input.value = "";
     setLoading(true);
-    const loadingMessage = addMessage("assistant", "Looking that over…");
+    const loadingMessage = addMessage("assistant", originalFiles.length ? "Saving your original photos privately…" : "Looking that over…");
     loadingMessage.classList.add("is-thinking");
+    let stored=false;
     try {
+      // Older photos stay in the history as observations; only the most recent
+      // image turn is carried to the model, keeping the server body bounded.
+      const slots = await uploadCrmPhotos(originalFiles,eventId,sessionId,window);
+      let images=[];
+      let unavailable = false;
+      if(originalFiles.length) {
+        try { images=await Promise.all(originalFiles.map(file=>assessmentImage(file,window))); }
+        catch { unavailable=true; }
+      }
+      const sentText=cleanText || (originalFiles.length ? "Please assess these photos and estimate the work." : "");
+      history.push({role:"user",text:sentText,images});
+      const latestImageTurn=history.findLastIndex(item=>item.images?.length);
+      const messages=history.map((item,index)=>index===latestImageTurn?item:{role:item.role,text:item.text}).slice(-14);
+      if(unavailable) messages[messages.length-1]={role:"user",text:sentText,images:[]};
+      loadingMessage.querySelector("p").textContent="Looking that over…";
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history.slice(-14),
+          messages,
           crm: {
-            eventId: crmEventId("chat"), sessionId, attribution: crmAttribution(window),
+            eventId, sessionId, photoSlots:slots, photoAssessmentUnavailable:unavailable,
+            photoMetadata:originalFiles.map(file=>({name:file.name,type:file.type,size:file.size})),
+            attribution: crmAttribution(window),
             page: { path: window.location.pathname, title: document.title, referrer: document.referrer || "" },
           },
         }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Assistant unavailable");
+      stored=originalFiles.length===0 || data.savedPhotos===originalFiles.length;
       loadingMessage.remove();
-      addMessage("assistant", data.reply);
+      const reply = data.reply + (originalFiles.length && !stored ? "\n\nI could not confirm that the original photos reached Sean’s CRM. Please text them to Sean or retry." : "");
+      addMessage("assistant", reply);
       history.push({ role: "assistant", text: data.reply });
     } catch (error) {
       loadingMessage.remove();
-      addMessage("assistant", `${error.message || "I'm temporarily offline."} You can still prepare a service request below or text Sean at (305) 909-5773.`);
+      if(originalFiles.length && !stored) {pendingImages=originalFiles.map(file=>({file,name:file.name,mediaType:file.type,size:file.size}));renderFiles();input.value=cleanText;}
+      addMessage("assistant", `${error.message || "I'm temporarily offline."} ${originalFiles.length&&!stored?"Your photos are still selected. Please retry, or text them to Sean.":"You can still prepare a service request below or text Sean at (305) 909-5773."}`);
     } finally {
       setLoading(false);
       input.focus();
@@ -126,20 +149,14 @@ function initChatbot(root) {
     });
   }
 
-  async function readImages(fileList) {
+  function readImages(fileList) {
     const files = [...fileList].slice(0, Math.max(0, 4 - pendingImages.length));
-    const total = files.reduce((sum, file) => sum + file.size, 0) + pendingImages.reduce((sum, image) => sum + (image.size || 0), 0);
-    if (total > 8_000_000 || files.some((file) => file.size > 4_000_000)) {
-      addMessage("assistant", "Please use up to four photos, no larger than 4 MB each or 8 MB total.");
+    const total = files.reduce((sum, file) => sum + file.size, 0) + pendingImages.reduce((sum, image) => sum + image.size, 0);
+    if (total > 8_000_000 || files.some(file => file.size > 4_000_000 || !["image/jpeg","image/png","image/webp","image/heic","image/heif","image/gif"].includes(file.type))) {
+      addMessage("assistant", "Please use up to four JPEG, PNG, WebP or HEIC photos, no larger than 4 MB each or 8 MB total.");
       return;
     }
-    const loaded = await Promise.all(files.map((file) => new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve({ dataUrl: reader.result, mediaType: file.type, name: file.name, size: file.size });
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    })));
-    pendingImages.push(...loaded);
+    pendingImages.push(...files.map(file=>({file,name:file.name,mediaType:file.type,size:file.size})));
     renderFiles();
   }
 

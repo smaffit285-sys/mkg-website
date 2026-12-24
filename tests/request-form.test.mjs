@@ -98,7 +98,7 @@ test('restaurant entry skips the role question but lets the customer go back', (
   assert.equal(shell.querySelector('[data-step="1"]').hidden, false);
 });
 
-test('mail-in requires a photo, omits local handoff, and shares the photos with the request text', async () => {
+test('mail-in requires a photo, omits local handoff, and saves original photos before optional text', async () => {
   const { win, form, shell } = quickPage('book/mail-in/');
   choose(win, form, 'roleGate', 'home');
   next(shell, 1);
@@ -112,17 +112,26 @@ test('mail-in requires a photo, omits local handoff, and shares the photos with 
   form.elements.namedItem('name').value = 'Mail Customer';
   form.elements.namedItem('phone').value = '3055550100';
   win.navigator.canShare = () => true;
-  let shared;
-  win.navigator.share = async payload => { shared = payload; };
-  win.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) });
+  let shared = false, photoPayload, eventPayload;
+  win.navigator.share = async () => { shared = true; };
+  win.fetch = async (url, options) => {
+    const payload=JSON.parse(options.body);
+    if(url==='/api/crm-photo'){photoPayload=payload;return {ok:true,json:async()=>({saved:true,complete:true})};}
+    eventPayload=payload;
+    return {ok:true,json:async()=>({saved:true,savedPhotos:1})};
+  };
   form.dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
+  for(let i=0;i<20&&!eventPayload;i++) await new Promise(resolve=>setTimeout(resolve,10));
   await settle();
-  assert.equal(shared.files.length, 1);
-  assert.match(shared.text, /Mail-in request/);
-  assert.match(shell.querySelector('[data-status]').textContent, /Check that your messaging app sent/);
+  assert.equal(shared,false);
+  assert.equal(photoPayload.data,Buffer.from('front').toString('base64'));
+  assert.deepEqual(eventPayload.photoSlots,[0]);
+  assert.equal(eventPayload.eventId,photoPayload.eventId);
+  assert.match(shell.querySelector('[data-status]').textContent, /original photo\(s\) saved/);
+  assert.equal(shell.querySelector('[data-sms-fallback]').hidden,false);
 });
 
-test('unsupported photo sharing offers a prepared text and asks the customer to attach photos', async () => {
+test('failed original photo upload offers explicit retry and SMS backup', async () => {
   const { win, form, shell } = quickPage('send-photos/');
   choose(win, form, 'roleGate', 'home');
   next(shell, 1);
@@ -130,15 +139,12 @@ test('unsupported photo sharing offers a prepared text and asks the customer to 
   next(shell, 2);
   form.elements.namedItem('name').value = 'Photo Customer';
   form.elements.namedItem('phone').value = '3055550100';
-  // No transport selected: workshop handoff is the default.
-  win.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) });
-  const fallback = shell.querySelector('[data-sms-fallback]');
-  let opened = '';
-  fallback.click = () => { opened = fallback.href; };
+  win.fetch = async () => ({ok:false,json:async()=>({error:'upload failed'})});
   form.dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
-  await settle();
-  assert.match(opened, /^sms:\+13059095773/);
-  assert.match(shell.querySelector('[data-status]').textContent, /Attach your photos/);
+  for(let i=0;i<20&&shell.querySelector('[data-send]').disabled;i++) await new Promise(resolve=>setTimeout(resolve,10));
+  assert.match(shell.querySelector('[data-status]').textContent, /photos could not be saved/);
+  assert.equal(shell.querySelector('[data-send]').disabled,false);
+  assert.match(shell.querySelector('[data-sms-fallback]').href, /^sms:\+13059095773/);
 });
 
 test('service chooser preserves referral context on every service path',()=>{

@@ -1,3 +1,4 @@
+import { CRM_MAX_PHOTO_BYTES } from "./crm-photo-upload.js";
 import { captureRequestForm } from './crm-capture.js';
 import { canSharePhotos, messageLink } from './request-form.js';
 
@@ -155,7 +156,7 @@ export function initQuickIntakes(doc) {
       const files = photos(form);
       photoCount.textContent = files.length ? `${files.length} photo${files.length === 1 ? '' : 's'} selected` : mode === 'mail_in' ? 'Add at least one photo; up to four total.' : 'Choose up to four photos, or continue without one.';
       const shareable = canSharePhotos(win.navigator, files, 'Miami Knife Guy request');
-      sendButton.textContent = shareable ? 'Text Sean with Photos' : files.length ? 'Text Sean · attach photos' : 'Text Sean';
+      sendButton.textContent = files.length ? 'Send request & photos' : 'Text Sean';
     }
     function showStep(next, focus = false) {
       step = next;
@@ -186,7 +187,7 @@ export function initQuickIntakes(doc) {
         const files = photos(form);
         if (mode === 'mail_in' && !files.length) return invalid('Add at least one photo so Sean can review a mail-in request.', photoInput);
         if (files.length > MAX_PHOTOS) return invalid('Please choose no more than four photos.', photoInput);
-        if (files.some(file => !file.type.startsWith('image/')) || files.reduce((sum,file) => sum + file.size,0) > MAX_TOTAL_BYTES) return invalid('Choose image files totaling under 20 MB.', photoInput);
+        if (files.some(file => !file.type.startsWith('image/') || file.size > CRM_MAX_PHOTO_BYTES) || files.reduce((sum,file) => sum + file.size,0) > MAX_TOTAL_BYTES) return invalid('Choose up to four image files, each under 5 MB, totaling under 20 MB.', photoInput);
       }
       if (n === 3) {
         if (!value(form, 'name')) return invalid('Enter your name so Sean knows who to contact.', form.elements.namedItem('name'));
@@ -226,12 +227,14 @@ export function initQuickIntakes(doc) {
     });
     form.elements.namedItem('rushRequested').addEventListener('change', updateRush);
     photoInput.addEventListener('change', updatePhotos);
-    form.addEventListener('input', () => { delete form.dataset.crmEventId; });
+    let savingPhotos = false;
+    form.addEventListener('input', () => { if(savingPhotos)return; delete form.dataset.crmEventId; sendButton.disabled=false; fallbackLink.hidden=true; updatePhotos(); });
     shell.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => { if (validate(step)) showStep(step + 1, true); }));
     shell.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => showStep(step - 1, true)));
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (sendButton.disabled || savingPhotos) return;
       for (const n of [1, 2, 3]) {
         if (!validate(n)) {
           if (step !== n) { showStep(n, true); validate(n); }
@@ -241,6 +244,26 @@ export function initQuickIntakes(doc) {
       const files = photos(form);
       const shareable = canSharePhotos(win.navigator, files, 'Miami Knife Guy request');
       const message = buildQuickMessage(form, mode, shareable);
+      if (files.length) {
+        sendButton.disabled = true;
+        savingPhotos = true;
+        setStatus('Saving your request and original photos privately. Please keep this page open.');
+        try {
+          const result = await captureRequestForm(form, win);
+          if (!result.ok || result.savedPhotos !== files.length) throw new Error('Photo storage not confirmed');
+          setStatus(`Request and ${files.length} original photo(s) saved for Sean. He will contact you to confirm the work, price and timing.`);
+          sendButton.textContent = 'Request & photos sent';
+          // Offer a deliberate backup text, not an automatic app switch.
+          fallbackLink.href=messageLink(message); fallbackLink.hidden=false;
+          fallbackLink.textContent='Text Sean directly (optional)';
+        } catch {
+          setStatus('Your photos could not be saved automatically. Please retry or text Sean directly and attach them.');
+          sendButton.disabled=false;
+          fallbackLink.href=messageLink(message); fallbackLink.hidden=false;
+          fallbackLink.textContent='Text Sean directly & attach photos';
+        } finally { savingPhotos = false; }
+        return;
+      }
       let saveStatus = 'Saving your request.';
       let sendStatus = shareable ? `Choose Messages, select Sean at ${MKG_PHONE}, and send the photos.` : 'Opening a text draft.';
       const report = () => setStatus(`${sendStatus} ${saveStatus}`.trim());

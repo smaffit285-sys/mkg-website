@@ -14,6 +14,7 @@ export type CrmEvent = {
   details?: Record<string, unknown>;
   attribution?: Record<string, unknown>;
   page?: Record<string, unknown>;
+  photoSlots?: number[];
 };
 
 export function validateCrmEvent(value: unknown): CrmEvent {
@@ -25,7 +26,7 @@ export function validateCrmEvent(value: unknown): CrmEvent {
   return event as CrmEvent;
 }
 
-export async function sendCrmEvent(event: CrmEvent) {
+async function sendCrmPayload(event: unknown) {
   const url = process.env.MKG_CRM_INGEST_URL || import.meta.env.MKG_CRM_INGEST_URL;
   if (!url) return { configured: false, ok: false };
   const token = await getVercelOidcToken();
@@ -37,4 +38,11 @@ export async function sendCrmEvent(event: CrmEvent) {
   });
   if (!response.ok) throw new Error(`CRM intake returned ${response.status}.`);
   return { configured: true, ok: true, result: await response.json() };
+}
+
+export async function sendCrmEvent(event: CrmEvent) {
+  return sendCrmPayload(event);
+}
+export async function sendCrmPhotoChunk(chunk: Record<string, unknown>) {
+  return sendCrmPayload({ ...chunk, action: "photo_chunk" });
 }

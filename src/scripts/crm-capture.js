@@ -1,3 +1,4 @@
+import { uploadCrmPhotos } from "./crm-photo-upload.js";
 const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "msclkid"];
 
 function randomId(prefix) {
@@ -73,11 +74,16 @@ export async function captureRequestForm(form, win) {
     honeypot: serialized.honeypot,
   };
   if (typeof win.fetch !== "function") return { ok: false, unavailable: true };
+  if (payload.honeypot) return { ok: true };
+  const photos = Array.from(form.elements).filter(control=>control.type==="file"&&!control.disabled).flatMap(control=>Array.from(control.files||[]));
+  if (photos.length) payload.photoSlots=await uploadCrmPhotos(photos,payload.eventId,payload.sessionId,win);
   const response = await win.fetch("/api/crm-capture", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
   });
   if (!response.ok) throw new Error("Automatic saving is temporarily unavailable.");
-  return { ok: true, ...(await response.json()) };
+  const result = await response.json();
+  if (photos.length && result.savedPhotos !== photos.length) throw new Error("Original photo storage was not confirmed.");
+  return { ok: true, ...result };
 }
 
 export function crmDiscovery(win) {
