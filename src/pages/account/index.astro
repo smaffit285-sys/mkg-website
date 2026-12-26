@@ -1,0 +1,27 @@
+---
+import "../../styles/customer-portal.css";
+import { portalConfigured, privateHeaders } from "../../lib/customerPortal";
+export const prerender = false;
+Object.entries(privateHeaders).forEach(([key,value])=>Astro.response.headers.set(key,value));
+const enabled = portalConfigured();
+const referral = /^[A-Z0-9]{6,24}$/i.test(Astro.url.searchParams.get("ref") || "") ? Astro.url.searchParams.get("ref") || "" : "";
+const offer = Astro.url.searchParams.get("offer") === "first_knife_free" ? "first_knife_free" : "";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
+  <meta name="theme-color" content="#080d15"/><title>Your account | Miami Knife Guy</title><link rel="icon" href="/favicon.ico"/>
+</head>
+<body class="portal-body">
+  <main class="portal-shell">
+    <header class="portal-header"><a href="/" aria-label="Miami Knife Guy home"><span class="portal-wordmark">MIAMI KNIFE GUY</span><span class="portal-submark">PRIVATE CUSTOMER ACCESS</span></a><a class="portal-home" href="/">Website</a></header>
+    <div id="mkg-portal" data-enabled={String(enabled)} data-referral={referral} data-offer={offer}>
+      <section class="portal-card portal-entry"><div class="portal-entry-copy"><p class="portal-eyebrow">Home kitchens · private access</p><h1>What does sharp<br />really <span>feel like?</span></h1><p>{enabled ? "Opening your private account…" : "Private customer access is not available yet. You can still request sharpening or a consultation."}</p><a class="portal-button portal-outline" href="/book/home/?guest=1">Book as a guest</a></div></section>
+    </div>
+    <footer class="portal-footer"><a href="/privacy/">Privacy</a><a href="tel:+13059095773">Contact Sean · (305) 909-5773</a></footer>
+  </main>
+  <script src="../../scripts/customer-portal.js"></script>
+</body>
+</html>

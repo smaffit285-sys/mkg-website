@@ -1,5 +1,6 @@
 ---
 const currentPath = Astro.url.pathname;
+const privateAccess = process.env.MKG_PORTAL_ENABLED === "true";
 const servicePaths = new Set([
     "/services/",
     "/knife-sharpening-guide/",
@@ -27,7 +28,7 @@ const bookingHref = requestAnchors[currentPath as keyof typeof requestAnchors] ?
         </a>
 
         <nav class="hidden lg:flex flex-1 justify-center items-center gap-8 xl:gap-10 text-[10px] tracking-[0.25em] uppercase text-gray-400 font-semibold whitespace-nowrap" aria-label="Main navigation">
-            <details class="mkg-nav-group"><summary class:list={["nav-neon-link", { "nav-active": isCurrent("/services/") || isCurrent("/sharp-after-dark/") || isCurrent("/miami-knife-club/") || isCurrent("/one-time-sharpening/") }]}>Services <span aria-hidden="true">⌄</span></summary><div class="mkg-nav-dropdown"><a href="/services/" id="nav-services">All Services</a><a href="/one-time-sharpening/">One-Time Sharpening</a><a href="/one-time-sharpening/#signature-care">White Glove &amp; Finish Care</a><a href="/sharp-after-dark/" id="nav-sad">Sharp After Dark</a><a href="/miami-knife-club/" id="nav-mkc">Miami Knife Club</a><a href="/book/mail-in/">Mail-In Sharpening</a><a href="/send-photos/">Repair / Send Photos</a></div></details>
+            <details class="mkg-nav-group"><summary class:list={["nav-neon-link", { "nav-active": isCurrent("/services/") || isCurrent("/sharp-after-dark/") || isCurrent("/miami-knife-club/") || isCurrent("/one-time-sharpening/") }]}>Services <span aria-hidden="true">⌄</span></summary><div class="mkg-nav-dropdown"><a href="/services/" id="nav-services">All Services</a><a href="/one-time-sharpening/">One-Time Sharpening</a><a href="/one-time-sharpening/#signature-care">White Glove &amp; Finish Care</a><a href="/sharp-after-dark/" id="nav-sad">Sharp After Dark</a><a href="/miami-knife-club/" id="nav-mkc">Miami Knife Club</a><a href="/book/mail-in/">Mail-In Sharpening</a><a href="/send-photos/">Repair / Send Photos</a>{privateAccess && <a href="/account/">My account</a>}</div></details>
             <details class="mkg-nav-group"><summary class:list={["nav-neon-link", { "nav-active": isCurrent("/proof/") || isCurrent("/reviews/") || currentPath.startsWith("/work/") }]}>Our Work <span aria-hidden="true">⌄</span></summary><div class="mkg-nav-dropdown"><a href="/proof/" id="nav-proof">Before &amp; After</a><a href="/work/">Workshop Case Studies</a><a href="/reviews/" id="nav-reviews">Reviews</a></div></details>
             <a href="/about/" id="nav-story" class:list={["nav-neon-link", { "nav-active": isCurrent("/about/") }]} aria-current={isCurrent("/about/") ? "page" : undefined}>Our Story</a>
             <a href="/gift-cards/" class:list={["nav-neon-link", { "nav-active": currentPath.startsWith("/gift-cards/") }]}>Gift Cards</a>
@@ -68,6 +69,7 @@ const bookingHref = requestAnchors[currentPath as keyof typeof requestAnchors] ?
         <a href="/about/" class="mkg-mobile-menu-link" aria-current={isCurrent("/about/") ? "page" : undefined}>Our Story</a>
         <a href="/gift-cards/" class="mkg-mobile-menu-link">Gift Cards</a>
         <a href="/contact/" class="mkg-mobile-menu-link" aria-current={isCurrent("/contact/") ? "page" : undefined}>Contact</a>
+        {privateAccess && <a href="/account/" class="mkg-mobile-menu-link">My account</a>}
         <a href="/learn/" class="mkg-mobile-menu-link">Knife Care Articles</a>
     </nav>
 </header>
