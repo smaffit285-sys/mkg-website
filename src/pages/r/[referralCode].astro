@@ -6,6 +6,7 @@ import RequestForm from "../../components/RequestForm.astro";
 export const prerender = false;
 
 const referralCode = Astro.params.referralCode ?? "";
+const privateAccess = process.env.MKG_PORTAL_ENABLED === "true";
 const canonicalPath = `/r/${encodeURIComponent(referralCode)}/`;
 ---
 <RouteShell
@@ -31,6 +32,7 @@ const canonicalPath = `/r/${encodeURIComponent(referralCode)}/`;
     referralCode={referralCode}
     nextCopy="Prepare the referral request, then send the message. The referral code is included so Sean can connect the request."
   >
+    {privateAccess && <div class="review-card mb-6"><h2 class="text-white text-xl mb-2">Your private account</h2><p class="sub-body mb-4">Register with this referral, or sign in to access your service history and rewards.</p><a class="panel-cta-btn panel-cta-cyan" href={`/account/?ref=${encodeURIComponent(referralCode)}`}>Get started</a></div>}
     <RequestForm
       id="coded-referral-request"
       title="Request Service Through a Referral"

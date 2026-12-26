@@ -4,6 +4,7 @@ import CustomerFlowPage from "../../components/CustomerFlowPage.astro";
 import QuickIntake from "../../components/QuickIntake.astro";
 import ServiceLogistics from "../../components/ServiceLogistics.astro";
 export const prerender = true;
+const privateAccess = process.env.MKG_PORTAL_ENABLED === "true";
 ---
 <RouteShell
   title="Book Home Knife Sharpening Miami | MKG"
@@ -27,7 +28,26 @@ export const prerender = true;
     secondaryLabel="View Knife Club"
     nextCopy="Send the short request and any photos by text. Sean reviews the knives and confirms the quote and service window with you. If you are interested in Knife Club, you can discuss it after your first service."
   >
+    {privateAccess && <aside class="review-card mb-6" data-private-card-entry>
+      <p class="sub-eyebrow">Your private account</p>
+      <h2 class="text-white text-xl mb-2">What does sharp really feel like?</h2>
+      <p class="sub-body mb-4">Register or return to your private cutlery consultation, service history and rewards.</p>
+      <a class="panel-cta-btn panel-cta-cyan" href="/account/">Private customer access</a>
+    </aside>}
     <QuickIntake mode="home" />
     <details class="intake-logistics"><summary>Drop-off, pickup, travel fees &amp; turnaround</summary><ServiceLogistics mode="residential" /></details>
   </CustomerFlowPage>
 </RouteShell>
+
+<script>
+  // The permanent printed QR lands on this exact URL. Preserve service-specific
+  // site booking links and the explicit guest option without a login gate.
+  if(document.querySelector("[data-private-card-entry]")){
+    const params=new URLSearchParams(location.search);
+    if(!params.has("guest")&&!params.has("intent")){
+      const target=new URL("/account/",location.origin);
+      const referral=params.get("ref"); if(referral&&/^[A-Z0-9]{6,24}$/i.test(referral))target.searchParams.set("ref",referral);
+      location.replace(target.pathname+target.search);
+    }
+  }
+</script>

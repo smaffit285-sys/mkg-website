@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
-    "test:forms": "node --test tests/request-form.test.mjs",
+    "test:forms": "node --experimental-strip-types --test tests/request-form.test.mjs tests/customer-portal.test.mjs",
     "test:chatbot": "node --experimental-strip-types --test tests/chatbot.test.mjs",
     "check:links": "python3 scripts/check-links.py"
   },
