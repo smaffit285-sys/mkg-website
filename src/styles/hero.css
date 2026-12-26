@@ -31,20 +31,28 @@
     transform-origin: center center;
 }
 
-/* Hero stage is a coordinate plane. The copy is intentionally positioned,
-   not grid/flex-centered. */
+/* Reserve the service-card overlap from service-cards.css plus room for the glow. */
 .mkg-hero-content {
     position: relative;
     z-index: 10;
     min-height: inherit;
     width: 100%;
+    --gateway-overlap: 12rem;
+    padding-bottom: calc(var(--gateway-overlap) + 1.5rem);
 }
 
-/* Move the headline into the marked top-left composition box. */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .mkg-hero-content { --gateway-overlap: 9rem; }
+}
+
+@media (max-width: 900px) {
+    .mkg-hero-content { --gateway-overlap: 3rem; }
+}
+
+/* Keep wrapped copy in flow so the skyline grows with it. */
 .mkg-hero-copy {
-    position: absolute;
-    left: clamp(4.5rem, 7vw, 7.75rem);
-    top: clamp(0.75rem, 2.8vh, 1.8rem);
+    margin-left: clamp(4.5rem, 7vw, 7.75rem);
+    padding-top: clamp(0.75rem, 2.8vh, 1.8rem);
     width: min(52vw, 940px);
     max-width: 940px;
     display: block;
@@ -151,8 +159,8 @@
     }
 
     .mkg-hero-copy {
-        left: clamp(5rem, 7vw, 8.25rem);
-        top: clamp(0.85rem, 2.8vh, 2.1rem);
+        margin-left: clamp(5rem, 7vw, 8.25rem);
+        padding-top: clamp(0.85rem, 2.8vh, 2.1rem);
         width: min(51vw, 960px);
         max-width: 960px;
     }
@@ -190,8 +198,8 @@
     }
 
     .mkg-hero-copy {
-        left: clamp(2rem, 6vw, 4rem);
-        top: clamp(0.9rem, 3.0vh, 2.0rem);
+        margin-left: clamp(2rem, 6vw, 4rem);
+        padding-top: clamp(0.9rem, 3.0vh, 2.0rem);
         width: min(78vw, 720px);
         max-width: 720px;
     }
@@ -218,9 +226,9 @@
     }
 
     .mkg-hero-copy {
-        left: 1.15rem;
-        right: 1.15rem;
-        top: 1.25rem;
+        margin-left: 1.15rem;
+        margin-right: 1.15rem;
+        padding-top: 1.25rem;
         width: auto;
         max-width: none;
     }
