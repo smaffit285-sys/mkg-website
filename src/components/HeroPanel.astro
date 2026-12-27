@@ -2,11 +2,7 @@
 import CustomGlass from "./CustomGlass.astro";
 import SiteFooter from "./SiteFooter.astro";
 import "../styles/blade-care.css";
-import { Image } from "astro:assets";
-import oneTimeWordmark from "../assets/portals/one-time-wordmark.png";
-import mailInWordmark from "../assets/portals/mail-in-wordmark.png";
-import oneTimeScene from "../assets/portals/one-time-scene.png";
-import mailInScene from "../assets/portals/mail-in-scene.png";
+import SharpeningSign from "./SharpeningSign.astro";
 ---
 <!-- ====================================================
 PANEL: HOME
@@ -76,18 +72,15 @@ Sharpening from $9
 <a href="/one-time-sharpening/" class="absolute inset-0 z-40" aria-label="Request one-time local knife sharpening"></a>
 <div class="hardware-gateway club-grid h-[260px] sm:h-[280px] lg:h-[300px] w-full flex items-center justify-center">
 <div class="service-card-water-scrim" aria-hidden="true"></div>
-<Image
-src={oneTimeScene}
-width={900}
-format="webp"
-quality={72}
-class="service-card-bg service-card-bg--club absolute inset-0 w-full h-full object-cover opacity-0 grayscale transition-all duration-1000 group-hover:opacity-85 group-hover:grayscale-0 z-10 rounded-lg"
-alt="One kitchen knife on a sharpening bench"
+<img
+src="/images/proof/german-profile-after.webp" width="1172" height="879"
+class="service-card-bg service-card-bg--club local-bench absolute inset-0 w-full h-full object-cover opacity-0 grayscale transition-all duration-1000 group-hover:opacity-85 group-hover:grayscale-0 z-10 rounded-lg"
+alt="Finished chef’s knife on a wooden workbench"
 loading="lazy"
 />
 <div class="gateway-vignette"></div>
 <div class="service-card-logo-stage">
-<Image src={oneTimeWordmark} width={900} format="webp" quality={85} alt="One-Time Sharpening" class="service-card-logo service-card-logo--knifeclub" loading="lazy" />
+<SharpeningSign />
 </div>
 <div class="gateway-contact-cap gateway-contact-cap--club" aria-hidden="true"></div>
 <div class="gateway-contact-pin gateway-contact-pin--club-a" aria-hidden="true"></div>
@@ -242,18 +235,15 @@ Recurring home knife care. Plans from $39/month.
 <a href="/book/mail-in/" class="absolute inset-0 z-40" aria-label="Request mail-in knife sharpening"></a>
 <div class="hardware-gateway after-dark-grid h-[260px] sm:h-[280px] lg:h-[300px] w-full flex items-center justify-center">
 <div class="service-card-water-scrim" aria-hidden="true"></div>
-<Image
-src={mailInScene}
-width={900}
-format="webp"
-quality={72}
-class="service-card-bg service-card-bg--after-dark absolute inset-0 w-full h-full object-cover opacity-0 grayscale transition-all duration-1000 group-hover:opacity-60 group-hover:grayscale-0 z-10 rounded-lg"
+<img
+src="/images/services/packed-mailer.webp" width="1200" height="600"
+class="service-card-bg service-card-bg--after-dark mail-bench absolute inset-0 w-full h-full object-cover opacity-0 grayscale transition-all duration-1000 group-hover:opacity-60 group-hover:grayscale-0 z-10 rounded-lg"
 alt="Protected knives packed for mail-in sharpening"
 loading="lazy"
 />
 <div class="gateway-vignette"></div>
 <div class="service-card-logo-stage">
-<Image src={mailInWordmark} width={900} format="webp" quality={85} alt="Mail-In Sharpening" class="service-card-logo service-card-logo--afterdark" loading="lazy" />
+<SharpeningSign mail />
 </div>
 <div class="gateway-contact-cap gateway-contact-cap--after-dark" aria-hidden="true"></div>
 <div class="gateway-contact-pin gateway-contact-pin--after-a" aria-hidden="true"></div>

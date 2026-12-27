@@ -1,0 +1,39 @@
+---
+interface Props { mail?: boolean }
+const { mail = false } = Astro.props;
+const id = mail ? 'mail-tubes' : 'local-tubes';
+---
+<svg class="service-card-logo sharpening-sign" viewBox="0 0 360 176" role="img" aria-label={mail ? 'Mail-In Sharpening' : 'One-Time Sharpening'} fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id={id}>
+      <g stroke="#ff3985">
+        {mail ? (
+          <path transform="translate(-7 0)" d="M74 68V30Q74 26 77 30L90 52Q92 55 94 52L107 30Q110 26 110 30V68 M120 68L135 30Q136 27 138 30L153 68 M130 55H143 M164 29V68 M178 29V66Q178 68 180 68H201 M203 50H218 M230 29V68 M245 68V30Q245 27 247 30L272 67Q274 70 274 67V29"/>
+        ) : (
+          <path d="M56 29C33 29 33 68 56 68C79 68 79 29 56 29 M85 68V30Q85 27 87 30L112 67Q114 70 114 67V29 M152 29H128Q126 29 126 31V66Q126 68 128 68H152 M131 48H148 M163 50H179 M188 29H220 M204 34V68 M231 29V68 M245 68V30Q245 26 248 30L261 52Q263 55 265 52L278 30Q281 26 281 30V68 M320 29H296Q294 29 294 31V66Q294 68 296 68H320 M299 48H316"/>
+        )}
+      </g>
+      <g stroke="#27c9ff" transform="rotate(-4 180 110)">
+        <path d="M79 92C109 65 53 77 37 99C23 118 89 97 70 119C54 136 13 138 22 123C28 113 61 109 88 109
+          M75 126C88 99 117 70 117 83C117 91 92 108 83 113C107 94 110 101 99 114C84 134 109 115 118 106
+          M134 105C134 94 112 105 109 119C107 129 126 113 135 101C114 135 145 115 154 98
+          M151 103Q169 98 162 107C146 128 164 122 181 101
+          M182 100L155 146 M176 111C204 83 204 111 182 120C171 124 187 124 204 109
+          M201 113C220 110 221 94 209 101C193 110 192 137 230 101
+          M231 100L219 121C244 93 254 95 242 109C225 130 251 119 263 101
+          M263 101C242 132 267 119 282 100 M268 92L270 89
+          M282 100L270 121C296 92 304 97 292 111C282 125 294 122 307 109
+          M327 104C326 94 303 106 303 118C303 128 322 109 328 101C315 124 298 155 286 146C277 139 311 121 346 115"/>
+      </g>
+      {mail ? (
+        <path stroke="#ffa740" d="M286 40L305 32L324 40L305 49Z M286 44V60L305 70L324 60V44 M305 52V66 M296 36L314 44 M282 53H272 M283 60H277"/>
+      ) : (
+        <path stroke="#62deff" d="M89 148Q111 141 147 139 M174 137Q227 134 274 137 M284 128Q284 137 293 137Q284 137 284 146Q284 137 275 137Q284 137 284 128"/>
+      )}
+    </g>
+  </defs>
+  <use href={'#'+id} stroke-width="7" opacity=".38" style="filter:blur(6px)"/>
+  <use href={'#'+id} stroke-width="3.8" opacity=".76" style="filter:blur(2px)"/>
+  <use href={'#'+id} stroke-width="2.25"/>
+  <use href={'#'+id} stroke-width=".85" style="filter:brightness(2.1) saturate(.45)"/>
+</svg>
