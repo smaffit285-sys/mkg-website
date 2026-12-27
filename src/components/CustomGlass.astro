@@ -1,0 +1,215 @@
+---
+// Static artwork. All strings used to generate the SVG are defined here.
+const glyph: Record<string, [number, string]> = {
+A:[57,'M1 80L25 4Q28 -3 31 4L56 80M16 55H41'],
+B:[51,'M1 80V5Q1 1 5 1H25C52 1 51 36 30 37H12M39 41C56 46 55 79 29 79H11'],
+C:[51,'M49 12C43 -3 3 -8 2 27V53C2 87 42 85 49 68'],
+D:[51,'M2 79V6Q2 1 7 1H20Q49 1 49 31V49Q49 79 21 79H12'],
+E:[43,'M42 1H6Q1 1 1 6V74Q1 79 6 79H42M11 39H34'],
+F:[42,'M1 79V6Q1 1 6 1H41M11 39H33'],
+H:[49,'M1 1V79M48 1V79M11 40H38'],
+I:[3,'M1.5 1V79'],
+J:[39,'M4 1H31Q37 1 37 7V58Q37 80 17 80Q6 80 1 71'],
+K:[50,'M1 1V79M47 1L10 44M24 44L49 79'],
+L:[41,'M1 1V73Q1 79 7 79H40'],
+N:[51,'M1 79V5Q1 -2 5 5L46 75Q50 82 50 75V1'],
+O:[53,'M22 1Q2 3 2 27V54C2 89 51 89 51 54V27Q51 4 32 1'],
+P:[48,'M1 79V6Q1 1 6 1H24C54 1 54 44 24 44H11'],
+R:[52,'M1 79V6Q1 1 6 1H23C54 1 54 42 23 42H11M30 51L51 79'],
+S:[47,'M44 9C31 -6 3 -1 3 18C3 41 45 35 45 59C45 83 15 86 1 71'],
+T:[48,'M1 1H47M24 11V79'],
+U:[51,'M1 1V55C1 88 50 88 50 55V1'],
+W:[75,'M1 1L17 76Q19 83 21 76L36 19Q38 13 40 19L54 76Q56 83 58 76L74 1'],
+"'":[4,'M3 1L1 15'],'.':[6,'M2 78L4 78']};
+const cue: Record<string, number> = {
+  A: 150, "DOESN'T": 430, JUST: 970, SLOW: 1070, THE: 1160, "KITCHEN.": 1260
+};
+const ignition = 960;
+const steady = cue["KITCHEN."] + ignition * .49;
+const strike = cue["KITCHEN."] + ignition + 1600;
+const echo = strike + 400;
+const finish = echo + 265;
+const flicker = [
+  [0,0],[295,0],[323,.86],[465,.76],[488,0],
+  [900,0],[924,1],[1080,.78],[1110,0],[steady-42,0],[steady,1],
+  [strike-200,1],[strike-180,.12],[strike-116,.12],[strike-90,.62],
+  [strike-64,.22],[strike-20,.22],[strike,1],
+  [echo,1],[echo+23,.29],[echo+93,.29],[echo+122,.78],[echo+165,.54],[finish,1]
+].map(([ms,opacity]) => `${(100*ms/finish).toFixed(4)}%{opacity:${opacity}}`).join('');
+
+function trace(line: string) {
+  let x = 0;
+  const words = line.split(' ').map(word => {
+    const paths = Array.from(word, c => {
+      const [width, d] = glyph[c];
+      const path = `<path transform="translate(${x} 0)" d="${d}"/>`;
+      x += width + 16;
+      return path;
+    }).join('');
+    x += 24;
+    return { word, paths };
+  });
+  return {words, width:x - 40};
+}
+
+function layout(phone: boolean) {
+  const lines = phone
+    ? ["A DULL KNIFE", "DOESN'T JUST", "SLOW THE KITCHEN.", "IT BREAKS", "THE SPELL."]
+    : ["A DULL KNIFE DOESN'T", "JUST SLOW THE KITCHEN.", "IT BREAKS THE SPELL."];
+  const shapes = lines.map(trace);
+  const scale = (i: number) => i >= (phone ? 3 : 2) ? (phone ? 1.24 : 1.09) : 1;
+  const max = Math.max(...shapes.map((shape,i) => shape.width * scale(i)));
+  return shapes.map(({words}, i) => {
+    const width = max / scale(i);
+    const pink = scale(i) > 1;
+    const start = pink ? strike : cue[words[0].word];
+    const tubes = words.map(({word,paths},j) => {
+      const id = `mkg-tube-${phone?'p':'d'}-${i}-${j}`;
+      const kind = ['DULL','KNIFE'].includes(word) ? 'worn' : word==='SLOW' ? 'warm' : '';
+      const layer = (stroke:string, size:number, y=0, opacity=1) =>
+        `<use href="#${id}" stroke="${stroke}" stroke-width="${size}" y="${y}" opacity="${opacity}"/>`;
+      return `<g class="${kind}" style="--delay:${pink ? strike : cue[word] ?? 0}ms">
+        <defs>
+          <g id="${id}">${paths}</g>
+          <mask id="${id}-rim" maskUnits="userSpaceOnUse" x="-12" y="-12" width="${width+24}" height="108">
+            ${layer('#fff',8.6)}${layer('#000',5.8)}
+          </mask>
+        </defs>
+        <g class="glass">
+          <g mask="url(#${id}-rim)">${layer('#fff',9,0,.19)}</g>
+          ${layer('#fff',1.15,-2.85,.36)}${layer('#fff',.72,2.9,.18)}
+        </g>
+        <g class="beam"><g class="radiance">
+          ${layer('var(--t)',14,0,.09)}${layer('var(--t)',9,0,.32)}${layer('var(--t)',6.4)}
+          ${layer('var(--hot)',3.65)}${layer('#fff',1,-.7,.86)}
+        </g></g>
+      </g>`;
+    }).join('');
+    return `<span class="tube-row${pink?' pink':''}" style="--start:${start}ms">
+      <svg viewBox="-5 -6 ${width+10} 92" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false">${tubes}</svg>
+    </span>`;
+  }).join('');
+}
+---
+<h1 class="mkg-glass" style={`--catch:${ignition}ms;--finish:${finish}ms`}>
+  <span class="sr-only">A dull knife doesn't just slow the kitchen. It breaks the spell.</span>
+  <span class="wide-glass" aria-hidden="true" set:html={layout(false)} />
+  <span class="phone-glass" aria-hidden="true" set:html={layout(true)} />
+</h1>
+<style is:inline set:html={`@keyframes mkgTransformer{${flicker}}`} />
+<style is:global>
+  .mkg-glass {
+    position: relative;
+    isolation: isolate;
+    width: min(58vw,1130px);
+    font-size: min(5.7vw,110px);
+    line-height: 1;
+    margin: 0;
+  }
+  .mkg-glass .phone-glass { display:none }
+  .mkg-glass .tube-row {
+    display:block;
+    position:relative;
+    --t:#f3f4f3;
+    --hot:#fff;
+    --haze:#f4f4ef47;
+  }
+  .mkg-glass svg { display:block; width:100%; height:auto; overflow:visible }
+  .mkg-glass .tube-row + .tube-row { margin-top:.16em }
+  .mkg-glass .tube-row.pink {
+    margin-top:.46em;
+    --t:#ff459c;
+    --hot:#ffeaf7;
+    --haze:#ff157e77;
+  }
+  .mkg-glass .pink + .pink { margin-top:.055em }
+  .mkg-glass .warm { --t:#ffddda; --hot:#fffafa; --haze:#ffc8c548 }
+  .mkg-glass .worn .beam { --t:#cac7ae; --hot:#f6f4e5; --haze:#d8d5bc28 }
+  .mkg-glass .glass { filter:drop-shadow(1px 4px 2px #000) }
+  .mkg-glass .radiance { filter:drop-shadow(0 0 3px var(--t)) drop-shadow(0 0 10px var(--haze)) }
+  .mkg-glass .worn .radiance { filter:brightness(.82) drop-shadow(0 0 2px #cbcbb77a) drop-shadow(0 0 6px var(--haze)) }
+  .mkg-glass .tube-row::before {
+    content:""; position:absolute; inset:-25% -5%; pointer-events:none;
+    background:radial-gradient(ellipse,var(--haze),transparent 70%);
+    opacity:.24; z-index:-1;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .mkg-glass .tube-row::before { animation:mkgSpill .85s var(--start) backwards }
+    .mkg-glass .beam { animation:mkgCatch var(--catch) var(--delay) backwards }
+    .mkg-glass .worn .beam { animation:mkgTransformer var(--finish) linear backwards }
+    .mkg-glass .pink .beam { animation:mkgStrike .82s var(--start) both }
+    .mkg-glass .pink::before { animation:mkgGlow .9s var(--start) backwards }
+    .mkg-glass .pink::after {
+      content:""; position:absolute; pointer-events:none; z-index:-1;
+      inset:-82% -14%; opacity:0;
+      background:radial-gradient(ellipse at 48% 52%,#ff258c30,#ea167928 35%,transparent 70%);
+      animation:mkgReflection .68s ease-out var(--start) backwards;
+    }
+  }
+  @keyframes mkgCatch {
+    0%,13%{opacity:0}14%,18%{opacity:.47}19%,33%{opacity:.06}
+    34%,40%{opacity:.94}41%,48%{opacity:.25}
+    49%{opacity:1;filter:brightness(1.45)}100%{opacity:1;filter:brightness(1)}
+  }
+  @keyframes mkgStrike {
+    0%{opacity:0;filter:brightness(.5)}
+    3%{opacity:1;filter:brightness(1.94) drop-shadow(0 0 7px #ff3298)}
+    11%{opacity:1;filter:brightness(1.57) drop-shadow(0 0 4px #ff3298ab)}
+    19%{opacity:.89;filter:brightness(1.05)}
+    26%{opacity:1;filter:brightness(1.29)}
+    100%{opacity:1;filter:brightness(1.04)}
+  }
+  @keyframes mkgSpill { from{opacity:0}to{opacity:.24} }
+  @keyframes mkgGlow { 0%{opacity:0}6%{opacity:.67}100%{opacity:.24} }
+  @keyframes mkgReflection { 0%,100%{opacity:0}7%{opacity:1}32%{opacity:.46} }
+
+  /* Keep the fixed assistant clear at small laptop widths. */
+  @media (max-width:1100px) {
+    .mkg-glass { width:min(80vw,calc(94vw - 280px)); font-size:7vw }
+  }
+  @media (max-width:1023px) { .mkg-glass { width:80vw } }
+  @media (max-width:640px) {
+    .mkg-glass { width:100%; font-size:10.1vw }
+    .mkg-glass .wide-glass { display:none }
+    .mkg-glass .phone-glass { display:block }
+  }
+</style>
+<script>
+  // The sign is complete without JS. Only the occasional later dips need a timer.
+  const sign = document.querySelector<HTMLElement>('.mkg-glass');
+  if (sign) {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const phone = matchMedia('(max-width: 640px)');
+    let timer: number;
+    let openingEnds = performance.now() + parseFloat(sign.style.getPropertyValue('--finish'));
+    let visible = false;
+    let step = 0;
+    function schedule() {
+      clearTimeout(timer);
+      if (!visible || document.hidden || !motion.matches) return;
+      const gap = [3200,5600,9000,12500][step] ?? 16000;
+      const remaining = Math.max(0,openingEnds - performance.now());
+      timer = window.setTimeout(() => {
+        const dip = .21 + Math.random() * .24;
+        const pulse = [1,dip,dip,.82,.64,1].map(opacity => ({opacity}));
+        const duration = 220 + Math.random()*130;
+        const active = phone.matches ? '.phone-glass' : '.wide-glass';
+        sign?.querySelectorAll(active+' .worn .beam').forEach(light => light.animate(pulse,{duration}));
+        step++;
+        schedule();
+      },remaining + gap*(.94+.12*Math.random()));
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(sign);
+    phone.addEventListener('change',() => {
+      step = 0;
+      openingEnds = performance.now() + parseFloat(sign.style.getPropertyValue('--finish'));
+      schedule();
+    });
+    motion.addEventListener('change',schedule);
+    document.addEventListener('visibilitychange',schedule);
+  }
+</script>

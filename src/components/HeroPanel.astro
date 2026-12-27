@@ -1,4 +1,5 @@
 ---
+import CustomGlass from "./CustomGlass.astro";
 import SiteFooter from "./SiteFooter.astro";
 import HolidayGiftBanner from "./HolidayGiftBanner.astro";
 import "../styles/blade-care.css";
@@ -26,26 +27,12 @@ width="1600"
 height="900">
 
 <div class="absolute top-[7%] left-1/2 -translate-x-1/2 w-[620px] h-[620px] rounded-full z-0 bg-gradient-to-b from-pink-500 via-purple-600 to-transparent opacity-18 blur-3xl"></div>
-<div class="absolute inset-0 bg-gradient-to-b from-[#050505]/28 via-transparent to-[#050505] z-20"></div>
+<div class="mkg-skyline-shade absolute inset-0 z-20"></div>
 </div>
 
 <div class="mkg-hero-content">
 <div class="mkg-hero-copy">
-<div class="relative">
-<!-- UNLIT TUBE LAYER -->
-<div class="hero-neon-title unlit-tube-layer" aria-hidden="true">
-<span class="hero-line hero-line-one neon-tube-cyan whitespace-nowrap pb-1">A <span class="hero-word hero-word-dull">dull knife</span> doesn't</span>
-<span class="hero-line hero-line-two neon-tube-cyan whitespace-nowrap pb-1">just <span class="hero-word hero-word-slow">slow</span> the <span class="hero-word hero-word-kitchen">kitchen</span>.</span>
-<span class="hero-line hero-line-three neon-tube-pink whitespace-nowrap">It breaks the spell.</span>
-</div>
-
-<!-- LIT IGNITION LAYER -->
-<h1 class="hero-neon-title relative" style="z-index:1;">
-<span class="hero-line hero-line-one neon-tube-cyan whitespace-nowrap pb-1">A <span class="hero-word hero-word-dull">dull knife</span> doesn't</span>
-<span class="hero-line hero-line-two neon-tube-cyan whitespace-nowrap pb-1">just <span class="hero-word hero-word-slow">slow</span> the <span class="hero-word hero-word-kitchen">kitchen</span>.</span>
-<span class="hero-line hero-line-three neon-tube-pink whitespace-nowrap">It breaks the spell.</span>
-</h1>
-</div>
+<CustomGlass />
 
 <div class="mkg-hero-intro">
 <p class="text-gray-100 font-normal mb-5 drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)]">
