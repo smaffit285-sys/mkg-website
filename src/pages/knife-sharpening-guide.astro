@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../components/GlassHeading.astro";
 import RouteShell from "../components/RouteShell.astro";
 import FAQSection from "../components/FAQSection.astro";
 import WedgingDiagram from "../components/WedgingDiagram.astro";
@@ -69,7 +70,7 @@ const articleSchema = {
       <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true"> / </span><span aria-current="page">Knife sharpening guide</span></nav>
       <header class="guide-opening">
         <p class="guide-eyebrow">The knowledge behind the craft</p>
-        <h1>The edge behind<br />the <em>glide.</em></h1>
+        <h1><GlassHeading text="The edge behind the glide." accent="pink" split="glide." /></h1>
         <p class="guide-lead">Knife sharpening questions. Clear answers.<br />And the science behind why the right edge feels different.</p>
         <p class="guide-byline">Miami Knife Guy · North Miami Beach</p>
         <div class="guide-jump"><a href="#guide-answers">Find your answer ↓</a><a href="#guide-research">Explore the evidence ↓</a></div>

@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "./GlassHeading.astro";
 import FAQSection from "./FAQSection.astro";
 
 interface Props {
@@ -33,7 +34,7 @@ const buttonClass = accent === "pink" ? "panel-cta-pink" : "panel-cta-cyan";
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
       <section>
         <p class="sub-eyebrow">{eyebrow}</p>
-        <h1 class:list={[headlineClass, "text-4xl lg:text-5xl mb-6"]}>{headline}</h1>
+        <h1 class:list={[headlineClass, "text-4xl lg:text-5xl mb-6"]}><GlassHeading text={headline} accent={accent} /></h1>
         <p class="sub-body mb-6">{intro}</p>
 
         <div class="mb-10">

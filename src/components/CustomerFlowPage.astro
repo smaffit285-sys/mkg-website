@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "./GlassHeading.astro";
 interface Props {
   eyebrow: string;
   headline: string;
@@ -40,7 +41,7 @@ const {
     <div class="max-w-4xl mx-auto">
       {intake && <nav class="intake-breadcrumb" aria-label="Breadcrumb"><a href="/book/" data-referral-link>← Choose a different service</a></nav>}
       <p class="sub-eyebrow">{eyebrow}</p>
-      <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">{headline}</h1>
+      <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6"><GlassHeading text={headline} /></h1>
       <p class="sub-body max-w-2xl mb-10">{intro}</p>
       {referral && (
         <p id="referral-code" class="text-[10px] uppercase tracking-[0.24em] text-pink-400 mb-7">

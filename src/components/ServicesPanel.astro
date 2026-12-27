@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "./GlassHeading.astro";
 import ServiceLogistics from "./ServiceLogistics.astro";
 import ServiceChoices from "./ServiceChoices.astro";
 import SharpeningRateGuide from "./SharpeningRateGuide.astro";
@@ -11,7 +12,7 @@ PANEL: SERVICES
 <div id="panel-services" class="panel" aria-hidden="false">
 <div class="panel-inner">
 <p class="sub-eyebrow">Built for working kitchens and serious tools.</p>
-<h1 class="text-white text-4xl lg:text-5xl mb-3 font-medium">Whatever needs an edge.</h1>
+<h1 class="text-white text-4xl lg:text-5xl mb-3 font-medium"><GlassHeading text="Whatever needs an edge." accent="pink" split="an edge." /></h1>
 <p class="sub-body mb-10 max-w-2xl text-sm">From your everyday chef’s knife to the tools you wouldn’t trust to anyone else. The right edge for the steel, the kitchen and the work.</p>
 
 <p class="sub-body mb-6 max-w-2xl text-sm">{sharpeningAssessment}</p>

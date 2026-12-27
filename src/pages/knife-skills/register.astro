@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../../components/GlassHeading.astro";
 import RouteShell from "../../components/RouteShell.astro";
 export const prerender = true;
 ---
@@ -7,7 +8,7 @@ export const prerender = true;
   canonicalPath="/knife-skills/register/" robots="noindex, nofollow">
   <main class="gift">
     <p class="label">Miami Knife Guy · Christmas gift</p>
-    <h1>Good cuts.<br />Great company.</h1>
+    <h1><GlassHeading text="Good cuts. Great company." accent="pink" breakBeforeAccent split="Great company." /></h1>
     <p>Four private lessons in your kitchen. Bring your favorite knife and a dish you’ve always wanted to get right.</p>
     <section aria-labelledby="register-heading">
       <h2 id="register-heading">Register your gift</h2>

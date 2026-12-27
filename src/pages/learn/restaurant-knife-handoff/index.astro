@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../../../components/GlassHeading.astro";
 import RouteShell from "../../../components/RouteShell.astro";
 export const prerender = true;
 const url = "https://www.miamiknifeguy.com/learn/restaurant-knife-handoff/";
@@ -8,7 +9,7 @@ const schema = { "@context": "https://schema.org", "@type": "Article", headline:
   <main class="panel" aria-hidden="false"><article class="panel-inner max-w-4xl mx-auto">
     <nav class="intake-breadcrumb" aria-label="Breadcrumb"><a href="/learn/">← Knife care articles</a></nav>
     <p class="sub-eyebrow">Restaurant kitchens · Updated October 3, 2026</p>
-    <h1 class="sub-headline-pink text-4xl lg:text-5xl mb-6">How does after-hours restaurant knife handoff work?</h1>
+    <h1 class="sub-headline-pink text-4xl lg:text-5xl mb-6"><GlassHeading text="How does after-hours restaurant knife handoff work?" accent="pink" /></h1>
     <p class="sub-body mb-8">For a confirmed Sharp After Dark account in an agreed area and schedule, MKG picks up knives <strong class="text-white">after the last ticket</strong> and returns them <strong class="text-white">before prep the next day</strong>. The plan is built around the kitchen's actual hours, not a fixed clock window.</p>
     <p class="sub-body mb-6">By <a class="text-cyan-300 underline" href="/about/#sean-maffit">Sean Maffit, Miami Knife Guy</a></p>
     <div class="space-y-8 text-white/80 text-lg leading-relaxed">

@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../components/GlassHeading.astro";
 import RouteShell from "../components/RouteShell.astro";
 import WedgingDiagram from "../components/WedgingDiagram.astro";
 import { thinningRates } from "../lib/mkgPricing";
@@ -22,7 +23,7 @@ const symptoms = [
       <header class="blade-care-layout">
         <div class="blade-care-lead">
           <p class="sub-eyebrow">Thinning &amp; reshaping</p>
-          <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">Sharp, but still getting stuck?</h1>
+          <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6"><GlassHeading text="Sharp, but still getting stuck?" split="still getting stuck?" /></h1>
           <p class="sub-body mb-6">A sharp knife can start cleanly and still crack a carrot halfway through. Send me a photo of each side and tell me what happens when you cut. I’ll tell you what I’d do and what it’ll cost.</p>
           <div class="flex flex-wrap gap-3">
             <a class="panel-cta-btn panel-cta-cyan" href={photoRequest}>Send knife photos</a>

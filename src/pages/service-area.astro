@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../components/GlassHeading.astro";
 import RouteShell from "../components/RouteShell.astro";
 import FAQSection from "../components/FAQSection.astro";
 export const prerender = true;
@@ -12,7 +13,7 @@ const faq = [
 <RouteShell title="Knife Sharpening Service Area | North Miami Beach, Aventura & South Florida" description="North Miami Beach knife sharpening with appointment drop-off and scheduled pickup and return for Aventura, Sunny Isles Beach, Miami-Dade and Broward." canonicalPath="/service-area/" schema={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }}>
   <main class="panel" aria-hidden="false"><div class="panel-inner max-w-5xl mx-auto">
     <p class="sub-eyebrow">Based in North Miami Beach · Scheduled service</p>
-    <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">A better edge, closer to home.</h1>
+    <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6"><GlassHeading text="A better edge, closer to home." split="closer to home." /></h1>
     <p class="sub-body mb-8">Miami Knife Guy sharpens and repairs knives for home cooks, chefs, restaurants, and hospitality teams. Start with your location and knife details; Sean confirms the work, price, and handoff.</p>
     <div class="grid md:grid-cols-2 gap-6 mb-10">
       <section class="review-card"><h2 class="text-white text-2xl mb-3">North Miami Beach drop-off</h2><p class="sub-body">Bring your knives to MKG by confirmed appointment. Request the appointment before traveling; Sean provides handoff details directly. Residential work is completed off-site at the shop.</p><a class="text-cyan-300 underline" href="/book/home/">Request shop drop-off →</a></section>

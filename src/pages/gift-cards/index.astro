@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../../components/GlassHeading.astro";
 import RouteShell from "../../components/RouteShell.astro";
 import "../../styles/intake.css";
 import "../../styles/gift-cards.css";
@@ -10,7 +11,7 @@ export const prerender = true;
       <div class="panel-inner gift-hero-inner">
         <div class="gift-hero-copy">
           <p class="sub-eyebrow gift-kicker">Miami Knife Guy · Digital gift cards</p>
-          <h1 id="gift-heading" class="hero-neon-title gift-headline"><span class="sub-headline-cyan">Give the gift of</span><span class="neon-tube-pink gift-neon-sharpness">Sharpness.</span></h1>
+          <h1 id="gift-heading" class="hero-neon-title gift-headline"><GlassHeading text="Give the gift of Sharpness." accent="pink" breakBeforeAccent split="Sharpness." /></h1>
           <p class="sub-body gift-lead">For the cook who uses the same favorite knife every day. Give them that first effortless slice all over again.</p>
           <p class="sub-body gift-lead">Call or text Sean for available gift amounts and email delivery.</p>
           <div class="gift-actions">
@@ -23,7 +24,7 @@ export const prerender = true;
     <div class="panel-inner gift-order-area">
       <div class="gift-order-layout">
         <section class="gift-pitch" aria-labelledby="gift-how-heading">
-          <h2 id="gift-how-heading" class="sub-headline-cyan gift-section-heading">Already have a gift card?</h2>
+          <h2 id="gift-how-heading" class="sub-headline-cyan gift-section-heading"><GlassHeading id="gift-help" text="Already have a gift card?" split="gift card?" /></h2>
           <p class="sub-body">Book your sharpening and show Sean the QR code from your gift email when you arrange service.</p>
           <p class="gift-terms"><a href="/book/">Book service →</a> &nbsp; · &nbsp; <a href="/service-area/">Pickup and drop-off details</a></p>
         </section>

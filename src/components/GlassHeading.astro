@@ -1,0 +1,83 @@
+---
+import { glyph } from "../lib/glassAlphabet";
+interface Props {
+  text: string;
+  accent?: "pink" | "cyan" | "white";
+  id?: string;
+  split?: string;
+  breakBeforeAccent?: boolean;
+}
+const { text, accent = "cyan", id = "page", split, breakBeforeAccent } = Astro.props;
+const normalized = text.toUpperCase().replace(/[’‘]/g, "'").replace(/–/g, "-").replace(/—/g, "— ");
+const supported = [...normalized].every(c => c === " " || Object.hasOwn(glyph, c));
+const words = supported ? normalized.trim().split(/ +/) : [];
+const lastPhrase = split?.toUpperCase();
+const start = lastPhrase && normalized.endsWith(lastPhrase)
+  ? words.length - lastPhrase.split(" ").length : 0;
+const tubes = words.map((word, index) => {
+  let x = 0;
+  const letters = [...word].map(c => {
+    const [width, d] = glyph[c];
+    const offset = x;
+    x += width + 16;
+    return { offset, d };
+  });
+  return { letters, width:x - 6, key:'glass-' + id + '-' + index };
+});
+---
+<span class:list={["sign-text", { "sign-transcript": supported }]}>{text}</span>
+{supported && <span class="display-glass" aria-hidden="true" data-color={accent}>
+  {tubes.map(({letters,width,key}, i) => (
+    <Fragment>
+    {breakBeforeAccent && i === start && start > 0 && <br/>}
+    <svg class:list={["tube-word", {accent: i >= start}]} style={`width:${width / 100}em`}
+      viewBox={`-5 -6 ${width} 94`} fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <defs><g id={key}>{letters.map(({offset,d}) => <path transform={`translate(${offset})`} d={d}/>)}</g></defs>
+      <g class="rim" stroke="#fff">
+        <use href={'#'+key} stroke-width="8.6" opacity=".16"/>
+        <use href={'#'+key} stroke-width="1.15" y="-2.85" opacity=".36"/>
+        <use href={'#'+key} stroke-width=".72" y="2.9" opacity=".18"/>
+      </g>
+      <g class="light" stroke="var(--tube)">
+        <use href={'#'+key} stroke-width="14" opacity=".09"/>
+        <use href={'#'+key} stroke-width="9" opacity=".32"/>
+        <use href={'#'+key} stroke-width="6.4"/>
+        <use href={'#'+key} stroke="var(--core)" stroke-width="3.65"/>
+        <use href={'#'+key} stroke="white" stroke-width="1" y="-.7" opacity=".86"/>
+      </g>
+    </svg>
+    </Fragment>
+  ))}
+</span>}
+<style>
+  .sign-text { color:#fff; -webkit-text-fill-color:currentColor; -webkit-text-stroke:0; overflow-wrap:anywhere; }
+  @media screen and (forced-colors: none) {
+    .sign-transcript { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+  }
+  .display-glass {
+    display:block;
+    font-size:min(1em, 9vw);
+    letter-spacing:0;
+    line-height:1.19;
+    text-shadow:none;
+    text-wrap:balance;
+    -webkit-text-stroke:0;
+    --tube:#f3f4f3;
+    --core:#fff;
+    --spill:#f4f4ef47;
+  }
+  .display-glass[data-color="pink"] .accent { --tube:#ff459c; --core:#ffeaf7; --spill:#ff157e77; }
+  .display-glass[data-color="cyan"] .accent { --tube:#34d9fa; --core:#eaffff; --spill:#00caff60; }
+  .tube-word {
+    display:inline-block;
+    max-width:calc(100% - .3em);
+    height:auto;
+    vertical-align:middle;
+    margin-inline-end:.3em;
+    overflow:visible;
+  }
+  .tube-word:last-child { margin-inline-end:0 }
+  .rim { filter:drop-shadow(.01em .04em .025em #000) }
+  .light { filter:drop-shadow(0 0 .033em var(--tube)) drop-shadow(0 0 .105em var(--spill)) }
+  @media print, (forced-colors:active) { .display-glass { display:none } }
+</style>

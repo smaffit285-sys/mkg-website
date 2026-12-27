@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../components/GlassHeading.astro";
 import RouteShell from "../components/RouteShell.astro";
 import ServiceLogistics from "../components/ServiceLogistics.astro";
 import SharpeningRateGuide from "../components/SharpeningRateGuide.astro";
@@ -10,7 +11,7 @@ const serviceSchema = { "@context": "https://schema.org", "@type": "Service", na
   <main class="panel" aria-hidden="false"><div class="panel-inner max-w-5xl mx-auto">
     <nav class="intake-breadcrumb" aria-label="Breadcrumb"><a href="/services/">← Services</a></nav>
     <p class="sub-eyebrow">One Visit · Local Home Kitchens</p>
-    <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">One-time sharpening, built around your knives.</h1>
+    <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6"><GlassHeading text="One-time sharpening, built around your knives." breakBeforeAccent split="built around your knives." /></h1>
     <p class="sub-body max-w-3xl mb-6">For the knives you use now. No membership required. Drop off in North Miami Beach or arrange pickup and return. Every knife is assessed individually.</p>
     <div class="flex flex-wrap gap-4 mb-10"><a class="panel-cta-btn panel-cta-cyan" href="/book/home/?intent=one-time">Request Sharpening</a><a class="panel-cta-btn panel-cta-ghost" href="/send-photos/">Not Sure? Send Photos</a></div>
     <section class="mkg-care-options mb-10" aria-label="Choose your care">

@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "./GlassHeading.astro";
 import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL } from "../config/site";
 import { featuredGoogleReviews } from "../data/googleReviews";
 import GoogleReviewCard from "./GoogleReviewCard.astro";
@@ -12,7 +13,7 @@ PANEL: REVIEWS
 <div class="flex flex-col sm:flex-row sm:items-end gap-4 mb-10">
 <div>
 <p class="sub-eyebrow">Google Reviews</p>
-<h1 class="sub-headline-cyan text-3xl lg:text-4xl mb-0">What Clients Say</h1>
+<h1 class="sub-headline-cyan text-3xl lg:text-4xl mb-0"><GlassHeading text="What Clients Say" split="Clients Say" /></h1>
 </div>
 <div class="sm:ml-auto flex items-center gap-3 pb-1">
 <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Read on Google</a>

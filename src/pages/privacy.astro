@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "../components/GlassHeading.astro";
 import RouteShell from "../components/RouteShell.astro";
 export const prerender = true;
 ---
@@ -11,7 +12,7 @@ export const prerender = true;
     <div class="panel-inner">
       <article class="max-w-4xl mx-auto">
         <p class="sub-eyebrow">Miami Knife Guy</p>
-        <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6">Privacy policy.</h1>
+        <h1 class="sub-headline-cyan text-4xl lg:text-5xl mb-6"><GlassHeading text="Privacy policy." /></h1>
         <div class="space-y-7 text-white/62 text-sm md:text-base font-light leading-relaxed">
           <p>Miami Knife Guy uses privacy-friendly analytics to understand page visits and service-request actions. This information helps improve the website and make the service flow easier to use.</p>
           <section>

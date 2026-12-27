@@ -1,4 +1,5 @@
 ---
+import GlassHeading from "./GlassHeading.astro";
 import FAQSection from "./FAQSection.astro";
 
 interface Props {
@@ -16,7 +17,7 @@ PANEL: SHARP AFTER DARK
 
 <div>
 <p class="sub-eyebrow">Restaurants &middot; Hotels &middot; Commercial Kitchens</p>
-<h1 class="sub-headline-pink text-4xl lg:text-5xl mb-6">Sharp After Dark</h1>
+<h1 class="sub-headline-pink text-4xl lg:text-5xl mb-6"><GlassHeading text="Sharp After Dark" accent="pink" split="After Dark" /></h1>
 <p class="sub-body mb-6">Pickup after your last ticket. Return before next-day prep, on a schedule we agree with your kitchen.</p>
 <p class="sub-body mb-10 text-sm" style="color:rgba(255,255,255,0.78);">For the food. For the craft. For the guest.</p>
 
@@ -41,7 +42,7 @@ PANEL: SHARP AFTER DARK
 
 <section class="sad-steak-module" aria-label="Steak knife service for restaurants">
 <p class="sad-steak-eyebrow">The Guest-Facing Edge</p>
-<h3 class="sad-steak-title">Steak knife service for restaurants.</h3>
+<h3 class="sad-steak-title"><GlassHeading id="steak" text="Steak knife service for restaurants." split="for restaurants." accent="pink" /></h3>
 <div class="sad-steak-control-list" aria-hidden="true">
 <span>The plate is controlled.</span>
 <span>The pacing is controlled.</span>
