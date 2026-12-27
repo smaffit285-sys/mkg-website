@@ -26,7 +26,7 @@ const tubes = words.map((word, index) => {
 });
 ---
 <span class:list={["sign-text", { "sign-transcript": supported }]}>{text}</span>
-{supported && <span class="display-glass" aria-hidden="true" data-color={accent}>
+{supported && <span class="display-glass" aria-hidden="true" data-color={accent} data-long={text.length > 38 ? "true" : undefined}>
   {tubes.map(({letters,width,key}, i) => (
     <Fragment>
     {breakBeforeAccent && i === start && start > 0 && <br/>}
@@ -66,6 +66,8 @@ const tubes = words.map((word, index) => {
     --core:#fff;
     --spill:#f4f4ef47;
   }
+  .display-glass[data-long] { font-size:min(1em, 7.4vw); }
+  :global(.our-story-hero) .display-glass { font-size:min(1em, 9vw, 52px); }
   .display-glass[data-color="pink"] .accent { --tube:#ff459c; --core:#ffeaf7; --spill:#ff157e77; }
   .display-glass[data-color="cyan"] .accent { --tube:#34d9fa; --core:#eaffff; --spill:#00caff60; }
   .tube-word {
