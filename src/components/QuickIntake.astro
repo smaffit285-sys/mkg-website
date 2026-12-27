@@ -12,11 +12,10 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
 ---
 <section class="quick-intake" aria-labelledby={`${id}-title`} data-mkg-quick-intake data-mode={mode}>
   <div class="quick-intake-header">
-    <p class="quick-intake-eyebrow">A short request · Sean confirms the details</p>
     <h2 id={`${id}-title`}>{title}</h2>
-    <p>{mailIn ? "Show Sean what you plan to send. He will review it and give you private shipping instructions. Do not ship yet." : "Three quick steps. A photo can do most of the explaining."}</p>
+    <p>{mailIn ? "Show Sean what you plan to send. He will review it and give you private shipping instructions. Do not ship yet." : "A photo can do most of the explaining."}</p>
     <div class="quick-intake-progress" aria-label="Request progress">
-      <span data-progress="1">1 · Who</span><span data-progress="2">2 · What</span><span data-progress="3">3 · Contact</span>
+      <span data-progress="1">1 · Service</span><span data-progress="2">2 · Contact</span>
     </div>
   </div>
   <form id={id} data-quick-form novalidate>
@@ -30,24 +29,12 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
 
     <div class="quick-intake-step" data-step="1">
       <h3 tabindex="-1">Who is this for?</h3>
-      <p class="quick-intake-hint">Choose the closest fit. Sean can sort out the service details with you.</p>
-      <div class="quick-intake-choices quick-intake-choices--two" role="radiogroup" aria-label="Home cook or culinary professional">
-        <label class="quick-intake-choice"><input type="radio" name="roleGate" value="home" /><span><strong>Home cook</strong><small>Knives for my own kitchen</small></span></label>
-        <label class="quick-intake-choice"><input type="radio" name="roleGate" value="pro" /><span><strong>Culinary pro</strong><small>My work knives or a restaurant</small></span></label>
+      <input type="hidden" name="roleGate" data-private />
+      <div class="quick-intake-choices intake-roles" role="radiogroup" aria-label="Who is this for?" aria-required="true">
+        <label class="quick-intake-choice"><input type="radio" name="customerRole" value="home" checked={mode === "home"} /><span><strong>Home cook</strong></span></label>
+        <label class="quick-intake-choice"><input type="radio" name="customerRole" value="pro_personal" /><span><strong>Culinary pro · personal kit</strong></span></label>
+        <label class="quick-intake-choice"><input type="radio" name="customerRole" value="restaurant" checked={mode === "restaurant"} /><span><strong>Restaurant or kitchen</strong></span></label>
       </div>
-      <div data-pro-choices hidden>
-        <p class="quick-intake-hint quick-intake-followup">Is this for your own knives or the restaurant?</p>
-        <div class="quick-intake-choices quick-intake-choices--two" role="radiogroup" aria-label="Personal or restaurant service">
-          <label class="quick-intake-choice"><input type="radio" name="customerRole" value="pro_personal" /><span><strong>My personal work knives</strong><small>For my own kit</small></span></label>
-          <label class="quick-intake-choice"><input type="radio" name="customerRole" value="restaurant" /><span><strong>A restaurant or kitchen</strong><small>For a business's knives and equipment</small></span></label>
-        </div>
-      </div>
-      <input type="hidden" name="customerRole" value="" data-role-value data-private />
-      <div class="quick-intake-actions"><button type="button" data-next class="quick-intake-primary">Continue</button></div>
-    </div>
-
-    <div class="quick-intake-step" data-step="2" hidden>
-      <h3 tabindex="-1">What needs an edge?</h3>
       <div data-restaurant-details hidden>
         <label class="quick-intake-field"><span>About how many knives?</span>
           <select name="knifeVolumeRange"><option value="">Choose a range</option><option value="1-10">1–10</option><option value="11-19">11–19</option><option value="20-50">20–50</option><option value="51-plus">More than 50</option><option value="unsure">Not sure yet</option></select><input type="hidden" name="knifeVolume" value="" data-private />
@@ -60,6 +47,9 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
         </fieldset>
         <label class="quick-intake-field" data-equipment-details hidden><span>What else? <em>Optional</em></span><input name="equipmentDetails" placeholder="For example, slicer blades or kitchen shears" /></label>
       </div>
+      <p class="quick-intake-hint" data-photo-hint>One group photo is enough to start. Add any close-ups you have. Up to four photos, 5 MB each.</p>
+      <label class="quick-intake-field quick-intake-photo"><span>Add photos {mailIn ? <b>*</b> : <em>Optional</em>}</span><input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif" multiple /><small data-photo-count>Choose up to four photos.</small></label>
+      <label class="quick-intake-field"><span>Anything Sean should know? <em>Optional</em></span><textarea name="notes" rows="2" placeholder="A short note is plenty"></textarea></label>
       <fieldset class="quick-intake-fieldset" data-care-options>
         <legend>Optional finish &amp; care</legend>
         <label class="quick-intake-check"><input type="checkbox" name="whetstoneFinishRequested" value="yes" /><span>Whetstone Finish · from $30 total per knife<small>Sharpening with additional hand-finishing on whetstones.</small></span></label>
@@ -67,13 +57,10 @@ const serviceType = mode === "restaurant" ? "restaurant" : mailIn ? "mail_in" : 
         <p class="quick-intake-hint">Tell Sean which knives you want treated in the notes. He confirms any necessary corrective work and price before sharpening.</p>
       </fieldset>
       <details class="craft-disclosure mb-4" data-white-glove><summary>Special care instructions (optional)</summary><div class="craft-disclosure-content"><p class="quick-intake-hint">Tell Sean about any special cleaning, finish, handle care or packaging requirements.</p><label class="quick-intake-field"><span>Special handling or individual care requests <em>Optional</em></span><textarea name="careInstructions" rows="3" placeholder="For example, separate handling, kosher or halal instructions, finish or packaging preferences"></textarea><small>Share handling requirements rather than personal beliefs. Sean confirms what can be accommodated before work.</small></label></div></details>
-      <p class="quick-intake-hint" data-photo-hint>One group photo is enough to start. Add any close-ups you have. Up to four photos, 5 MB each.</p>
-      <label class="quick-intake-field quick-intake-photo"><span>Add photos {mailIn ? <b>*</b> : <em>Optional</em>}</span><input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif" multiple /><small data-photo-count>Choose up to four photos.</small></label>
-      <label class="quick-intake-field"><span>Anything Sean should know? <em>Optional</em></span><textarea name="notes" rows="2" placeholder="A short note is plenty"></textarea></label>
-      <div class="quick-intake-actions"><button type="button" data-back class="quick-intake-secondary">Back</button><button type="button" data-next class="quick-intake-primary">Continue</button></div>
+      <div class="quick-intake-actions"><button type="button" data-next class="quick-intake-primary">Continue</button></div>
     </div>
 
-    <div class="quick-intake-step" data-step="3" hidden>
+    <div class="quick-intake-step" data-step="2" hidden>
       <h3 tabindex="-1">How can Sean reach you?</h3>
       <div class="quick-intake-two-col">
         <label class="quick-intake-field"><span>Your name *</span><input name="name" autocomplete="name" required placeholder="Your name" /></label>

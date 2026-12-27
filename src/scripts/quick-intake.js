@@ -11,7 +11,6 @@ function value(form, name) {
   return field && 'value' in field ? String(field.value || '').trim() : '';
 }
 function selected(form, name) {
-  if (name === 'customerRole' && form.querySelector('[name="roleGate"][value="home"]')?.checked) return 'home';
   return form.querySelector(`[name="${name}"]:checked`)?.value || '';
 }
 function photos(form) {
@@ -28,7 +27,7 @@ function buildQuickMessage(form, mode, includePhotos) {
     `Phone: ${value(form, 'phone')}`,
     `For: ${labelForRole(role)}`,
   ];
-  if (value(form, 'business')) lines.push(`Business: ${value(form, 'business')}`);
+  if (role === 'restaurant' && value(form, 'business')) lines.push(`Business: ${value(form, 'business')}`);
   if (mode === 'mail_in') lines.push('Handoff: Mail-in request — awaiting approval');
   else lines.push(`Handoff: ${{pickup_return:'Pickup and delivery',pickup_only:'Pickup only; customer collects',delivery_only:'Customer drops off; MKG delivers',shop_dropoff:'Workshop drop-off and collection'}[value(form,'handoffPreference')] || 'Workshop appointment'}`);
   if (role === 'restaurant' && value(form, 'commercialCadence')) lines.push(`Service interval: ${form.elements.namedItem('commercialCadence').selectedOptions[0]?.textContent?.trim()}`);
@@ -63,8 +62,6 @@ export function initQuickIntakes(doc) {
     const fallbackLink = shell.querySelector('[data-sms-fallback]');
     const progress = [...shell.querySelectorAll('[data-progress]')];
     const roleControls = [...form.querySelectorAll('[name="customerRole"]')];
-    const roleGateControls = [...form.querySelectorAll('[name="roleGate"]')];
-    const proChoices = shell.querySelector('[data-pro-choices]');
     const businessField = shell.querySelector('[data-business-field]');
     const restaurantDetails = shell.querySelector('[data-restaurant-details]');
     const equipmentDetails = shell.querySelector('[data-equipment-details]');
@@ -90,19 +87,15 @@ export function initQuickIntakes(doc) {
     if (intent === 'whetstone-finish') form.elements.namedItem('whetstoneFinishRequested').checked = true;
     if (intent === 'door-to-door' && mode !== 'mail_in') { form.elements.namedItem('pickupRequested').checked = true; form.elements.namedItem('deliveryRequested').checked = true; }
     if (mode === 'restaurant') {
-      form.querySelector('[name="roleGate"][value="pro"]').checked = true;
-      form.querySelector('[name="customerRole"][value="restaurant"]').checked = true;
-      step = 2;
       form.elements.namedItem('pickupRequested').checked = true;
       form.elements.namedItem('deliveryRequested').checked = true;
     }
 
     function setStatus(message) { status.textContent = message; }
     function updateRole() {
-      const gate = selected(form, 'roleGate');
-      proChoices.hidden = gate !== 'pro';
-      form.querySelector('[data-role-value]').value = gate === 'home' ? 'home' : '';
-      const restaurant = selected(form, 'customerRole') === 'restaurant';
+      const role = selected(form, 'customerRole');
+      form.elements.namedItem('roleGate').value = !role || role === 'home' ? role : 'pro';
+      const restaurant = role === 'restaurant';
       businessField.hidden = !restaurant;
       businessField.querySelector('input').required = restaurant;
       businessField.querySelector('input').disabled = !restaurant;
@@ -114,7 +107,7 @@ export function initQuickIntakes(doc) {
       careOptions.disabled = restaurant;
       for (const control of careOptions.querySelectorAll('input')) control.disabled = restaurant;
       const pickupRate = shell.querySelector('[data-pickup-rate]');
-      if (pickupRate) pickupRate.textContent = restaurant ? 'Scheduled commercial collection and delivery; $80 minimum service visit. Sean confirms the service plan.' : '$1 per driving mile, $15 minimum per visit. Choose either or both. Otherwise, visit the workshop by appointment.';
+      if (pickupRate) pickupRate.textContent = restaurant ? 'Scheduled commercial collection and delivery; $80 minimum service visit. Sean confirms the service plan.' : 'Pickup and return are $1 per driving mile each way, with a $15 minimum each way ($30 minimum for both). You can also visit the workshop by appointment.';
       const localTravel = shell.querySelector('[data-local-travel]'); if (localTravel) localTravel.hidden = restaurant;
       const cycle = shell.querySelector('[data-month-cycle]');
       const showCycle = restaurant && value(form,'commercialCadence') === 'every_two_months';
@@ -176,10 +169,7 @@ export function initQuickIntakes(doc) {
     }
     function validate(n) {
       if (n === 1) {
-        if (!selected(form, 'roleGate')) return invalid('Choose home cook or culinary pro.', roleGateControls[0]);
-        if (selected(form, 'roleGate') === 'pro' && !selected(form, 'customerRole')) return invalid('Choose personal knives or restaurant service.', roleControls[0]);
-      }
-      if (n === 2) {
+        if (!selected(form, 'customerRole')) return invalid('Choose who the service is for.', roleControls[0]);
         if (selected(form, 'customerRole') === 'restaurant') {
           if (!value(form, 'knifeVolumeRange')) return invalid('Choose an approximate knife count, or Not sure yet.', form.elements.namedItem('knifeVolumeRange'));
           if (!selected(form, 'otherEquipment')) return invalid('Select Yes or No for other kitchen equipment.', form.querySelector('[name="otherEquipment"]'));
@@ -189,7 +179,7 @@ export function initQuickIntakes(doc) {
         if (files.length > MAX_PHOTOS) return invalid('Please choose no more than four photos.', photoInput);
         if (files.some(file => !file.type.startsWith('image/') || file.size > CRM_MAX_PHOTO_BYTES) || files.reduce((sum,file) => sum + file.size,0) > MAX_TOTAL_BYTES) return invalid('Choose up to four image files, each under 5 MB, totaling under 20 MB.', photoInput);
       }
-      if (n === 3) {
+      if (n === 2) {
         if (!value(form, 'name')) return invalid('Enter your name so Sean knows who to contact.', form.elements.namedItem('name'));
         if (value(form, 'phone').replace(/\D/g,'').length < 10) return invalid('Enter a mobile number with at least 10 digits.', form.elements.namedItem('phone'));
         if (selected(form, 'customerRole') === 'restaurant' && !value(form, 'business')) return invalid('Enter the restaurant or business name.', form.elements.namedItem('business'));
@@ -204,10 +194,6 @@ export function initQuickIntakes(doc) {
       return true;
     }
 
-    roleGateControls.forEach(control => control.addEventListener('change', () => {
-      if (control.checked) roleControls.forEach(role => { role.checked = false; });
-      updateRole(); updateEquipment();
-    }));
     roleControls.forEach(control => control.addEventListener('change', () => { updateRole(); updateEquipment(); }));
     form.querySelectorAll('[name="otherEquipment"]').forEach(control => control.addEventListener('change', updateEquipment));
     form.elements.namedItem('knifeVolumeRange').addEventListener('change', updateVolume);
@@ -235,7 +221,7 @@ export function initQuickIntakes(doc) {
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (sendButton.disabled || savingPhotos) return;
-      for (const n of [1, 2, 3]) {
+      for (const n of [1, 2]) {
         if (!validate(n)) {
           if (step !== n) { showStep(n, true); validate(n); }
           return;

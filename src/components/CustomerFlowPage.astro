@@ -47,7 +47,6 @@ const {
           {referralCode ? `MKG referral · ${referralCode}` : "MKG referral"}
         </p>
       )}
-      {intake && <p class="intake-sequence">Share your details <span aria-hidden="true">→</span> Send your request <span aria-hidden="true">→</span> Confirm with Sean</p>}
       {!intake && steps.length > 0 && <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
         {steps.map((step, index) => (
           <div class="review-card">

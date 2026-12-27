@@ -4,99 +4,35 @@ import "../../styles/intake.css";
 import "../../styles/gift-cards.css";
 export const prerender = true;
 ---
-<RouteShell title="Give the Gift of Sharpness | Miami Knife Guy Gift Cards" description="Give the gift of sharpness, instantly. $150 in professional knife sharpening for $100. Delivered digitally after payment." canonicalPath="/gift-cards/" pageClass="gift-page intake-page">
+<RouteShell title="Give the Gift of Sharpness | Miami Knife Guy Gift Cards" description="Give professional knife sharpening in Miami. Contact Sean about digital gift cards or book service with an existing card." canonicalPath="/gift-cards/" pageClass="gift-page intake-page">
   <main class="panel gift-main" aria-hidden="false">
     <section class="gift-hero" aria-labelledby="gift-heading">
       <div class="panel-inner gift-hero-inner">
         <div class="gift-hero-copy">
-          <p class="sub-eyebrow gift-kicker">Christmas in the 305</p>
+          <p class="sub-eyebrow gift-kicker">Miami Knife Guy · Digital gift cards</p>
           <h1 id="gift-heading" class="hero-neon-title gift-headline"><span class="sub-headline-cyan">Give the gift of</span><span class="neon-tube-pink gift-neon-sharpness">Sharpness.</span></h1>
-          <p class="gift-instant">Instantly.</p>
-          <p class="gift-offer"><strong>$150</strong> in sharpening value for <b>$100.</b></p>
-          <p class="sub-body gift-lead">For the cook who has everything. Better edges, easier prep and more joy in the kitchen. A gift they'll actually use.</p>
-          <a class="panel-cta-btn panel-cta-pink gift-hero-cta" href="#gift-order-form">Get a gift card <span aria-hidden="true">→</span></a>
-          <p class="gift-hero-note">No shipping. Delivered by email after payment.</p>
+          <p class="sub-body gift-lead">For the cook who uses the same favorite knife every day. Give them that first effortless slice all over again.</p>
+          <p class="sub-body gift-lead">Call or text Sean for available gift amounts and email delivery.</p>
+          <div class="gift-actions">
+            <a class="panel-cta-btn panel-cta-pink gift-hero-cta" href="sms:+13059095773">Text Sean about a gift</a>
+            <a class="panel-cta-btn panel-cta-ghost gift-hero-cta" href="tel:+13059095773">Call (305) 909-5773</a>
+          </div>
         </div>
-        <figure class="gift-holiday-art" aria-hidden="true"><img src="/images/holiday/mkg-florida-christmas.webp" alt="" width="1000" height="500" fetchpriority="high" /></figure>
       </div>
     </section>
     <div class="panel-inner gift-order-area">
       <div class="gift-order-layout">
         <section class="gift-pitch" aria-labelledby="gift-how-heading">
-          <p class="sub-eyebrow gift-kicker">Something worth giving</p>
-          <h2 id="gift-how-heading" class="sub-headline-cyan gift-section-heading">Christmas saved.</h2>
-          <p class="sub-body">Buy a digital gift card. We'll email it to you or straight to the recipient. Print it, tuck it into a Christmas card, or forward it. Each card has its own QR code and can be redeemed for professional sharpening.</p>
+          <h2 id="gift-how-heading" class="sub-headline-cyan gift-section-heading">Already have a gift card?</h2>
+          <p class="sub-body">Book your sharpening and show Sean the QR code from your gift email when you arrange service.</p>
+          <p class="gift-terms"><a href="/book/">Book service →</a> &nbsp; · &nbsp; <a href="/service-area/">Pickup and drop-off details</a></p>
+        </section>
           <div class="gift-trust">
             <div class="gift-star-row" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>“Very thankful to have found Sean. Fantastic work quality and great transparent pricing. I'll be back for sure.”</blockquote>
             <p class="gift-review-author">Eduardo Calmon · <a href="/reviews/">Google review</a></p>
-            <p class="gift-experience">16 years of sharpening experience, brought to your kitchen in South Florida.</p>
-          </div>
-          <p class="gift-terms">Christmas offer through December 25. Limit five cards per customer. <a href="/service-area/">See service area and pickup details.</a></p>
-        </section>
-        <form id="gift-order-form" class="gift-form request-form" aria-labelledby="gift-form-heading">
-          <div class="gift-form-top"><h2 id="gift-form-heading" class="sub-headline-pink gift-section-heading">Choose your gift.</h2><p class="gift-subline">One card = $150 in sharpening for $100.</p></div>
-          <div id="gift-checkout-status" class="gift-status" role="status">Checking checkout availability…</div>
-          <div class="gift-quantity-row">
-            <div class="gift-quantity-field"><label class="request-label" for="gift-quantity">Number of gift cards</label><div class="gift-qty"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><input id="gift-quantity" type="number" name="quantity" min="1" max="5" step="1" value="1" required aria-label="Gift card quantity"/><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div></div>
-            <div class="gift-totals" aria-live="polite"><span>Sharpening value <strong id="gift-value">$150</strong></span><span>You pay <strong id="gift-price">$100</strong></span></div>
-          </div>
-          <div class="gift-contact-grid">
-            <label class="request-field"><span class="request-label">Your name</span><input id="gift-name" name="name" autocomplete="name" required maxlength="120" /></label>
-            <label class="request-field"><span class="request-label">Your email</span><input id="gift-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-          </div>
-          <label class="gift-toggle"><input type="checkbox" id="gift-direct" /><span>Email the gift directly to the recipient</span></label>
-          <div id="gift-recipient" hidden><label class="request-field"><span class="request-label">Recipient email</span><input id="gift-recipient-email" name="recipientEmail" type="email" maxlength="254" disabled /></label></div>
-          <details class="craft-disclosure gift-personalize"><summary>Personalize the gift <span>Optional name, message or phone</span></summary><div class="craft-disclosure-content gift-optional-grid">
-            <label class="request-field"><span class="request-label">Your phone <span class="request-optional">(optional)</span></span><input id="gift-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
-            <label class="request-field"><span class="request-label">Recipient name <span class="request-optional">(optional)</span></span><input id="gift-recipient-name" name="recipientName" maxlength="120" /></label>
-            <label class="request-field gift-message-field"><span class="request-label">Personal gift message <span class="request-optional">(optional)</span></span><textarea id="gift-message" name="message" rows="2" maxlength="300" placeholder="A little extra edge for your kitchen."></textarea></label>
-          </div></details>
-          <div class="gift-trap" aria-hidden="true"><label for="gift-website">Website</label><input id="gift-website" name="honeypot" tabindex="-1" autocomplete="off" /></div>
-          <p id="gift-error" class="gift-error" role="alert" hidden></p>
-          <button class="panel-cta-btn panel-cta-pink gift-buy" id="gift-submit" type="submit" disabled>Continue to secure checkout · $100</button>
-          <p class="gift-small">Secure payment by Stripe. Your digital gift cards will arrive by email after payment is confirmed.</p>
-          <label class="gift-toggle gift-meta-choice"><input type="checkbox" id="gift-meta-consent" /><span>Optional: allow advertising measurement. <a href="/privacy/">Privacy policy</a></span></label>
-          <p class="gift-small gift-questions">Need a hand? <a href="tel:+13059095773">Call Sean · (305) 909-5773</a></p>
-        </form>
+        </div>
       </div>
     </div>
   </main>
 </RouteShell>
-<script>
-  import { crmAttribution } from "../../scripts/crm-capture.js";
-  import { hasMetaConsent, setMetaConsent, metaGiftPageView } from "../../scripts/mkg-meta-ads.mjs";
-  const form=document.querySelector<HTMLFormElement>("#gift-order-form")!;
-  const quantity=document.querySelector<HTMLInputElement>("#gift-quantity")!;
-  const plus=document.querySelector<HTMLButtonElement>("#qty-plus")!,minus=document.querySelector<HTMLButtonElement>("#qty-minus")!;
-  const submit=document.querySelector<HTMLButtonElement>("#gift-submit")!,error=document.querySelector<HTMLElement>("#gift-error")!,status=document.querySelector<HTMLElement>("#gift-checkout-status")!;
-  const direct=document.querySelector<HTMLInputElement>("#gift-direct")!,recipient=document.querySelector<HTMLElement>("#gift-recipient")!,recipientEmail=document.querySelector<HTMLInputElement>("#gift-recipient-email")!;
-  const metaChoice=document.querySelector<HTMLInputElement>("#gift-meta-consent")!;
-  metaChoice.checked=hasMetaConsent();
-  if ((navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl) metaChoice.disabled=true;
-  if(metaChoice.checked)metaGiftPageView();
-  metaChoice.addEventListener("change",()=>{metaChoice.checked=setMetaConsent(metaChoice.checked);if(metaChoice.checked)metaGiftPageView();});
-  let enabled=false;
-  const update=()=>{const n=Math.max(1,Math.min(5,Number(quantity.value)||1));quantity.value=String(n);document.querySelector("#gift-value")!.textContent="$"+150*n;document.querySelector("#gift-price")!.textContent="$"+100*n;submit.textContent="Continue to secure checkout · $"+100*n;minus.disabled=n===1;plus.disabled=n===5;};
-  const api=async(body:Record<string,unknown>)=>{const r=await fetch("/api/gift-cards",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw new Error(data.error||"Unable to connect.");return data;};
-  plus.addEventListener("click",()=>{quantity.value=String(Number(quantity.value)+1);update()});minus.addEventListener("click",()=>{quantity.value=String(Number(quantity.value)-1);update()});quantity.addEventListener("change",update);update();
-  direct.addEventListener("change",()=>{recipient.hidden=!direct.checked;recipientEmail.disabled=!direct.checked;recipientEmail.required=direct.checked;});
-  const preview=location.hostname.endsWith("-smaffit285-sys-projects.vercel.app");
-  api({action:"config"}).then(data=>{enabled=Boolean(data.enabled&&(preview?data.test:!data.test));submit.disabled=!enabled;status.hidden=enabled&&!data.test;status.textContent=data.test&&preview?"Sandbox checkout: no real charges or redeemable gift cards.":data.endsAt<=Date.now()?"The Christmas offer has ended. For gift-card availability, contact MKG.":"Online checkout is being prepared. Please check back shortly."}).catch(()=>{status.textContent="Online checkout is temporarily unavailable. Please contact MKG."});
-  if(new URLSearchParams(location.search).get("cancelled")){error.hidden=false;error.textContent="Checkout was not completed. You can return to your order; no gift card has been issued.";}
-  form.addEventListener("submit",async(e)=>{
-    e.preventDefault();if(!enabled)return;
-    submit.disabled=true;submit.textContent="Opening secure checkout…";error.hidden=true;
-    const fields=Object.fromEntries(new FormData(form));
-    const values=Object.fromEntries(["quantity","name","email","phone","recipientEmail","recipientName","message","honeypot"].filter(k=>k in fields).map(k=>[k,fields[k]])); const payload={...values,quantity:Number(quantity.value),attribution:crmAttribution(window)};
-    try{
-      const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(values))))).map(v=>v.toString(16).padStart(2,"0")).join("");
-      let order:{fingerprint:string;orderId:string;statusSecret:string}|null=null;
-      try{order=JSON.parse(sessionStorage.getItem("mkgGiftOrder")||"null")}catch{}
-      if(!order||order.fingerprint!==fingerprint){order={fingerprint,orderId:crypto.randomUUID(),statusSecret:Array.from(crypto.getRandomValues(new Uint8Array(32))).map(v=>v.toString(16).padStart(2,"0")).join("")};try{sessionStorage.setItem("mkgGiftOrder",JSON.stringify(order))}catch{}}
-      const data=await api({action:"checkout",...payload,orderId:order.orderId,statusSecret:order.statusSecret});
-      if(data.paid){location.href="/gift-cards/success/#order="+order.orderId+"&key="+order.statusSecret;return;}
-      const hosted=new URL(data.url);if(hosted.protocol!=="https:"||hosted.hostname!=="checkout.stripe.com")throw new Error("Unexpected checkout destination.");location.assign(hosted.href);
-    }catch(e){error.hidden=false;error.textContent=e instanceof Error?e.message:"Checkout could not open.";if(/expired|no longer open|start a new order/i.test(error.textContent||"")){try{sessionStorage.removeItem("mkgGiftOrder")}catch{}}submit.disabled=false;update();}
-  });
-</script>

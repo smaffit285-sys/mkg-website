@@ -35,15 +35,13 @@ function setPhotos(win, form, files) {
 }
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test('home cook starts with two choices and can request service with only a name, phone and handoff', async () => {
+test('home cook is preselected and can request service with only a name, phone and handoff', async () => {
   const { win, form, shell } = quickPage();
-  assert.equal(form.querySelectorAll('[name="roleGate"]').length, 2);
-  assert.equal(shell.querySelector('[data-pro-choices]').hidden, true);
-  choose(win, form, 'roleGate', 'home');
+  assert.equal(shell.querySelectorAll('[data-step]').length, 2);
+  assert.equal(form.elements.namedItem('customerRole').value, 'home');
+
   next(shell, 1);
   assert.equal(shell.querySelector('[data-step="2"]').hidden, false);
-  next(shell, 2);
-  assert.equal(shell.querySelector('[data-step="3"]').hidden, false);
   form.elements.namedItem('name').value = 'Test Customer';
   form.elements.namedItem('phone').value = '3055550100';
   // No transport selected: workshop handoff is the default.
@@ -64,22 +62,25 @@ test('home cook starts with two choices and can request service with only a name
 
 test('culinary pro branches to personal or restaurant; restaurant fields appear only when applicable', () => {
   const { win, form, shell } = quickPage();
-  choose(win, form, 'roleGate', 'pro');
-  assert.equal(shell.querySelector('[data-pro-choices]').hidden, false);
-  next(shell, 1);
-  assert.match(shell.querySelector('[data-status]').textContent, /personal knives or restaurant/);
+
   choose(win, form, 'customerRole', 'pro_personal');
-  next(shell, 1);
+  assert.equal(form.elements.namedItem('roleGate').value, 'pro');
+
   assert.equal(shell.querySelector('[data-restaurant-details]').hidden, true);
-  shell.querySelector('[data-step="2"] [data-back]').click();
+
   choose(win, form, 'customerRole', 'restaurant');
-  next(shell, 1);
+
   assert.equal(shell.querySelector('[data-restaurant-details]').hidden, false);
   form.elements.namedItem('knifeVolumeRange').value = '11-19';
   form.elements.namedItem('knifeVolumeRange').dispatchEvent(new win.Event('change', { bubbles: true }));
   choose(win, form, 'otherEquipment', 'yes');
   assert.equal(shell.querySelector('[data-equipment-details]').hidden, false);
-  next(shell, 2);
+  next(shell, 1);
+  assert.equal(shell.querySelector('[data-step="2"]').hidden, false);
+  shell.querySelector('[data-back]').click();
+  assert.equal(shell.querySelector('[data-step="1"]').hidden, false);
+  assert.equal(form.elements.namedItem('customerRole').value, 'restaurant');
+  next(shell, 1);
   assert.equal(shell.querySelector('[data-business-field]').hidden, false);
   assert.equal(form.elements.namedItem('business').required, true);
   const pickup = form.elements.namedItem('pickupRequested'); pickup.checked = true; pickup.dispatchEvent(new win.Event('change',{bubbles:true}));
@@ -88,26 +89,30 @@ test('culinary pro branches to personal or restaurant; restaurant fields appear 
   assert.equal(form.elements.namedItem('knifeVolume').value, '15');
 });
 
-test('restaurant entry skips the role question but lets the customer go back', () => {
+test('restaurant entry preselects an editable role', () => {
   const { form, shell } = quickPage('book/restaurant/', '?intent=sharp-after-dark&ref=SEAN-123');
-  assert.equal(shell.querySelector('[data-step="2"]').hidden, false);
+  assert.equal(shell.querySelector('[data-step="1"]').hidden, false);
   assert.equal(form.querySelector('[name="customerRole"][value="restaurant"]').checked, true);
   assert.equal(form.elements.namedItem('source').value, 'public_book_restaurant_sharp_after_dark');
   assert.equal(form.elements.namedItem('referralCode').value, 'SEAN-123');
-  shell.querySelector('[data-step="2"] [data-back]').click();
-  assert.equal(shell.querySelector('[data-step="1"]').hidden, false);
+  choose(form.ownerDocument.defaultView, form, 'customerRole', 'pro_personal');
+  assert.equal(shell.querySelector('[data-restaurant-details]').hidden, true);
+  assert.equal(form.elements.namedItem('serviceType').value, 'home_knives');
+
 });
 
 test('mail-in requires a photo, omits local handoff, and saves original photos before optional text', async () => {
   const { win, form, shell } = quickPage('book/mail-in/');
-  choose(win, form, 'roleGate', 'home');
   next(shell, 1);
-  next(shell, 2);
+  assert.match(shell.querySelector('[data-status]').textContent, /who the service is for/);
+  choose(win, form, 'customerRole', 'home');
+
+  next(shell, 1);
   assert.match(shell.querySelector('[data-status]').textContent, /at least one photo/);
   const files = [new win.File(['front'], 'front.jpg', { type: 'image/jpeg' })];
   setPhotos(win, form, files);
-  next(shell, 2);
-  assert.equal(shell.querySelector('[data-step="3"]').hidden, false);
+  next(shell, 1);
+  assert.equal(shell.querySelector('[data-step="2"]').hidden, false);
   assert.equal(form.querySelector('[name="handoffPreference"]').value, 'mail_in');
   form.elements.namedItem('name').value = 'Mail Customer';
   form.elements.namedItem('phone').value = '3055550100';
@@ -133,10 +138,10 @@ test('mail-in requires a photo, omits local handoff, and saves original photos b
 
 test('failed original photo upload offers explicit retry and SMS backup', async () => {
   const { win, form, shell } = quickPage('send-photos/');
-  choose(win, form, 'roleGate', 'home');
-  next(shell, 1);
+  choose(win, form, 'customerRole', 'home');
+
   setPhotos(win, form, [new win.File(['front'], 'front.jpg', { type: 'image/jpeg' })]);
-  next(shell, 2);
+  next(shell, 1);
   form.elements.namedItem('name').value = 'Photo Customer';
   form.elements.namedItem('phone').value = '3055550100';
   win.fetch = async () => ({ok:false,json:async()=>({error:'upload failed'})});
@@ -195,7 +200,6 @@ test('coded referral routes preserve attribution through header and footer booki
   dom.window.close();
 });
 
-
 test('offer links preserve intent while keeping the short form', () => {
   const club = quickPage('book/home/', '?intent=club');
   assert.equal(club.form.elements.namedItem('offerIntent').value, 'club');
@@ -230,11 +234,11 @@ test('finish and care requests reach the CRM and prepared text independently of 
   const {win,form,shell}=quickPage('book/home/','?intent=whetstone-finish');
   assert.equal(form.elements.namedItem('whetstoneFinishRequested').checked,true);
   assert.equal(form.elements.namedItem('whiteGloveRequested').checked,false);
-  choose(win,form,'roleGate','home');
-  next(shell,1);
+  choose(win,form,'customerRole','home');
+
   choose(win,form,'whiteGloveRequested','yes');
   form.elements.namedItem('notes').value='Whetstone finish on the santoku. Check its chipped tip.';
-  next(shell,2);
+  next(shell,1);
   form.elements.namedItem('name').value='Test Customer';
   form.elements.namedItem('phone').value='3055550100';
   let saved;
@@ -253,4 +257,16 @@ test('finish and care requests reach the CRM and prepared text independently of 
   assert.match(message,/Whetstone Finish requested \(from \$30 total per knife\)/);
   assert.match(message,/Detail Care requested \(\+\$10 per knife\)/);
   assert.match(message,/chipped tip/);
+});
+
+test('gift and home pages retire the holiday offer and keep service links', () => {
+  const read = path => new JSDOM(readFileSync('.vercel/output/static/' + path + 'index.html', 'utf8')).window.document;
+  const home = read('');
+  const gift = read('gift-cards/');
+  assert.doesNotMatch(gift.body.textContent, /Christmas|December 25|\$150/);
+  assert.ok(gift.querySelector('a[href="sms:+13059095773"]'));
+  assert.ok(gift.querySelector('a[href="/book/"]'));
+  assert.ok(home.querySelector('a[href="/gift-cards/"]'));
+  assert.equal(home.querySelector('.ticker-outer, .holiday-banner'), null);
+  assert.deepEqual([...home.querySelectorAll('.mkg-glide-cta a')].map(a => a.getAttribute('href')), ['/book/', '/send-photos/']);
 });
