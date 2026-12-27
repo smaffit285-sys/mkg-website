@@ -862,3 +862,9 @@
         linear-gradient(180deg, #080516bd, #12092285 40%, transparent 70%),
         linear-gradient(115deg, #e719701f, transparent 52%, #139aff40);
 }
+
+@media (max-width: 540px) {
+    .group:is(:hover, :active, :focus-within) .local-bench ~ .service-card-logo-stage .sharpening-sign {
+        transform: translateY(-68px) scale(.8);
+    }
+}
