@@ -124,7 +124,7 @@
     font-weight: 600;
     letter-spacing: 0.045em;
     text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    text-shadow: 0 1px 3px black,0 1px 7px #000;
     transition: color 180ms ease;
 }
 
@@ -258,7 +258,6 @@
     background: #05162596;
 }
 .mkg-hero-cta-row .panel-cta-ghost:hover { background: #124254; }
-.mkg-proof-bridge { text-shadow: 0 1px 3px black,0 1px 7px #000; }
 @media (max-width:640px) {
     .mkg-skyline-shade { background: linear-gradient(#02020f33,#01021145 40%,#06061abd 75%,#050505); }
     .mkg-hero-intro { margin-top: 24px; }
@@ -267,6 +266,16 @@
     .mkg-proof-bridge span:nth-child(4) { display:none; }
     .mkg-proof-bridge span:last-child { width:100%; text-align:center; }
 }
-@media (max-width:355px) {
-    .mkg-proof-bridge { font-size:.5625rem; letter-spacing:.02em; gap:3px; }
+/* Keep the floating assistant clear of each complete credential. */
+@media (max-width: 374px), (max-width: 640px) and (max-height: 790px) {
+    .mkg-proof-bridge {
+        flex-direction: column;
+        gap: 2px;
+        line-height: 1.45;
+    }
+    .mkg-proof-bridge span[aria-hidden] { display: none; }
+}
+@media (max-width: 640px) and (max-height: 690px) {
+    .mkg-hero-cta-row { margin-right: 50px; }
+    .mkg-hero-cta-row .panel-cta-btn { padding-inline: 8px; }
 }
